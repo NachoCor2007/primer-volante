@@ -4,17 +4,45 @@ const path = require('path');
 const os = require('os');
 
 const PORT = process.env.PORT ? Number(process.env.PORT) : 8080;
+
 const SLIDE_TITLES = [
-  '1. Carátula — Primer Volante',
-  '2. Introducción',
-  '3. Demo en Vivo (Meta Quest 3S)',
-  '4. Cierre — ¡Muchas gracias!'
+  '1. Carátula — Mi Primer Volante',
+  '2. El Motivo — Anécdota y Problemática',
+  '3. Desarrollo con IA — Skills y Enfoque',
+  '4. Demo en Vivo — Meta Quest 3S',
+  '5. User Testing — Hallazgos e Impacto',
+  '6. Cierre — ¡Muchas gracias!',
+  '7. [Extra] Arquitectura del Sistema',
+  '8. [Extra] Plan de Trabajo'
 ];
+
+const SPEAKER_CUES = [
+  'Presentación del equipo, Universidad Austral y título del Trabajo de Grado.',
+  'Contar la anécdota disparadora + 43 % víctimas 15-34 años (ANSV) + 0 hs obligatorias (Ley 24.449).',
+  'Cita central: "Nos permitió enfocarnos en el problema, y no en su código". Explicar IA con skills.',
+  'Demo en vivo: 1) Lección 1 (calibración) · 2) Circuito urbano con infracciones en tiempo real.',
+  '16 testers (13 sin VR), 0 cinetosis, 10/17 hallazgos a código. Destacar al participante de 16 años.',
+  'Cierre y espacio de preguntas. Extras listos en botones 7 y 8.',
+  'Anexo técnico: Unity 6 + OpenXR standalone, ScriptableObjects, Splines y física cinemática-híbrida.',
+  'Anexo gestión: Scrumban, 4 sprints / 12 semanas, 345 hs cumplidas, 566 commits, 41/41 CI.'
+];
+
+const MIME_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp'
+};
 
 let state = {
   slide: 0,
   total: SLIDE_TITLES.length,
-  titles: SLIDE_TITLES
+  titles: SLIDE_TITLES,
+  cues: SPEAKER_CUES
 };
 
 const clients = new Set();
@@ -43,12 +71,18 @@ function broadcast() {
   }
 }
 
-function serveFile(res, filename, contentType) {
-  const filePath = path.join(__dirname, filename);
+function serveFile(res, relativePath, contentType) {
+  const safePath = path.normalize(relativePath).replace(/^(\.\.(\/|\\|$))+/, '');
+  const filePath = path.join(__dirname, safePath);
+  if (!filePath.startsWith(__dirname)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Forbidden');
+    return;
+  }
   fs.readFile(filePath, (err, data) => {
     if (err) {
-      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Error leyendo ' + filename);
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not found: ' + relativePath);
       return;
     }
     res.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': 'no-store' });
@@ -65,6 +99,12 @@ const server = http.createServer((req, res) => {
 
   if (req.method === 'GET' && (url.pathname === '/remote' || url.pathname === '/remote.html')) {
     return serveFile(res, 'remote.html', 'text/html; charset=utf-8');
+  }
+
+  if (req.method === 'GET' && url.pathname.startsWith('/assets/')) {
+    const ext = path.extname(url.pathname).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    return serveFile(res, url.pathname.slice(1), contentType);
   }
 
   if (req.method === 'GET' && url.pathname === '/info') {
@@ -121,9 +161,9 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, '0.0.0.0', () => {
   const ips = getLocalIPs();
-  console.log('=======================================================');
-  console.log('  PRIMER VOLANTE - Presentacion Web + Control Remoto');
-  console.log('=======================================================');
+  console.log('==============================================================');
+  console.log('  MI PRIMER VOLANTE - Presentacion de Tesis + Control Remoto');
+  console.log('==============================================================');
   console.log(`  Presentacion (Notebook): http://localhost:${PORT}`);
   if (ips.length > 0) {
     console.log('  Control Remoto (Celular, misma red Wi-Fi / Hotspot):');
@@ -133,6 +173,7 @@ server.listen(PORT, '0.0.0.0', () => {
   } else {
     console.log(`  Control Remoto: http://<IP-DE-LA-PC>:${PORT}/remote`);
   }
-  console.log('=======================================================');
+  console.log('==============================================================');
+  console.log('  Atajos: Flechas / Espacio (navegar) | S (setup VR) | F (fullscreen) | 1-8 (ir a diapo)');
   console.log('  Presiona Ctrl+C para cerrar el servidor.');
 });
