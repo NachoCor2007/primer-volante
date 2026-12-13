@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pasador — Primer Volante</title>
+  <style>
+    :root {
+      --bg: #080c17;
+      --surface: #12192b;
+      --accent: #2563eb;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      touch-action: manipulation;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      padding: 16px;
+      gap: 14px;
+    }
+
+    .header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .status {
+      font-size: 0.85rem;
+      color: #34d399;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .current-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .btn-next {
+      flex: 1;
+      border: none;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #2563eb, #1d4ed8);
+      color: white;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-next:active { transform: scale(0.98); opacity: 0.92; }
+
+    .btn-next span.hint {
+      font-size: 0.95rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .btn-prev {
+      height: 82px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-prev:active { transform: scale(0.98); background: #1e293b; }
+
+    .quick-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .quick-btn {
+      height: 54px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quick-btn.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--green);
+      color: #6ee7b7;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div id="connStatus" class="status">Conectando...</div>
+      <div id="currentTitle" class="current-title">1. Carátula</div>
+    </div>
+
+    <button id="btnNext" class="btn-next">
+      <span>SIGUIENTE ▶</span>
+      <span id="nextHint" class="hint">Tocar para avanzar</span>
+    </button>
+
+    <button id="btnPrev" class="btn-prev">◀ ANTERIOR</button>
+
+    <div class="quick-row">
+      <button class="quick-btn" data-goto="0">1</button>
+      <button class="quick-btn" data-goto="1">2</button>
+      <button class="quick-btn" data-goto="2">3 · VR</button>
+      <button class="quick-btn" data-goto="3">4</button>
+    </div>
+  </div>
+
+  <script>
+    const statusEl = document.getElementById('connStatus');
+    const titleEl = document.getElementById('currentTitle');
+    const nextHintEl = document.getElementById('nextHint');
+    const quickBtns = Array.from(document.querySelectorAll('.quick-btn'));
+
+    function vibrate() {
+      if (navigator.vibrate) navigator.vibrate(25);
+    }
+
+    async function send(action, index) {
+      vibrate();
+      try {
+        await fetch('/cmd', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, index })
+        });
+      } catch {
+        statusEl.textContent = 'Sin conexión con la notebook';
+        statusEl.style.color = '#f87171';
+      }
+    }
+
+    function updateState(data) {
+      titleEl.textContent = data.titles[data.slide] || `Diapositiva ${data.slide + 1}`;
+      nextHintEl.textContent = data.slide + 1 < data.total
+        ? `Sigue: ${data.titles[data.slide + 1]}`
+        : 'Última diapositiva';
+      quickBtns.forEach((b, i) => b.classList.toggle('active', i === data.slide));
+    }
+
+    const ev = new EventSource('/events');
+    ev.onopen = () => {
+      statusEl.textContent = '● Conectado a la presentación';
+      statusEl.style.color = '#34d399';
+    };
+    ev.onerror = () => {
+      statusEl.textContent = 'Reconectando...';
+      statusEl.style.color = '#fbbf24';
+    };
+    ev.onmessage = (e) => updateState(JSON.parse(e.data));
+
+    document.getElementById('btnNext').addEventListener('click', () => send('next'));
+    document.getElementById('btnPrev').addEventListener('click', () => send('prev'));
+    quickBtns.forEach(btn => {
+      btn.addEventListener('click', () => send('goto', Number(btn.dataset.goto)));
+    });
+  </script>
+</body>
+</html>
