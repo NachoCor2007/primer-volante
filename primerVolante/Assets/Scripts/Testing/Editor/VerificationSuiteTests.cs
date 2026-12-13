@@ -42,6 +42,7 @@ namespace PrimerVolante.Testing.Editor
             yield return Suite("LessonsCurriculum",() => LessonsCurriculumVerification.RunVerification());
             yield return Suite("LowBeamInfraction", LowBeamInfractionVerification.RunVerification);
             yield return Suite("MainMenu", MainMenuVerification.RunVerification);
+            yield return Suite("MenuClickRay", MenuClickRayVerification.RunVerification);
             yield return Suite("MenuHeadPose", MenuHeadPoseVerification.RunVerification);
             yield return Suite("MirrorSelectorPoke", MirrorSelectorPokeVerification.RunVerification);
             yield return Suite("NewMainMenu", NewMainMenuVerification.RunVerification);
