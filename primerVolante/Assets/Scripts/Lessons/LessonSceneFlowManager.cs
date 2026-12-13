@@ -40,9 +40,9 @@ namespace PrimerVolante.Lessons
             { "LESSON_02", "Lesson_02_EngineTransmission" },
             { "LESSON_03", "Lesson_03_LightingSignals" },
             { "LESSON_04", "Lesson_04_DrivingManeuvers" },
-            { "LESSON_05", "Lesson_05_TurnIntersections" },
-            { "LESSON_06", "Lesson_06_ParkingManeuvers" },
-            { "LESSON_07", "Lesson_07_BarrierManeuvers" },
+            { "LESSON_05", "Lesson_05_BarrierManeuvers" },
+            { "LESSON_06", "Lesson_06_TurnIntersections" },
+            { "LESSON_07", "Lesson_07_ParkingManeuvers" },
             { "CIRCUIT_01", "Circuit_01" }
         };
 

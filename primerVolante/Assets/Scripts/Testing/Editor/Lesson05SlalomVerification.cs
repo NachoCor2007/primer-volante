@@ -11,16 +11,16 @@ using UnityEngine.SceneManagement;
 namespace PrimerVolante.Testing.Editor
 {
     /// <summary>
-    /// Verificación en Editor de la pista de slalom de la Lección 7 sobre la escena guardada: conos, vallas
+    /// Verificación en Editor de la pista de slalom de la Lección 5 sobre la escena guardada: conos, vallas
     /// transversales alternadas, corredor, recuadros amarillos, exenciones de contramano / giro, referencias del
     /// controlador, finalización geométrica de los recuadros, textos de los pasos y el arreglo de
     /// <c>InteractableHighlighter.FindDeep</c>.
     /// </summary>
-    public static class Lesson07SlalomVerification
+    public static class Lesson05SlalomVerification
     {
         private const float k_Tol = 0.05f;
 
-        [MenuItem("Tools/Primer Volante/Verify Lesson 7 Slalom")]
+        [MenuItem("Tools/Primer Volante/Verify Lesson 5 Slalom")]
         public static void RunVerification()
         {
             Debug.Log("=========================================================");
@@ -29,8 +29,8 @@ namespace PrimerVolante.Testing.Editor
 
             int total = 0, passed = 0;
 
-            Scene scene = EditorSceneManager.OpenScene(Lesson07BarrierManeuversSetup.TARGET_SCENE_PATH, OpenSceneMode.Single);
-            Assert(scene.IsValid() && scene.isLoaded, "La escena de la Lección 7 abre", ref total, ref passed);
+            Scene scene = EditorSceneManager.OpenScene(Lesson05BarrierManeuversSetup.TARGET_SCENE_PATH, OpenSceneMode.Single);
+            Assert(scene.IsValid() && scene.isLoaded, "La escena de la Lección 5 abre", ref total, ref passed);
 
             if (scene.IsValid() && scene.isLoaded)
             {
@@ -52,7 +52,7 @@ namespace PrimerVolante.Testing.Editor
                 VerifyNoAutoCreate(ref total, ref passed);
 
                 // Se vuelve a abrir la escena guardada: descarta lo que movió la verificación (el auto, el controlador).
-                EditorSceneManager.OpenScene(Lesson07BarrierManeuversSetup.TARGET_SCENE_PATH, OpenSceneMode.Single);
+                EditorSceneManager.OpenScene(Lesson05BarrierManeuversSetup.TARGET_SCENE_PATH, OpenSceneMode.Single);
             }
 
             Debug.Log("=========================================================");
@@ -60,7 +60,7 @@ namespace PrimerVolante.Testing.Editor
             Debug.Log("=========================================================");
         }
 
-        private static Transform Course => GameObject.Find(Lesson07BarrierManeuversSetup.SLALOM_ROOT_NAME)?.transform;
+        private static Transform Course => GameObject.Find(Lesson05BarrierManeuversSetup.SLALOM_ROOT_NAME)?.transform;
 
         // --- Conos ---------------------------------------------------------------------------------------------
 
@@ -70,10 +70,10 @@ namespace PrimerVolante.Testing.Editor
             Assert(course != null, "Existe el contenedor Slalom_Course", ref total, ref passed);
             if (course == null) return;
 
-            Assert(GameObject.Find(Lesson07BarrierManeuversSetup.LEGACY_SLALOM_ROOT_NAME) == null,
+            Assert(GameObject.Find(Lesson05BarrierManeuversSetup.LEGACY_SLALOM_ROOT_NAME) == null,
                 "Ya no existe el contenedor viejo Slalom_Barriers", ref total, ref passed);
 
-            float[] zs = Lesson07BarrierManeuversSetup.ConeZs;
+            float[] zs = Lesson05BarrierManeuversSetup.ConeZs;
             Assert(zs.Length == 6, "Hay 6 conos previstos", ref total, ref passed);
 
             for (int i = 0; i < zs.Length; i++)
@@ -103,7 +103,7 @@ namespace PrimerVolante.Testing.Editor
 
             // Ancho libre del corredor: caras interiores de las paredes.
             float leftInner = float.NegativeInfinity, rightInner = float.PositiveInfinity;
-            Transform corridor = course.Find(Lesson07BarrierManeuversSetup.CORRIDOR_NAME);
+            Transform corridor = course.Find(Lesson05BarrierManeuversSetup.CORRIDOR_NAME);
             if (corridor != null)
             {
                 foreach (BoxCollider b in corridor.Find("Wall_Left")?.GetComponentsInChildren<BoxCollider>() ?? new BoxCollider[0])
@@ -148,7 +148,7 @@ namespace PrimerVolante.Testing.Editor
                 Assert(freeGap >= 3.5f, $"{name}: el lado libre deja >= 3.5 m hasta la pared (deja {freeGap:F2} m)", ref total, ref passed);
 
                 // Arranca pegada a la pared, sin superponerse con ella: ni los sólidos ni los AlertTrigger de la pared.
-                float wallX = passRight ? Lesson07BarrierManeuversSetup.CORRIDOR_LEFT_X : Lesson07BarrierManeuversSetup.CORRIDOR_RIGHT_X;
+                float wallX = passRight ? Lesson05BarrierManeuversSetup.CORRIDOR_LEFT_X : Lesson05BarrierManeuversSetup.CORRIDOR_RIGHT_X;
                 Transform wall = corridor != null ? corridor.Find(passRight ? "Wall_Left" : "Wall_Right") : null;
                 float nearestEdge = float.PositiveInfinity;
                 foreach (BoxCollider b in solids)
@@ -180,7 +180,7 @@ namespace PrimerVolante.Testing.Editor
         private static void VerifyCorridor(ref int total, ref int passed)
         {
             Transform course = Course;
-            Transform corridor = course != null ? course.Find(Lesson07BarrierManeuversSetup.CORRIDOR_NAME) : null;
+            Transform corridor = course != null ? course.Find(Lesson05BarrierManeuversSetup.CORRIDOR_NAME) : null;
             Assert(corridor != null, "Existe el corredor", ref total, ref passed);
             if (corridor == null) return;
 
@@ -212,7 +212,7 @@ namespace PrimerVolante.Testing.Editor
                 {
                     case "Wall_Left":
                     case "Wall_Right":
-                        float wallX = name == "Wall_Left" ? Lesson07BarrierManeuversSetup.CORRIDOR_LEFT_X : Lesson07BarrierManeuversSetup.CORRIDOR_RIGHT_X;
+                        float wallX = name == "Wall_Left" ? Lesson05BarrierManeuversSetup.CORRIDOR_LEFT_X : Lesson05BarrierManeuversSetup.CORRIDOR_RIGHT_X;
                         Assert(Mathf.Abs(wallX - (name == "Wall_Left" ? 55f : 65f)) < 0.001f, $"{name} configurada en X={(name == "Wall_Left" ? 55 : 65)}", ref total, ref passed);
                         Assert(Mathf.Abs((minX + maxX) * 0.5f - wallX) <= 0.1f, $"{name} en X≈{wallX}", ref total, ref passed);
                         Assert(minZ <= 8.2f && minZ >= 7.8f && maxZ >= 89.8f && maxZ <= 90.2f, $"{name} cubre Z 8..90 ({minZ:F2}..{maxZ:F2})", ref total, ref passed);
@@ -230,12 +230,12 @@ namespace PrimerVolante.Testing.Editor
 
         private static void VerifyZones(ref int total, ref int passed)
         {
-            VerifyZone(Lesson07BarrierManeuversSetup.START_ZONE_NAME, new Vector3(62.4f, 0.05f, 14.3f), "GroundVisual_StartYellow", ref total, ref passed);
-            VerifyZone(Lesson07BarrierManeuversSetup.FORWARD_FINISH_ZONE_NAME, new Vector3(57.6f, 0.05f, 84f), "GroundVisual_ForwardYellow", ref total, ref passed);
+            VerifyZone(Lesson05BarrierManeuversSetup.START_ZONE_NAME, new Vector3(62.4f, 0.05f, 14.3f), "GroundVisual_StartYellow", ref total, ref passed);
+            VerifyZone(Lesson05BarrierManeuversSetup.FORWARD_FINISH_ZONE_NAME, new Vector3(57.6f, 0.05f, 84f), "GroundVisual_ForwardYellow", ref total, ref passed);
 
             // Ningún AlertTrigger de la pista (paredes ni transversales) se mete en los recuadros amarillos.
             Transform course = Course;
-            foreach (string zoneName in new[] { Lesson07BarrierManeuversSetup.START_ZONE_NAME, Lesson07BarrierManeuversSetup.FORWARD_FINISH_ZONE_NAME })
+            foreach (string zoneName in new[] { Lesson05BarrierManeuversSetup.START_ZONE_NAME, Lesson05BarrierManeuversSetup.FORWARD_FINISH_ZONE_NAME })
             {
                 BoxCollider zoneBox = GameObject.Find(zoneName)?.GetComponent<BoxCollider>();
                 int overlapping = 0;
@@ -251,7 +251,7 @@ namespace PrimerVolante.Testing.Editor
             }
 
             var car = Object.FindAnyObjectByType<VehicleController>();
-            var start = GameObject.Find(Lesson07BarrierManeuversSetup.START_ZONE_NAME)?.GetComponent<ParkingZoneTrigger>();
+            var start = GameObject.Find(Lesson05BarrierManeuversSetup.START_ZONE_NAME)?.GetComponent<ParkingZoneTrigger>();
             Assert(car != null && start != null && start.IsVehicleFullyInside(car, 0.25f), "Car09 arranca completo dentro de ParkingZone_Start", ref total, ref passed);
             if (car != null)
             {
@@ -320,8 +320,8 @@ namespace PrimerVolante.Testing.Editor
 
         private static void VerifyController(ref int total, ref int passed)
         {
-            var ctrl = Object.FindAnyObjectByType<Lesson07BarrierManeuversController>();
-            Assert(ctrl != null, "Existe Lesson07BarrierManeuversController", ref total, ref passed);
+            var ctrl = Object.FindAnyObjectByType<Lesson05BarrierManeuversController>();
+            Assert(ctrl != null, "Existe Lesson05BarrierManeuversController", ref total, ref passed);
             if (ctrl == null) return;
 
             var so = new SerializedObject(ctrl);
@@ -358,18 +358,18 @@ namespace PrimerVolante.Testing.Editor
         private static void VerifyNoAutoCreate(ref int total, ref int passed)
         {
             // Sin controlador activo en la escena, Instance debe devolver null y no crear un GameObject.
-            var ctrl = Object.FindAnyObjectByType<Lesson07BarrierManeuversController>();
+            var ctrl = Object.FindAnyObjectByType<Lesson05BarrierManeuversController>();
             if (ctrl == null) return;
 
-            int controllersBefore = Object.FindObjectsByType<Lesson07BarrierManeuversController>(FindObjectsInactive.Include).Length;
+            int controllersBefore = Object.FindObjectsByType<Lesson05BarrierManeuversController>(FindObjectsInactive.Include).Length;
             ctrl.gameObject.SetActive(false);
-            typeof(Lesson07BarrierManeuversController).GetField("s_Instance", BindingFlags.NonPublic | BindingFlags.Static)?.SetValue(null, null);
+            typeof(Lesson05BarrierManeuversController).GetField("s_Instance", BindingFlags.NonPublic | BindingFlags.Static)?.SetValue(null, null);
 
             try
             {
-                Lesson07BarrierManeuversController instance = Lesson07BarrierManeuversController.Instance;
+                Lesson05BarrierManeuversController instance = Lesson05BarrierManeuversController.Instance;
                 Assert(instance == null, "Instance sin controlador activo en la escena devuelve null", ref total, ref passed);
-                Assert(Object.FindObjectsByType<Lesson07BarrierManeuversController>(FindObjectsInactive.Include).Length == controllersBefore,
+                Assert(Object.FindObjectsByType<Lesson05BarrierManeuversController>(FindObjectsInactive.Include).Length == controllersBefore,
                     "Instance no crea ningún controlador nuevo", ref total, ref passed);
             }
             finally
@@ -382,7 +382,7 @@ namespace PrimerVolante.Testing.Editor
 
         private static void VerifyGeometricCompletion(ref int total, ref int passed)
         {
-            var ctrl = Object.FindAnyObjectByType<Lesson07BarrierManeuversController>();
+            var ctrl = Object.FindAnyObjectByType<Lesson05BarrierManeuversController>();
             var car = Object.FindAnyObjectByType<VehicleController>();
             if (ctrl == null || car == null) return;
 
@@ -403,12 +403,12 @@ namespace PrimerVolante.Testing.Editor
                 // A medio entrar: la cola queda afuera.
                 Place(car, new Vector3(57.6f, y, 80f), 0f);
                 Assert(!ctrl.IsForwardSlalomComplete, "A medio entrar al recuadro final: IsForwardSlalomComplete es false", ref total, ref passed);
-                Assert(Lesson07BarrierManeuversController.OverlapsZone(ctrl.ForwardFinishZone, car), "A medio entrar: el auto se superpone con el recuadro", ref total, ref passed);
+                Assert(Lesson05BarrierManeuversController.OverlapsZone(ctrl.ForwardFinishZone, car), "A medio entrar: el auto se superpone con el recuadro", ref total, ref passed);
 
                 // Lejos del recuadro.
                 Place(car, new Vector3(60f, y, 50f), 0f);
                 Assert(!ctrl.IsForwardSlalomComplete && !ctrl.IsReverseSlalomComplete, "En medio de la pista no completa ningún recuadro", ref total, ref passed);
-                Assert(!Lesson07BarrierManeuversController.OverlapsZone(ctrl.ForwardFinishZone, car), "En medio de la pista no se superpone con el recuadro final", ref total, ref passed);
+                Assert(!Lesson05BarrierManeuversController.OverlapsZone(ctrl.ForwardFinishZone, car), "En medio de la pista no se superpone con el recuadro final", ref total, ref passed);
 
                 // Recuadro de inicio (reversa).
                 Place(car, new Vector3(62.4f, y, 14.3f), 0f);
@@ -473,16 +473,16 @@ namespace PrimerVolante.Testing.Editor
         private static void VerifyOverlapMath(ref int total, ref int passed)
         {
             Vector2 r = Vector2.right, f = Vector2.up;
-            Assert(Lesson07BarrierManeuversController.OverlapsOrientedRects(Vector2.zero, r, f, new Vector2(1, 2), new Vector2(1.5f, 0), r, f, new Vector2(1, 2)),
+            Assert(Lesson05BarrierManeuversController.OverlapsOrientedRects(Vector2.zero, r, f, new Vector2(1, 2), new Vector2(1.5f, 0), r, f, new Vector2(1, 2)),
                 "SAT: dos rectángulos alineados que se pisan se superponen", ref total, ref passed);
-            Assert(!Lesson07BarrierManeuversController.OverlapsOrientedRects(Vector2.zero, r, f, new Vector2(1, 2), new Vector2(2.5f, 0), r, f, new Vector2(1, 2)),
+            Assert(!Lesson05BarrierManeuversController.OverlapsOrientedRects(Vector2.zero, r, f, new Vector2(1, 2), new Vector2(2.5f, 0), r, f, new Vector2(1, 2)),
                 "SAT: dos rectángulos alineados separados no se superponen", ref total, ref passed);
 
             // Un rectángulo rotado 45° cuya esquina entra en el otro, y otro que pasa cerca sin tocar (los AABB sí se pisan).
             Vector2 r45 = new Vector2(1, 1).normalized, f45 = new Vector2(-1, 1).normalized;
-            Assert(Lesson07BarrierManeuversController.OverlapsOrientedRects(Vector2.zero, r, f, new Vector2(1, 1), new Vector2(2.2f, 0), r45, f45, new Vector2(1, 1)),
+            Assert(Lesson05BarrierManeuversController.OverlapsOrientedRects(Vector2.zero, r, f, new Vector2(1, 1), new Vector2(2.2f, 0), r45, f45, new Vector2(1, 1)),
                 "SAT: esquina de un rectángulo rotado dentro del otro se superpone", ref total, ref passed);
-            Assert(!Lesson07BarrierManeuversController.OverlapsOrientedRects(Vector2.zero, r, f, new Vector2(1, 1), new Vector2(2.6f, 1.6f), r45, f45, new Vector2(1, 1)),
+            Assert(!Lesson05BarrierManeuversController.OverlapsOrientedRects(Vector2.zero, r, f, new Vector2(1, 1), new Vector2(2.6f, 1.6f), r45, f45, new Vector2(1, 1)),
                 "SAT: rectángulo rotado que solo comparte AABB no se superpone", ref total, ref passed);
         }
 
@@ -490,15 +490,15 @@ namespace PrimerVolante.Testing.Editor
 
         private static void VerifySteps(ref int total, ref int passed)
         {
-            var lesson = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(Lesson07BarrierManeuversSetup.LESSON_07_PATH);
+            var lesson = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(Lesson05BarrierManeuversSetup.LESSON_05_PATH);
             Assert(lesson != null, "Existe LessonData_07", ref total, ref passed);
             if (lesson == null || lesson.steps == null || lesson.steps.Count != 7) return;
 
-            Assert(lesson.lessonTitle == "Lección 7: Dominio del Volante y Slalom entre Conos", $"Título de la lección ('{lesson.lessonTitle}')", ref total, ref passed);
+            Assert(lesson.lessonTitle == "Lección 5: Dominio del Volante y Slalom entre Conos", $"Título de la lección ('{lesson.lessonTitle}')", ref total, ref passed);
             Assert(!lesson.lessonTitle.ToLowerInvariant().Contains("vallas"), "El título de la lección no dice 'vallas'", ref total, ref passed);
 
-            LessonStepSO forward = lesson.steps[Lesson07BarrierManeuversController.ForwardSlalomStepIndex];
-            LessonStepSO reverse = lesson.steps[Lesson07BarrierManeuversController.ReverseSlalomStepIndex];
+            LessonStepSO forward = lesson.steps[Lesson05BarrierManeuversController.ForwardSlalomStepIndex];
+            LessonStepSO reverse = lesson.steps[Lesson05BarrierManeuversController.ReverseSlalomStepIndex];
 
             Assert(forward.requiredAction == LessonActionType.SlalomForwardComplete, "Paso 3 es SlalomForwardComplete", ref total, ref passed);
             Assert(reverse.requiredAction == LessonActionType.SlalomReverseComplete, "Paso 5 es SlalomReverseComplete", ref total, ref passed);

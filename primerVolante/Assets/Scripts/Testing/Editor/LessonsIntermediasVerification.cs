@@ -14,14 +14,14 @@ using PrimerVolante.VR;
 namespace PrimerVolante.Testing.Editor
 {
     /// <summary>
-    /// Suite de verificación automatizada para la Lección 5 (Giros e Intersecciones)
-    /// y Lección 6 (Maniobras de Estacionamiento) del simulador "Primer Volante" (TASK-301 / PRI-46).
+    /// Suite de verificación automatizada para la Lección 6 (Giros e Intersecciones)
+    /// y Lección 7 (Maniobras de Estacionamiento) del simulador "Primer Volante" (TASK-301 / PRI-46).
     /// Valida:
     /// 1. Integridad de ScriptableObjects y pasos de currículum (Lecciones 5 y 6).
     /// 2. Textos de instrucciones 100% Realidad Virtual (cero menciones a teclado, mouse o mandos estándar).
-    /// 3. Apertura limpia y cableado de mandos de cabina en Lesson_05_TurnIntersections.unity.
+    /// 3. Apertura limpia y cableado de mandos de cabina en Lesson_06_TurnIntersections.unity.
     /// 4. Detección de giros con anticipación de 20 m y controladores de reintento suave (VRScreenFader).
-    /// 5. Apertura limpia, dársenas de estacionamiento, TurnSignalExemptZone y ObstacleCollisionDetector en Lesson_06_ParkingManeuvers.unity.
+    /// 5. Apertura limpia, dársenas de estacionamiento, TurnSignalExemptZone y ObstacleCollisionDetector en Lesson_07_ParkingManeuvers.unity.
     /// 6. Cumplimiento estricto de la regla de CERO APIs obsoletas (AGENTS.md).
     /// </summary>
     public static class LessonsIntermediasVerification
@@ -44,17 +44,17 @@ namespace PrimerVolante.Testing.Editor
 
             try
             {
-                // 1. Verificación de ScriptableObjects de Lección 5
+                // 1. Verificación de ScriptableObjects de Lección 6
                 VerifyLesson05Assets(ref totalTests, ref passedTests);
 
-                // 2. Verificación de ScriptableObjects de Lección 6
+                // 2. Verificación de ScriptableObjects de Lección 7
                 VerifyLesson06Assets(ref totalTests, ref passedTests);
 
-                // 3. Verificación de Escena de Lección 5 (Giros e Intersecciones)
-                VerifyLesson05Scene(ref totalTests, ref passedTests);
-
-                // 4. Verificación de Escena de Lección 6 (Estacionamiento y Maniobras)
+                // 3. Verificación de Escena de Lección 6 (Giros e Intersecciones)
                 VerifyLesson06Scene(ref totalTests, ref passedTests);
+
+                // 4. Verificación de Escena de Lección 7 (Estacionamiento y Maniobras)
+                VerifyLesson07Scene(ref totalTests, ref passedTests);
 
                 // 5. Verificación de Regla de Cero APIs Obsoletas (AGENTS.md)
                 VerifyNoObsoleteAPIs(ref totalTests, ref passedTests);
@@ -107,7 +107,7 @@ namespace PrimerVolante.Testing.Editor
             LogLines.Clear();
             int totalTests = 0;
             int passedTests = 0;
-            VerifyLesson05Scene(ref totalTests, ref passedTests);
+            VerifyLesson06Scene(ref totalTests, ref passedTests);
             return totalTests > 0 && passedTests == totalTests;
         }
 
@@ -117,15 +117,15 @@ namespace PrimerVolante.Testing.Editor
             LogLines.Clear();
             int totalTests = 0;
             int passedTests = 0;
-            VerifyLesson06Scene(ref totalTests, ref passedTests);
+            VerifyLesson07Scene(ref totalTests, ref passedTests);
             return totalTests > 0 && passedTests == totalTests;
         }
 
         public static void RunVerificationBatch()
         {
             // Ejecutar setups idempotentes previos
-            Lesson05TurnIntersectionsSetup.SetupLesson05();
-            Lesson06ParkingSetup.SetupLesson06();
+            Lesson06TurnIntersectionsSetup.SetupLesson05();
+            Lesson07ParkingSetup.SetupLesson06();
 
             bool pass = RunVerification();
             if (Application.isBatchMode)
@@ -135,21 +135,21 @@ namespace PrimerVolante.Testing.Editor
         }
 
         // =========================================================================
-        // 1. Verificación de ScriptableObjects de Lección 5
+        // 1. Verificación de ScriptableObjects de Lección 6
         // =========================================================================
 
         private static void VerifyLesson05Assets(ref int total, ref int passed)
         {
-            Debug.Log("--- 1. Verificación de ScriptableObjects de Lección 5 (Giros e Intersecciones) ---");
+            Debug.Log("--- 1. Verificación de ScriptableObjects de Lección 6 (Giros e Intersecciones) ---");
 
-            LessonDefinitionSO l5 = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(Lesson05TurnIntersectionsSetup.LESSON_05_PATH);
-            Assert(l5 != null, $"Asset LessonData_05.asset debe existir en {Lesson05TurnIntersectionsSetup.LESSON_05_PATH}", ref total, ref passed);
+            LessonDefinitionSO l5 = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(Lesson06TurnIntersectionsSetup.LESSON_06_PATH);
+            Assert(l5 != null, $"Asset LessonData_06.asset debe existir en {Lesson06TurnIntersectionsSetup.LESSON_06_PATH}", ref total, ref passed);
 
             if (l5 != null)
             {
-                Assert(l5.lessonId == "LESSON_05", $"LessonData_05 debe tener lessonId 'LESSON_05' (actual: '{l5.lessonId}')", ref total, ref passed);
-                Assert(!string.IsNullOrEmpty(l5.lessonTitle), "LessonData_05 debe tener lessonTitle no vacío", ref total, ref passed);
-                Assert(l5.steps != null && l5.steps.Count == 4, $"LessonData_05 debe contener exactamente 4 pasos (encontrados: {l5.steps?.Count ?? 0})", ref total, ref passed);
+                Assert(l5.lessonId == "LESSON_06", $"LessonData_06 debe tener lessonId 'LESSON_06' (actual: '{l5.lessonId}')", ref total, ref passed);
+                Assert(!string.IsNullOrEmpty(l5.lessonTitle), "LessonData_06 debe tener lessonTitle no vacío", ref total, ref passed);
+                Assert(l5.steps != null && l5.steps.Count == 4, $"LessonData_06 debe contener exactamente 4 pasos (encontrados: {l5.steps?.Count ?? 0})", ref total, ref passed);
 
                 LessonActionType[] expectedActions = new[]
                 {
@@ -162,55 +162,6 @@ namespace PrimerVolante.Testing.Editor
                 for (int s = 0; s < (l5.steps != null ? l5.steps.Count : 0); s++)
                 {
                     LessonStepSO step = l5.steps[s];
-                    Assert(step != null, $"Paso {s + 1} de Lección 5 no debe ser nulo", ref total, ref passed);
-                    if (step != null)
-                    {
-                        Assert(!string.IsNullOrWhiteSpace(step.stepTitle), $"Paso {s + 1} de Lección 5 debe tener stepTitle", ref total, ref passed);
-                        Assert(!string.IsNullOrWhiteSpace(step.instructionText), $"Paso {s + 1} de Lección 5 debe tener instructionText", ref total, ref passed);
-                        Assert(step.completionMode == LessonStepCompletionMode.ActionRequired, $"Paso {s + 1} de Lección 5 debe ser ActionRequired", ref total, ref passed);
-                        Assert(s < expectedActions.Length && step.requiredAction == expectedActions[s],
-                            $"Paso {s + 1} de Lección 5 debe tener requiredAction = {expectedActions[s]} (actual: {step.requiredAction})", ref total, ref passed);
-                        Assert(step.allowedControls == CockpitControlFlags.All, $"Paso {s + 1} de Lección 5 debe permitir CockpitControlFlags.All", ref total, ref passed);
-
-                        // Validar que no contenga referencias a controles no VR
-                        AssertVRTextDiscipline(step.instructionText, $"Lección 5 Paso {s + 1}", ref total, ref passed);
-                    }
-                }
-            }
-        }
-
-        // =========================================================================
-        // 2. Verificación de ScriptableObjects de Lección 6
-        // =========================================================================
-
-        private static void VerifyLesson06Assets(ref int total, ref int passed)
-        {
-            Debug.Log("--- 2. Verificación de ScriptableObjects de Lección 6 (Estacionamiento y Maniobras) ---");
-
-            LessonDefinitionSO l6 = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(Lesson06ParkingSetup.LESSON_06_PATH);
-            Assert(l6 != null, $"Asset LessonData_06.asset debe existir en {Lesson06ParkingSetup.LESSON_06_PATH}", ref total, ref passed);
-
-            if (l6 != null)
-            {
-                Assert(l6.lessonId == "LESSON_06", $"LessonData_06 debe tener lessonId 'LESSON_06' (actual: '{l6.lessonId}')", ref total, ref passed);
-                Assert(!string.IsNullOrEmpty(l6.lessonTitle), "LessonData_06 debe tener lessonTitle no vacío", ref total, ref passed);
-                Assert(l6.steps != null && l6.steps.Count == 8, $"LessonData_06 debe contener exactamente 8 pasos (encontrados: {l6.steps?.Count ?? 0})", ref total, ref passed);
-
-                LessonActionType[] expectedActions = new[]
-                {
-                    LessonActionType.ActivateHazardLights,
-                    LessonActionType.ParkDiagonal45,
-                    LessonActionType.SecureDiagonal45,
-                    LessonActionType.ParkBay90Reverse,
-                    LessonActionType.SecureBay90,
-                    LessonActionType.ParkParallelAngle45,
-                    LessonActionType.ParkParallelRight,
-                    LessonActionType.SecureParkDeactivateHazards
-                };
-
-                for (int s = 0; s < (l6.steps != null ? l6.steps.Count : 0); s++)
-                {
-                    LessonStepSO step = l6.steps[s];
                     Assert(step != null, $"Paso {s + 1} de Lección 6 no debe ser nulo", ref total, ref passed);
                     if (step != null)
                     {
@@ -229,25 +180,74 @@ namespace PrimerVolante.Testing.Editor
         }
 
         // =========================================================================
-        // 3. Verificación de Escena de Lección 5
+        // 2. Verificación de ScriptableObjects de Lección 7
         // =========================================================================
 
-        private static void VerifyLesson05Scene(ref int total, ref int passed)
+        private static void VerifyLesson06Assets(ref int total, ref int passed)
         {
-            Debug.Log("--- 3. Verificación de Escena de Lección 5 (Lesson_05_TurnIntersections.unity) ---");
+            Debug.Log("--- 2. Verificación de ScriptableObjects de Lección 7 (Estacionamiento y Maniobras) ---");
 
-            Assert(File.Exists(Lesson05TurnIntersectionsSetup.TARGET_SCENE_PATH),
-                $"Archivo de escena {Lesson05TurnIntersectionsSetup.TARGET_SCENE_PATH} debe existir en el proyecto", ref total, ref passed);
+            LessonDefinitionSO l6 = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(Lesson07ParkingSetup.LESSON_07_PATH);
+            Assert(l6 != null, $"Asset LessonData_07.asset debe existir en {Lesson07ParkingSetup.LESSON_07_PATH}", ref total, ref passed);
+
+            if (l6 != null)
+            {
+                Assert(l6.lessonId == "LESSON_07", $"LessonData_07 debe tener lessonId 'LESSON_07' (actual: '{l6.lessonId}')", ref total, ref passed);
+                Assert(!string.IsNullOrEmpty(l6.lessonTitle), "LessonData_07 debe tener lessonTitle no vacío", ref total, ref passed);
+                Assert(l6.steps != null && l6.steps.Count == 8, $"LessonData_07 debe contener exactamente 8 pasos (encontrados: {l6.steps?.Count ?? 0})", ref total, ref passed);
+
+                LessonActionType[] expectedActions = new[]
+                {
+                    LessonActionType.ActivateHazardLights,
+                    LessonActionType.ParkDiagonal45,
+                    LessonActionType.SecureDiagonal45,
+                    LessonActionType.ParkBay90Reverse,
+                    LessonActionType.SecureBay90,
+                    LessonActionType.ParkParallelAngle45,
+                    LessonActionType.ParkParallelRight,
+                    LessonActionType.SecureParkDeactivateHazards
+                };
+
+                for (int s = 0; s < (l6.steps != null ? l6.steps.Count : 0); s++)
+                {
+                    LessonStepSO step = l6.steps[s];
+                    Assert(step != null, $"Paso {s + 1} de Lección 7 no debe ser nulo", ref total, ref passed);
+                    if (step != null)
+                    {
+                        Assert(!string.IsNullOrWhiteSpace(step.stepTitle), $"Paso {s + 1} de Lección 7 debe tener stepTitle", ref total, ref passed);
+                        Assert(!string.IsNullOrWhiteSpace(step.instructionText), $"Paso {s + 1} de Lección 7 debe tener instructionText", ref total, ref passed);
+                        Assert(step.completionMode == LessonStepCompletionMode.ActionRequired, $"Paso {s + 1} de Lección 7 debe ser ActionRequired", ref total, ref passed);
+                        Assert(s < expectedActions.Length && step.requiredAction == expectedActions[s],
+                            $"Paso {s + 1} de Lección 7 debe tener requiredAction = {expectedActions[s]} (actual: {step.requiredAction})", ref total, ref passed);
+                        Assert(step.allowedControls == CockpitControlFlags.All, $"Paso {s + 1} de Lección 7 debe permitir CockpitControlFlags.All", ref total, ref passed);
+
+                        // Validar que no contenga referencias a controles no VR
+                        AssertVRTextDiscipline(step.instructionText, $"Lección 7 Paso {s + 1}", ref total, ref passed);
+                    }
+                }
+            }
+        }
+
+        // =========================================================================
+        // 3. Verificación de Escena de Lección 6
+        // =========================================================================
+
+        private static void VerifyLesson06Scene(ref int total, ref int passed)
+        {
+            Debug.Log("--- 3. Verificación de Escena de Lección 6 (Lesson_06_TurnIntersections.unity) ---");
+
+            Assert(File.Exists(Lesson06TurnIntersectionsSetup.TARGET_SCENE_PATH),
+                $"Archivo de escena {Lesson06TurnIntersectionsSetup.TARGET_SCENE_PATH} debe existir en el proyecto", ref total, ref passed);
 
             Scene scene = SceneManager.GetActiveScene();
-            if (scene.path != Lesson05TurnIntersectionsSetup.TARGET_SCENE_PATH)
+            if (scene.path != Lesson06TurnIntersectionsSetup.TARGET_SCENE_PATH)
             {
-                scene = EditorSceneManager.OpenScene(Lesson05TurnIntersectionsSetup.TARGET_SCENE_PATH, OpenSceneMode.Single);
+                scene = EditorSceneManager.OpenScene(Lesson06TurnIntersectionsSetup.TARGET_SCENE_PATH, OpenSceneMode.Single);
             }
-            Assert(scene.IsValid() && scene.isLoaded, "Escena de Lección 5 debe abrir limpiamente", ref total, ref passed);
+            Assert(scene.IsValid() && scene.isLoaded, "Escena de Lección 6 debe abrir limpiamente", ref total, ref passed);
 
             VehicleController vehicle = UnityEngine.Object.FindAnyObjectByType<VehicleController>();
-            Assert(vehicle != null, "VehicleController (Car09) debe existir en la escena de Lección 5", ref total, ref passed);
+            Assert(vehicle != null, "VehicleController (Car09) debe existir en la escena de Lección 6", ref total, ref passed);
 
             if (vehicle != null)
             {
@@ -264,22 +264,22 @@ namespace PrimerVolante.Testing.Editor
                 Assert(lockMgr != null, "CockpitControlLockManager debe estar presente en Car09", ref total, ref passed);
 
                 LessonHUDPanel hud = UnityEngine.Object.FindAnyObjectByType<LessonHUDPanel>();
-                Assert(hud != null, "LessonHUDPanel debe estar presente en la escena de Lección 5", ref total, ref passed);
+                Assert(hud != null, "LessonHUDPanel debe estar presente en la escena de Lección 6", ref total, ref passed);
             }
 
             VRScreenFader fader = UnityEngine.Object.FindAnyObjectByType<VRScreenFader>();
-            Assert(fader != null, "VRScreenFader debe estar presente en la escena de Lección 5", ref total, ref passed);
+            Assert(fader != null, "VRScreenFader debe estar presente en la escena de Lección 6", ref total, ref passed);
 
             LessonManager manager = UnityEngine.Object.FindAnyObjectByType<LessonManager>();
-            Assert(manager != null, "LessonManager debe estar presente en la escena de Lección 5", ref total, ref passed);
+            Assert(manager != null, "LessonManager debe estar presente en la escena de Lección 6", ref total, ref passed);
             if (manager != null)
             {
-                Assert(manager.ActiveLesson != null && manager.ActiveLesson.lessonId == "LESSON_05",
-                    "LessonManager debe tener asignada la Lección 5 como ActiveLesson", ref total, ref passed);
+                Assert(manager.ActiveLesson != null && manager.ActiveLesson.lessonId == "LESSON_06",
+                    "LessonManager debe tener asignada la Lección 6 como ActiveLesson", ref total, ref passed);
             }
 
-            Lesson05TurnIntersectionsController ctrl = UnityEngine.Object.FindAnyObjectByType<Lesson05TurnIntersectionsController>();
-            Assert(ctrl != null, "Lesson05TurnIntersectionsController debe estar presente en la escena", ref total, ref passed);
+            Lesson06TurnIntersectionsController ctrl = UnityEngine.Object.FindAnyObjectByType<Lesson06TurnIntersectionsController>();
+            Assert(ctrl != null, "Lesson06TurnIntersectionsController debe estar presente en la escena", ref total, ref passed);
 
             GameObject warningLine = GameObject.Find("WarningLine_20m_Asphalt");
             Assert(warningLine != null, "WarningLine_20m_Asphalt debe existir en la escena a 20m de la esquina", ref total, ref passed);
@@ -288,7 +288,7 @@ namespace PrimerVolante.Testing.Editor
             Assert(warningGate != null, "WarningGate_20m_Hologram debe existir como portal holográfico a 20m de la esquina", ref total, ref passed);
 
             GameObject gpsRoute = GameObject.Find(GPSNavigationSceneSetup.ROUTE_OBJECT_NAME);
-            Assert(gpsRoute != null, "GPS_Circuit_Route (SplineContainer) debe existir en la escena de Lección 5 para navegación GPS", ref total, ref passed);
+            Assert(gpsRoute != null, "GPS_Circuit_Route (SplineContainer) debe existir en la escena de Lección 6 para navegación GPS", ref total, ref passed);
             if (gpsRoute != null)
             {
                 var sc = gpsRoute.GetComponent<UnityEngine.Splines.SplineContainer>();
@@ -303,37 +303,37 @@ namespace PrimerVolante.Testing.Editor
             Assert(smallSignal != null, "TrafficSignal_Step03_Small debe existir a la altura de los ojos en la senda para el Paso 3", ref total, ref passed);
             if (ctrl != null)
             {
-                Assert(ctrl.TrafficLight != null, "Lesson05TurnIntersectionsController debe tener asignado TrafficLight", ref total, ref passed);
-                Assert(ctrl.SecondaryTrafficLight != null, "Lesson05TurnIntersectionsController debe tener asignado SecondaryTrafficLight", ref total, ref passed);
+                Assert(ctrl.TrafficLight != null, "Lesson06TurnIntersectionsController debe tener asignado TrafficLight", ref total, ref passed);
+                Assert(ctrl.SecondaryTrafficLight != null, "Lesson06TurnIntersectionsController debe tener asignado SecondaryTrafficLight", ref total, ref passed);
             }
 
-            GameObject spawns = GameObject.Find("Lesson05_SpawnPoints");
-            Assert(spawns != null && spawns.transform.childCount >= 4, "Lesson05_SpawnPoints debe contener al menos 4 puntos de spawn", ref total, ref passed);
+            GameObject spawns = GameObject.Find("Lesson06_SpawnPoints");
+            Assert(spawns != null && spawns.transform.childCount >= 4, "Lesson06_SpawnPoints debe contener al menos 4 puntos de spawn", ref total, ref passed);
         }
 
         // =========================================================================
-        // 4. Verificación de Escena de Lección 6
+        // 4. Verificación de Escena de Lección 7
         // =========================================================================
 
-        private static void VerifyLesson06Scene(ref int total, ref int passed)
+        private static void VerifyLesson07Scene(ref int total, ref int passed)
         {
-            Debug.Log("--- 4. Verificación de Escena de Lección 6 (Lesson_06_ParkingManeuvers.unity) ---");
+            Debug.Log("--- 4. Verificación de Escena de Lección 7 (Lesson_07_ParkingManeuvers.unity) ---");
 
-            Assert(File.Exists(Lesson06ParkingSetup.TARGET_SCENE_PATH),
-                $"Archivo de escena {Lesson06ParkingSetup.TARGET_SCENE_PATH} debe existir en el proyecto", ref total, ref passed);
+            Assert(File.Exists(Lesson07ParkingSetup.TARGET_SCENE_PATH),
+                $"Archivo de escena {Lesson07ParkingSetup.TARGET_SCENE_PATH} debe existir en el proyecto", ref total, ref passed);
 
             Scene scene = SceneManager.GetActiveScene();
-            if (scene.path != Lesson06ParkingSetup.TARGET_SCENE_PATH)
+            if (scene.path != Lesson07ParkingSetup.TARGET_SCENE_PATH)
             {
-                scene = EditorSceneManager.OpenScene(Lesson06ParkingSetup.TARGET_SCENE_PATH, OpenSceneMode.Single);
+                scene = EditorSceneManager.OpenScene(Lesson07ParkingSetup.TARGET_SCENE_PATH, OpenSceneMode.Single);
             }
-            Assert(scene.IsValid() && scene.isLoaded, "Escena de Lección 6 debe abrir limpiamente", ref total, ref passed);
+            Assert(scene.IsValid() && scene.isLoaded, "Escena de Lección 7 debe abrir limpiamente", ref total, ref passed);
 
             VehicleController vehicle = UnityEngine.Object.FindAnyObjectByType<VehicleController>();
-            Assert(vehicle != null, "VehicleController (Car09) debe existir en la escena de Lección 6", ref total, ref passed);
+            Assert(vehicle != null, "VehicleController (Car09) debe existir en la escena de Lección 7", ref total, ref passed);
 
             TurnSignalExemptZone exemptZone = UnityEngine.Object.FindAnyObjectByType<TurnSignalExemptZone>();
-            Assert(exemptZone != null, "TurnSignalExemptZone debe existir en el playón de dársenas de Lección 6", ref total, ref passed);
+            Assert(exemptZone != null, "TurnSignalExemptZone debe existir en el playón de dársenas de Lección 7", ref total, ref passed);
             if (exemptZone != null)
             {
                 BoxCollider box = exemptZone.GetComponent<BoxCollider>();
@@ -366,15 +366,15 @@ namespace PrimerVolante.Testing.Editor
                 ref total, ref passed);
 
             LessonManager manager = UnityEngine.Object.FindAnyObjectByType<LessonManager>();
-            Assert(manager != null, "LessonManager debe estar presente en la escena de Lección 6", ref total, ref passed);
+            Assert(manager != null, "LessonManager debe estar presente en la escena de Lección 7", ref total, ref passed);
             if (manager != null)
             {
-                Assert(manager.ActiveLesson != null && manager.ActiveLesson.lessonId == "LESSON_06",
-                    "LessonManager debe tener asignada la Lección 6 como ActiveLesson", ref total, ref passed);
+                Assert(manager.ActiveLesson != null && manager.ActiveLesson.lessonId == "LESSON_07",
+                    "LessonManager debe tener asignada la Lección 7 como ActiveLesson", ref total, ref passed);
             }
 
-            Lesson06ParkingController ctrl = UnityEngine.Object.FindAnyObjectByType<Lesson06ParkingController>();
-            Assert(ctrl != null, "Lesson06ParkingController debe estar presente en la escena", ref total, ref passed);
+            Lesson07ParkingController ctrl = UnityEngine.Object.FindAnyObjectByType<Lesson07ParkingController>();
+            Assert(ctrl != null, "Lesson07ParkingController debe estar presente en la escena", ref total, ref passed);
 
             // Validar recuadros amarillos demarcados en el asfalto para guiar visualmente al alumno
             GameObject hl45 = GameObject.Find("GroundVisual_YellowZone_45");

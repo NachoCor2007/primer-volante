@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c08a250539fc03546a951f514f400827, type: 3}
-  m_Name: Lesson05_Step02_TurnSignal20mDistance
+  m_Name: Lesson07_Step02_DiagonalParking45
   m_EditorClassIdentifier: Assembly-CSharp::PrimerVolante.Lessons.LessonStepSO
-  stepTitle: "Anticipaci\xF3n 20 Metros"
-  instructionText: "Acelera y activa el gui\xF1o derecho ANTES de cruzar el portal de 20m. Luego completa el giro."
+  stepTitle: "Maniobra a 45\xB0 (Espiga)"
+  instructionText: Avanza y entra de frente centrado en el recuadro amarillo hasta detenerte.
   completionMode: 1
-  requiredAction: 26
-  actionNumericParameter: 20
+  requiredAction: 30
+  actionNumericParameter: 0
   allowedControls: -1
-  highlightTargetName: VRTurnSignal
+  highlightTargetName: 
   ambienceIntensity: 0

@@ -12487,7 +12487,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1646188706}
   m_Layer: 0
-  m_Name: Lesson06_SpawnPoints
+  m_Name: Lesson07_SpawnPoints
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16692,6 +16692,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 80398c11d933ac948a2f143fb8aebf93, type: 2}
   - {fileID: 11400000, guid: bef167e7fd0481a488fec783c4a93d8f, type: 2}
   - {fileID: 11400000, guid: 2db03edfab6d12f4a8deda70f71d6d04, type: 2}
+  - {fileID: 11400000, guid: 7a070000000000000000000000000000, type: 2}
   - {fileID: 11400000, guid: 8e6fca73c780cdd45be4b31de322dade, type: 2}
   - {fileID: 11400000, guid: 74fc19b2356e5eb48a94a28e40e9d6c4, type: 2}
   m_AutoStartOnStart: 1
@@ -16747,7 +16748,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 78eb1c2b028a4a344ad2d09221ffacc8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PrimerVolante.Lessons.Lesson06ParkingController
+  m_EditorClassIdentifier: Assembly-CSharp::PrimerVolante.Lessons.Lesson07ParkingController
   m_LessonManager: {fileID: 2051374987}
   m_VehicleController: {fileID: 35780140}
   m_HUDPanel: {fileID: 1963091738}

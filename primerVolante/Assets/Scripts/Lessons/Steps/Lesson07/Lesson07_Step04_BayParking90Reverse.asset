@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c08a250539fc03546a951f514f400827, type: 3}
-  m_Name: Lesson05_Step01_TurnSignalIntro
+  m_Name: Lesson07_Step04_BayParking90Reverse
   m_EditorClassIdentifier: Assembly-CSharp::PrimerVolante.Lessons.LessonStepSO
-  stepTitle: "Giro a la Derecha (90\xB0)"
-  instructionText: "1. Coloca el gui\xF1o hacia arriba (derecha).\n2. Avanza y dobla la esquina en tu carril."
+  stepTitle: "Maniobra a 90\xB0 (Culata)"
+  instructionText: "Pasa la d\xE1rsena, pon Reversa (R) y estaciona de culata dentro del recuadro amarillo."
   completionMode: 1
-  requiredAction: 25
+  requiredAction: 32
   actionNumericParameter: 0
   allowedControls: -1
-  highlightTargetName: VRTurnSignal
+  highlightTargetName: 
   ambienceIntensity: 0

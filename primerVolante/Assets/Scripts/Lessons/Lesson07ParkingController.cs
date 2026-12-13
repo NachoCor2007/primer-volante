@@ -7,7 +7,7 @@ using PrimerVolante.VR;
 namespace PrimerVolante.Lessons
 {
     /// <summary>
-    /// Controlador integral de la Lección 6: Maniobras de Estacionamiento.
+    /// Controlador integral de la Lección 7: Maniobras de Estacionamiento.
     /// Supervisa las maniobras en las tres dársenas reglamentarias:
     /// 1. Dársena a 45° (en espiga / diagonal).
     /// 2. Dársena a 90° (en batería perpendicular de reversa).
@@ -17,9 +17,9 @@ namespace PrimerVolante.Lessons
     /// Cumple estrictamente la regla de cero APIs obsoletas (AGENTS.md).
     /// </summary>
     [DisallowMultipleComponent]
-    public class Lesson06ParkingController : MonoBehaviour
+    public class Lesson07ParkingController : MonoBehaviour
     {
-        private static Lesson06ParkingController s_Instance;
+        private static Lesson07ParkingController s_Instance;
 
         [Header("Subsistemas de Lección")]
         [SerializeField] private LessonManager m_LessonManager;
@@ -56,7 +56,7 @@ namespace PrimerVolante.Lessons
         private int m_CurrentStepIndex = -1;
         private Coroutine m_TransitionCoroutine;
 
-        public static Lesson06ParkingController Instance => s_Instance;
+        public static Lesson07ParkingController Instance => s_Instance;
         public LessonManager LessonManager => m_LessonManager;
         public VehicleController Vehicle => m_VehicleController;
         public ParkingZoneTrigger Diagonal45Zone => m_Diagonal45Zone;

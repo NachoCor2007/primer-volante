@@ -16,7 +16,7 @@ namespace PrimerVolante.MainMenu
     public class LessonListPanel : MonoBehaviour
     {
         [Header("Contenido")]
-        [Tooltip("Lecciones a listar, en orden (LessonData_01..06).")]
+        [Tooltip("Lecciones a listar, en orden (LessonData_01..07).")]
         [SerializeField] private List<LessonDefinitionSO> m_Lessons = new List<LessonDefinitionSO>();
 
         [Tooltip("Contenedor de los ítems (con VerticalLayoutGroup). Si se deja vacío se usa este mismo transform.")]
