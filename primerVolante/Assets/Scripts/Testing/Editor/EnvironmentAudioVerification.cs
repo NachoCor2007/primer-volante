@@ -40,6 +40,7 @@ namespace PrimerVolante.Testing.Editor
             VerifyClips(ref total, ref passed);
             VerifyPrefabs(mixer, ref total, ref passed);
             VerifyScene(mixer, ref total, ref passed);
+            VerifyCityMasterScene(mixer, ref total, ref passed);
             VerifyPureFunctions(ref total, ref passed);
             VerifyLessonStep(ref total, ref passed);
             VerifyVoiceBudget(ref total, ref passed);
@@ -222,6 +223,56 @@ namespace PrimerVolante.Testing.Editor
             try
             {
                 VerifySceneContents(scene, mixer, ref total, ref passed);
+            }
+            finally
+            {
+                if (openedHere) EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        // City_Master es la ciudad que las lecciones y el circuito cargan de forma aditiva: lleva el mismo ambiente
+        // (director, zonas, emisores, alarma) pero no la intersección, el oyente, los NPC ni Car09, que vienen de cada lección.
+        private static void VerifyCityMasterScene(AudioMixer mixer, ref int total, ref int passed)
+        {
+            string path = EnvironmentAudioSetup.CITY_MASTER_SCENE_PATH;
+            Scene scene = SceneManager.GetSceneByPath(path);
+            bool openedHere = false;
+            if (!scene.IsValid() || !scene.isLoaded)
+            {
+                scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+                openedHere = true;
+            }
+
+            try
+            {
+                GameObject[] roots = scene.GetRootGameObjects();
+                GameObject env = roots.FirstOrDefault(g => g.name == EnvironmentAudioSetup.ROOT_NAME);
+                Assert(env != null, "City_Master: existe Audio_Environment", ref total, ref passed);
+                if (env == null) return;
+
+                AmbienceDirector[] directors = roots.SelectMany(r => r.GetComponentsInChildren<AmbienceDirector>(true)).ToArray();
+                AmbienceDirector director = directors.FirstOrDefault();
+                AudioMixerGroup ambience = EnvironmentAudioSetup.FindGroup(mixer, "Ambience");
+                AudioMixerGroup alerts = EnvironmentAudioSetup.FindGroup(mixer, "Alerts");
+                Assert(directors.Length == 1 && director.gameObject == env && director.Mixer == mixer && director.AmbienceGroup == ambience
+                       && director.FallbackProfile == EnvironmentAudioSetup.LoadProfile<AmbienceZoneProfile>(EnvironmentAudioSetup.ZONE_TOWN),
+                    "City_Master: un solo AmbienceDirector con mixer, grupo Ambience y respaldo Pueblo", ref total, ref passed);
+
+                AmbienceZone[] zones = env.GetComponentsInChildren<AmbienceZone>(true);
+                Assert(zones.Length == 4 && zones.All(z => z.Profile != null), $"City_Master: 4 zonas con perfil (encontradas {zones.Length})", ref total, ref passed);
+
+                AmbientEmitter[] emitters = env.GetComponentsInChildren<AmbientEmitter>(true);
+                int expected = EnvironmentAudioSetup.ComputeEmitters(scene).Count;
+                Assert(expected > 0 && emitters.Length == expected && emitters.All(e => e.Profile != null && e.MixerGroup == ambience),
+                    $"City_Master: emisores con perfil en el grupo Ambience ({emitters.Length}/{expected})", ref total, ref passed);
+
+                ParkedCarAlarm[] alarms = roots.SelectMany(r => r.GetComponentsInChildren<ParkedCarAlarm>(true)).ToArray();
+                Assert(alarms.Length == 1 && alarms[0].Source != null && alarms[0].Source.outputAudioMixerGroup == alerts,
+                    "City_Master: un solo ParkedCarAlarm en Alerts", ref total, ref passed);
+
+                // El oyente lo pone la lección (XR Origin): uno acá daría dos AudioListener al cargarla.
+                int listeners = roots.SelectMany(r => r.GetComponentsInChildren<AudioListener>(true)).Count();
+                Assert(listeners == 0, $"City_Master: sin AudioListener propio (hay {listeners})", ref total, ref passed);
             }
             finally
             {
