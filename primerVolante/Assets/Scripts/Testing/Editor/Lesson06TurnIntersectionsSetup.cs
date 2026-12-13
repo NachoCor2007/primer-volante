@@ -15,42 +15,42 @@ using PrimerVolante.VR;
 namespace PrimerVolante.Testing.Editor
 {
     /// <summary>
-    /// Herramienta de Editor idempotente para configurar y ensamblar la Lección 5:
+    /// Herramienta de Editor idempotente para configurar y ensamblar la Lección 6:
     /// "Giros e Intersecciones" (TASK-301 / Issue #10 / PRI-46).
-    /// Clona de forma segura Lesson_01_BasicDriving.unity a Assets/Scenes/Lessons/Lesson_05_TurnIntersections.unity,
+    /// Clona de forma segura Lesson_01_BasicDriving.unity a Assets/Scenes/Lessons/Lesson_06_TurnIntersections.unity,
     /// crea los ScriptableObjects correspondientes y configura la señalización dinámica (regla estricta de 20 m),
     /// la línea de advertencia en el asfalto, el cruce semaforizado y la mecánica de reintento suave en VR.
     /// Cumple estrictamente la regla de cero APIs obsoletas (AGENTS.md).
     /// </summary>
-    public static class Lesson05TurnIntersectionsSetup
+    public static class Lesson06TurnIntersectionsSetup
     {
         public const string ORIGINAL_SCENE_PATH = "Assets/Scenes/Lessons/Lesson_01_BasicDriving.unity";
         public const string TARGET_SCENE_DIR = "Assets/Scenes/Lessons";
-        public const string TARGET_SCENE_PATH = "Assets/Scenes/Lessons/Lesson_05_TurnIntersections.unity";
+        public const string TARGET_SCENE_PATH = "Assets/Scenes/Lessons/Lesson_06_TurnIntersections.unity";
 
         public const string CURRICULUM_DIR = "Assets/Scripts/Lessons/Curriculum";
-        public const string STEPS_DIR = "Assets/Scripts/Lessons/Steps/Lesson05";
-        public const string LESSON_05_PATH = "Assets/Scripts/Lessons/Curriculum/LessonData_05.asset";
+        public const string STEPS_DIR = "Assets/Scripts/Lessons/Steps/Lesson06";
+        public const string LESSON_06_PATH = "Assets/Scripts/Lessons/Curriculum/LessonData_06.asset";
 
         public const string WARNING_GATE_MAT_PATH = "Assets/Environment/Materials/M_WarningGate_Translucent.mat";
         public const string YELLOW_ZONE_MAT_PATH = "Assets/Environment/Materials/M_Parking_YellowZone.mat";
 
-        [MenuItem("Tools/Primer Volante/Lessons/Setup Lesson 5 Scene")]
-        public static void SetupLesson05()
+        [MenuItem("Tools/Primer Volante/Lessons/Setup Lesson 6 Scene")]
+        public static void SetupLesson06()
         {
             Debug.Log("=================================================================");
-            Debug.Log("🚀 [Lesson05TurnIntersectionsSetup] Iniciando configuración de Lección 5...");
+            Debug.Log("🚀 [Lesson06TurnIntersectionsSetup] Iniciando configuración de Lección 6...");
             Debug.Log("=================================================================");
 
             EnsureDirectories();
 
-            // 1. Crear o actualizar los ScriptableObjects de la Lección 5
-            LessonDefinitionSO lessonData = CreateOrUpdateLesson05Assets();
+            // 1. Crear o actualizar los ScriptableObjects de la Lección 6
+            LessonDefinitionSO lessonData = CreateOrUpdateLesson06Assets();
 
             // 2. Asegurar que la escena clonada exista
             EnsureClonedSceneExists();
 
-            // 3. Abrir la escena de la Lección 5 si no está abierta
+            // 3. Abrir la escena de la Lección 6 si no está abierta
             Scene scene = SceneManager.GetActiveScene();
             if (scene.path != TARGET_SCENE_PATH)
             {
@@ -58,7 +58,7 @@ namespace PrimerVolante.Testing.Editor
             }
             if (!scene.IsValid() || !scene.isLoaded)
             {
-                Debug.LogError($"[Lesson05TurnIntersectionsSetup] ❌ No se pudo abrir la escena: {TARGET_SCENE_PATH}");
+                Debug.LogError($"[Lesson06TurnIntersectionsSetup] ❌ No se pudo abrir la escena: {TARGET_SCENE_PATH}");
                 return;
             }
 
@@ -66,7 +66,7 @@ namespace PrimerVolante.Testing.Editor
             GameObject car09 = EnsureCar09InScene(scene);
             if (car09 == null)
             {
-                Debug.LogError("[Lesson05TurnIntersectionsSetup] ❌ No se pudo encontrar o configurar Car09 en la escena.");
+                Debug.LogError("[Lesson06TurnIntersectionsSetup] ❌ No se pudo encontrar o configurar Car09 en la escena.");
                 return;
             }
 
@@ -109,7 +109,7 @@ namespace PrimerVolante.Testing.Editor
             // 9. Crear la línea de advertencia en el asfalto y el pórtico holográfico (a 20m de la esquina) para el Paso 2
             Transform warningLine = EnsureWarningLine20m(scene);
 
-            // 10. Limpiar vehículos y peatones residuales que obstruyen el circuito en la Lección 5
+            // 10. Limpiar vehículos y peatones residuales que obstruyen el circuito en la Lección 6
             CleanResidualObstacles(scene);
 
             // 11. Configurar o encontrar el semáforo para el Paso 3 (Props_Traffic Signal_big 10)
@@ -141,7 +141,7 @@ namespace PrimerVolante.Testing.Editor
             // 12. Configurar Pantalla Diegética de GPS y Trazado de Ruta Urbana en Car09
             GPSRouteRenderer routeRenderer = SetupGPSCircuitInScene(scene, car09);
 
-            // 13. Configurar LessonHUDPanel, LessonManager y Lesson05TurnIntersectionsController
+            // 13. Configurar LessonHUDPanel, LessonManager y Lesson06TurnIntersectionsController
             SetupLessonControllers(scene, car09, lessonData, spawnPoints, warningLine, stopLine, trafficLight, secondaryTrafficLight, screenFader, turnDetector, routeRenderer);
 
             // 14. Asegurar zonas exentas en prefabs e infracciones en la escena
@@ -153,9 +153,9 @@ namespace PrimerVolante.Testing.Editor
             AssetDatabase.SaveAssets();
 
             Debug.Log("=================================================================");
-            Debug.Log("✅ [Lesson05TurnIntersectionsSetup] ¡Lección 5 configurada exitosamente!");
+            Debug.Log("✅ [Lesson06TurnIntersectionsSetup] ¡Lección 6 configurada exitosamente!");
             Debug.Log($"   Escena: {TARGET_SCENE_PATH}");
-            Debug.Log($"   Asset:  {LESSON_05_PATH}");
+            Debug.Log($"   Asset:  {LESSON_06_PATH}");
             Debug.Log("=================================================================");
         }
 
@@ -183,15 +183,15 @@ namespace PrimerVolante.Testing.Editor
             }
             if (!AssetDatabase.IsValidFolder(STEPS_DIR))
             {
-                AssetDatabase.CreateFolder("Assets/Scripts/Lessons/Steps", "Lesson05");
+                AssetDatabase.CreateFolder("Assets/Scripts/Lessons/Steps", "Lesson06");
             }
         }
 
-        public static LessonDefinitionSO CreateOrUpdateLesson05Assets()
+        public static LessonDefinitionSO CreateOrUpdateLesson06Assets()
         {
             EnsureDirectories();
 
-            LessonStepSO step1 = CreateOrUpdateStep("Lesson05_Step01_TurnSignalIntro",
+            LessonStepSO step1 = CreateOrUpdateStep("Lesson06_Step01_TurnSignalIntro",
                 "Giro a la Derecha (90°)",
                 "1. Coloca el guiño hacia arriba (derecha).\n2. Avanza y dobla la esquina en tu carril.",
                 LessonStepCompletionMode.ActionRequired,
@@ -200,7 +200,7 @@ namespace PrimerVolante.Testing.Editor
                 CockpitControlFlags.All,
                 "VRTurnSignal");
 
-            LessonStepSO step2 = CreateOrUpdateStep("Lesson05_Step02_TurnSignal20mDistance",
+            LessonStepSO step2 = CreateOrUpdateStep("Lesson06_Step02_TurnSignal20mDistance",
                 "Anticipación 20 Metros",
                 "Acelera y activa el guiño derecho ANTES de cruzar el portal de 20m. Luego completa el giro.",
                 LessonStepCompletionMode.ActionRequired,
@@ -209,7 +209,7 @@ namespace PrimerVolante.Testing.Editor
                 CockpitControlFlags.All,
                 "VRTurnSignal");
 
-            LessonStepSO step3 = CreateOrUpdateStep("Lesson05_Step03_TrafficLightIntersection",
+            LessonStepSO step3 = CreateOrUpdateStep("Lesson06_Step03_TrafficLightIntersection",
                 "Semáforo y Giro a la Derecha",
                 "Frena ante la línea amarilla y el semáforo en rojo con guiño derecho. Al cambiar a verde, dobla a la derecha.",
                 LessonStepCompletionMode.ActionRequired,
@@ -218,7 +218,7 @@ namespace PrimerVolante.Testing.Editor
                 CockpitControlFlags.All,
                 "VRTurnSignal");
 
-            LessonStepSO step4 = CreateOrUpdateStep("Lesson05_Step04_LeftTurnCrossing",
+            LessonStepSO step4 = CreateOrUpdateStep("Lesson06_Step04_LeftTurnCrossing",
                 "Giro a la Izquierda",
                 "Coloca el guiño hacia abajo (izquierda) con anticipación y gira 90° a la izquierda sin invadir contramano.",
                 LessonStepCompletionMode.ActionRequired,
@@ -227,15 +227,15 @@ namespace PrimerVolante.Testing.Editor
                 CockpitControlFlags.All,
                 "VRTurnSignal");
 
-            LessonDefinitionSO lesson = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(LESSON_05_PATH);
+            LessonDefinitionSO lesson = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(LESSON_06_PATH);
             if (lesson == null)
             {
                 lesson = ScriptableObject.CreateInstance<LessonDefinitionSO>();
-                AssetDatabase.CreateAsset(lesson, LESSON_05_PATH);
+                AssetDatabase.CreateAsset(lesson, LESSON_06_PATH);
             }
 
-            lesson.lessonId = "LESSON_05";
-            lesson.lessonTitle = "Lección 5: Giros e Intersecciones";
+            lesson.lessonId = "LESSON_06";
+            lesson.lessonTitle = "Lección 6: Giros e Intersecciones";
             lesson.steps = new List<LessonStepSO> { step1, step2, step3, step4 };
 
             EditorUtility.SetDirty(lesson);
@@ -272,7 +272,7 @@ namespace PrimerVolante.Testing.Editor
             if (!File.Exists(TARGET_SCENE_PATH))
             {
                 string source = File.Exists(ORIGINAL_SCENE_PATH) ? ORIGINAL_SCENE_PATH : Lesson01SceneSetup.ORIGINAL_SCENE_PATH;
-                Debug.Log($"[Lesson05TurnIntersectionsSetup] 📋 Clonando escena base desde {source} hacia {TARGET_SCENE_PATH}...");
+                Debug.Log($"[Lesson06TurnIntersectionsSetup] 📋 Clonando escena base desde {source} hacia {TARGET_SCENE_PATH}...");
                 File.Copy(source, TARGET_SCENE_PATH, true);
                 AssetDatabase.ImportAsset(TARGET_SCENE_PATH, ImportAssetOptions.ForceSynchronousImport);
             }
@@ -292,10 +292,10 @@ namespace PrimerVolante.Testing.Editor
 
         private static Transform[] EnsureSpawnPoints(Scene scene)
         {
-            GameObject container = GameObject.Find("Lesson05_SpawnPoints");
+            GameObject container = GameObject.Find("Lesson06_SpawnPoints");
             if (container == null)
             {
-                container = new GameObject("Lesson05_SpawnPoints");
+                container = new GameObject("Lesson06_SpawnPoints");
                 SceneManager.MoveGameObjectToScene(container, scene);
             }
 
@@ -539,7 +539,7 @@ namespace PrimerVolante.Testing.Editor
                 if (obj != null)
                 {
                     obj.SetActive(false);
-                    Debug.Log($"[Lesson05TurnIntersectionsSetup] 🧹 Objeto residual desactivado: {name}");
+                    Debug.Log($"[Lesson06TurnIntersectionsSetup] 🧹 Objeto residual desactivado: {name}");
                 }
             }
 
@@ -636,7 +636,7 @@ namespace PrimerVolante.Testing.Editor
             WrongWayDetector wrongWay = car09.GetComponent<WrongWayDetector>();
             InfractionManager infractionMgr = UnityEngine.Object.FindAnyObjectByType<InfractionManager>();
 
-            lessonData = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(LESSON_05_PATH);
+            lessonData = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(LESSON_06_PATH);
 
             // Configurar LessonManager
             var so = new SerializedObject(manager);
@@ -665,9 +665,9 @@ namespace PrimerVolante.Testing.Editor
             }
             so.ApplyModifiedProperties();
 
-            // Configurar Lesson05TurnIntersectionsController
-            Lesson05TurnIntersectionsController ctrl = managerObj.GetComponent<Lesson05TurnIntersectionsController>();
-            if (ctrl == null) ctrl = managerObj.AddComponent<Lesson05TurnIntersectionsController>();
+            // Configurar Lesson06TurnIntersectionsController
+            Lesson06TurnIntersectionsController ctrl = managerObj.GetComponent<Lesson06TurnIntersectionsController>();
+            if (ctrl == null) ctrl = managerObj.AddComponent<Lesson06TurnIntersectionsController>();
 
             var soCtrl = new SerializedObject(ctrl);
             soCtrl.FindProperty("m_LessonManager").objectReferenceValue = manager;

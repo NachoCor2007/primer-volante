@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c08a250539fc03546a951f514f400827, type: 3}
-  m_Name: Lesson07_Step05_MirrorHalfCarRule
+  m_Name: Lesson06_Step01_TurnSignalIntro
   m_EditorClassIdentifier: Assembly-CSharp::PrimerVolante.Lessons.LessonStepSO
-  stepTitle: "Detenci\xF3n y Cambio a Reversa"
-  instructionText: "\xA1Excelente slalom hacia adelante! Det\xE9n el auto por completo en la d\xE1rsena. Pisa el freno y coloca la palanca de cambios en Reversa (R)."
+  stepTitle: "Giro a la Derecha (90\xB0)"
+  instructionText: "1. Coloca el gui\xF1o hacia arriba (derecha).\n2. Avanza y dobla la esquina en tu carril."
   completionMode: 1
-  requiredAction: 12
+  requiredAction: 25
   actionNumericParameter: 0
   allowedControls: -1
-  highlightTargetName: VRGearShifter
+  highlightTargetName: VRTurnSignal
   ambienceIntensity: 0

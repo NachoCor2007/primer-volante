@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c08a250539fc03546a951f514f400827, type: 3}
-  m_Name: Lesson07_Step07_SecureVehicle
+  m_Name: Lesson05_Step02_StartAndDrive
   m_EditorClassIdentifier: Assembly-CSharp::PrimerVolante.Lessons.LessonStepSO
-  stepTitle: "Asegurar el Veh\xEDculo"
-  instructionText: "Det\xE9n la marcha, coloca la palanca de cambios en Parking (P) y acciona el freno de mano hacia arriba para finalizar la lecci\xF3n exitosamente."
+  stepTitle: Encendido del Motor
+  instructionText: "Presiona el bot\xF3n START para encender el motor del veh\xEDculo."
   completionMode: 1
-  requiredAction: 22
+  requiredAction: 8
   actionNumericParameter: 0
   allowedControls: -1
-  highlightTargetName: VRGearShifter
+  highlightTargetName: StartButton
   ambienceIntensity: 0
