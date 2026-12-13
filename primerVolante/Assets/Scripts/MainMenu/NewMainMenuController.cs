@@ -242,6 +242,13 @@ namespace PrimerVolante.MainMenu
             DisconnectPauseMenu();
         }
 
+        /// <summary>Canvas raíz del menú: superficie donde termina el rayo persistente.</summary>
+        private RectTransform MenuCanvasRect()
+        {
+            Canvas canvas = GetComponentInParent<Canvas>(true);
+            return canvas != null ? canvas.rootCanvas.transform as RectTransform : null;
+        }
+
         /// <summary>
         /// Instala el clic en toda la raíz del canvas del menú (idempotente, incluye botones inactivos). El clic va por el
         /// <c>UIClickSoundTrigger</c> de cada botón y por <see cref="TryClickButton"/>; no usa <c>onClick</c> porque este
@@ -304,8 +311,9 @@ namespace PrimerVolante.MainMenu
 
                 if (enable)
                 {
-                    // El rayo del menú principal queda siempre visible y largo: los testers lo perdían al apuntar fuera de la UI.
-                    UIOnlyFarCasting.Request(m_FarCastInteractors[i], this, keepRayVisible: true);
+                    // El rayo del menú principal queda siempre visible: los testers lo perdían al apuntar fuera de la UI. Mide hasta
+                    // el plano del canvas para no atravesar el menú (fondo y encabezado no son raycast target).
+                    UIOnlyFarCasting.Request(m_FarCastInteractors[i], this, keepRayVisible: true, rayStopSurface: MenuCanvasRect());
                 }
                 else
                 {

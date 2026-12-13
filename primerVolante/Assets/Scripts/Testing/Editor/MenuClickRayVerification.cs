@@ -233,6 +233,53 @@ namespace PrimerVolante.Testing.Editor
             VerifyRay(interactor);
         }
 
+        private static void VerifyStopSurface(NearFarInteractor interactor, UIOnlyFarCasting comp, CurveVisualController visual,
+            GameObject persistent, float origResting)
+        {
+            Transform origin = interactor.farInteractionCaster != null && interactor.farInteractionCaster.castOrigin != null
+                ? interactor.farInteractionCaster.castOrigin
+                : interactor.transform;
+            var surfaceGo = new GameObject("TmpRayStopSurface", typeof(RectTransform));
+            try
+            {
+                var surface = (RectTransform)surfaceGo.transform;
+                Vector3 o = origin.position, f = origin.forward;
+
+                // Función pura.
+                surface.SetPositionAndRotation(o + f * 1.5f, Quaternion.LookRotation(f));
+                Check(Mathf.Abs(UIOnlyFarCasting.LengthToSurface(o, f, surface, 0.25f, 3f) - 1.5f) < 1e-3f, "LengthToSurface: menú a 1.5 m de frente → 1.5 m");
+                Check(Mathf.Abs(UIOnlyFarCasting.LengthToSurface(o, f, surface, 0.25f, 1f) - 1f) < 1e-3f, "LengthToSurface: se acota al máximo");
+                surface.SetPositionAndRotation(o + f * 0.1f, Quaternion.LookRotation(f));
+                Check(Mathf.Abs(UIOnlyFarCasting.LengthToSurface(o, f, surface, 0.25f, 3f) - 0.25f) < 1e-3f, "LengthToSurface: se acota al mínimo");
+                surface.SetPositionAndRotation(o - f * 1.5f, Quaternion.LookRotation(f));
+                Check(Mathf.Abs(UIOnlyFarCasting.LengthToSurface(o, f, surface, 0.25f, 3f) - 3f) < 1e-3f, "LengthToSurface: menú detrás del control → máximo");
+                Vector3 side = Vector3.Cross(f, Vector3.up).sqrMagnitude > 1e-4f ? Vector3.Cross(f, Vector3.up).normalized : Vector3.right;
+                surface.SetPositionAndRotation(o + side * 1.5f, Quaternion.LookRotation(side));
+                Check(Mathf.Abs(UIOnlyFarCasting.LengthToSurface(o, f, surface, 0.25f, 3f) - 3f) < 1e-3f, "LengthToSurface: rayo paralelo al menú → máximo");
+                Check(Mathf.Abs(UIOnlyFarCasting.LengthToSurface(o, f, null, 0.25f, 3f) - 3f) < 1e-3f, "LengthToSurface: sin superficie → máximo");
+
+                // Con el componente: el largo mínimo del visual sigue al plano del menú.
+                surface.SetPositionAndRotation(o + f * 1.5f, Quaternion.LookRotation(f));
+                UIOnlyFarCasting.Request(interactor, persistent, keepRayVisible: true, rayStopSurface: surface);
+                comp.UpdateVisual();
+                Check(comp.VisualOverridesApplied && Mathf.Abs(visual.restingVisualLineLength - 1.5f) < 1e-3f,
+                    $"Con superficie de corte: el rayo mide hasta el menú (1.5 m, hay {visual.restingVisualLineLength:F2})");
+                surface.SetPositionAndRotation(o + f * 8f, Quaternion.LookRotation(f));
+                comp.UpdateVisual();
+                Check(Mathf.Abs(visual.restingVisualLineLength - 3f) < 1e-3f, "Con superficie de corte: menú lejano → acotado a 3 m");
+                surfaceGo.SetActive(false);
+                comp.UpdateVisual();
+                Check(Mathf.Abs(visual.restingVisualLineLength - visual.maxVisualCurveDistance) < EPS, "Superficie inactiva: vuelve al largo máximo visual");
+                surfaceGo.SetActive(true);
+                UIOnlyFarCasting.Release(interactor, persistent);
+                Check(!comp.IsActive && Mathf.Abs(visual.restingVisualLineLength - origResting) < EPS, "Al liberar se restaura restingVisualLineLength");
+            }
+            finally
+            {
+                Object.DestroyImmediate(surfaceGo);
+            }
+        }
+
         private static void VerifyRay(NearFarInteractor interactor)
         {
             var persistent = new GameObject("TmpPersistentRequester");
@@ -322,6 +369,9 @@ namespace PrimerVolante.Testing.Editor
                 Check(comp.VisualHidden, "Al salir el último persistente vuelve a ocultarse fuera de la UI");
                 UIOnlyFarCasting.Release(interactor, transient);
                 Check(!comp.IsActive && visual.enabled && line.enabled, "Todo liberado: el visual vuelve a su estado original");
+
+                // Superficie de corte (el canvas del menú): el rayo sin impacto mide hasta su plano, entre 0.25 y 3 m.
+                VerifyStopSurface(interactor, comp, visual, persistent, origResting);
 
                 // Un persistente destruido sin liberar no deja el rayo trabado.
                 var doomed = new GameObject("TmpDoomedRequester");

@@ -18,7 +18,8 @@ namespace PrimerVolante.VR
     /// solo se muestra cuando apunta a un elemento de UI; fuera de la UI se oculta tras un pequeño margen.
     /// Un solicitante puede pedir además que el rayo quede siempre visible y largo (<c>keepRayVisible</c>, p. ej. el menú
     /// principal): mientras haya al menos uno, el visual no se oculta y se fuerzan <c>Traditional</c>, <c>extendLineToEmptyHit</c> y
-    /// un gradiente visible para el caso sin impacto y el largo mínimo igual al máximo (la línea se ve completa aunque no apunte a nada); al salir el último se restauran los valores originales.
+    /// un gradiente visible para el caso sin impacto y el largo mínimo igual al máximo (la línea se ve completa aunque no apunte a nada),
+    /// o, si el solicitante pasó una superficie de corte (el canvas del menú), igual a la distancia hasta su plano; al salir el último se restauran los valores originales.
     /// Se resuelve en este mismo componente (y no en uno hermano) porque comparte el ciclo de vida y el conteo de
     /// solicitantes: el visual se gobierna exactamente mientras el modo UI-only está aplicado.
     /// </summary>
@@ -28,10 +29,18 @@ namespace PrimerVolante.VR
         [Tooltip("Segundos que el rayo permanece visible tras perder el apuntado a la UI (evita parpadeo en bordes y al arrastrar sliders).")]
         [SerializeField] private float m_HideDelay = 0.12f;
 
+        [Tooltip("Largo máximo (m) del rayo persistente cuando tiene una superficie de corte (el menú): al apuntar casi paralelo " +
+                 "al menú o fuera de él no se estira más que esto.")]
+        [SerializeField] private float m_MaxStopSurfaceRayLength = 3f;
+
+        // Largo mínimo del rayo persistente con superficie de corte (con el menú detrás del control).
+        private const float k_MinStopSurfaceRayLength = 0.25f;
+
         private const string k_UILayerName = "UI";
 
         private readonly HashSet<Object> m_Requesters = new HashSet<Object>();
         private readonly HashSet<Object> m_PersistentRequesters = new HashSet<Object>();
+        private readonly Dictionary<Object, RectTransform> m_StopSurfaces = new Dictionary<Object, RectTransform>();
         private readonly List<Object> m_PruneBuffer = new List<Object>();
 
         private NearFarInteractor m_Interactor;
@@ -106,7 +115,12 @@ namespace PrimerVolante.VR
         /// Igual que la sobrecarga de dos parámetros; con <paramref name="keepRayVisible"/> el rayo nunca se oculta y se muestra
         /// largo mientras este solicitante esté vigente (ver la descripción de la clase).
         /// </summary>
-        public static void Request(NearFarInteractor interactor, Object requester, bool keepRayVisible)
+        /// <param name="rayStopSurface">
+        /// Solo con <paramref name="keepRayVisible"/>: el rayo sin impacto mide hasta el plano de esta superficie (el canvas del
+        /// menú), entre <c>0.25</c> m y <c>m_MaxStopSurfaceRayLength</c>, en vez del máximo visual. Así termina en el menú aunque
+        /// apunte a una zona sin raycast target (fondo, encabezado) y no lo atraviesa. Null = largo máximo visual.
+        /// </param>
+        public static void Request(NearFarInteractor interactor, Object requester, bool keepRayVisible, RectTransform rayStopSurface = null)
         {
             if (interactor == null || requester == null) return;
 
@@ -118,7 +132,7 @@ namespace PrimerVolante.VR
                 component.hideFlags = HideFlags.DontSave;
             }
 
-            component.AddRequester(interactor, requester, keepRayVisible);
+            component.AddRequester(interactor, requester, keepRayVisible, rayStopSurface);
         }
 
         /// <summary>
@@ -135,10 +149,12 @@ namespace PrimerVolante.VR
             }
         }
 
-        private void AddRequester(NearFarInteractor interactor, Object requester, bool keepRayVisible)
+        private void AddRequester(NearFarInteractor interactor, Object requester, bool keepRayVisible, RectTransform rayStopSurface)
         {
             m_Requesters.Add(requester);
             if (keepRayVisible) m_PersistentRequesters.Add(requester);
+            if (keepRayVisible && rayStopSurface != null) m_StopSurfaces[requester] = rayStopSurface;
+            else m_StopSurfaces.Remove(requester);
             if (m_Applied) return;
 
             m_Interactor = interactor;
@@ -165,6 +181,7 @@ namespace PrimerVolante.VR
         {
             m_Requesters.Remove(requester);
             m_PersistentRequesters.Remove(requester);
+            m_StopSurfaces.Remove(requester);
             PruneDestroyedRequesters();
             if (m_Requesters.Count == 0) Restore();
         }
@@ -235,8 +252,15 @@ namespace PrimerVolante.VR
             }
 
             bool keepVisible = KeepRayVisible;
-            if (keepVisible) ApplyVisualOverrides();
-            else RestoreVisualOverrides();
+            if (keepVisible)
+            {
+                ApplyVisualOverrides();
+                UpdateStopSurfaceLength();
+            }
+            else
+            {
+                RestoreVisualOverrides();
+            }
 
             // El interactor calcula el endpoint en su Update, por lo que acá ya es el valor del frame.
             if (m_Interactor.TryGetCurveEndPoint(out _) == EndPointType.UI) m_LastUITime = Time.unscaledTime;
@@ -308,6 +332,52 @@ namespace PrimerVolante.VR
             // la línea sigue terminando en el punto de impacto.
             m_Visual.restingVisualLineLength = m_Visual.maxVisualCurveDistance;
             m_OverridesApplied = true;
+        }
+
+        // Con superficie de corte, el largo mínimo del rayo (que es el largo que se ve sin impacto) se recalcula cada frame
+        // hasta el plano del menú. Al apuntar a un botón la línea sigue terminando en el impacto de la UI.
+        private void UpdateStopSurfaceLength()
+        {
+            if (!m_OverridesApplied || m_Visual == null) return;
+
+            RectTransform surface = ActiveStopSurface();
+            if (surface == null)
+            {
+                m_Visual.restingVisualLineLength = m_Visual.maxVisualCurveDistance;
+                return;
+            }
+
+            Transform origin = m_Caster != null && m_Caster.castOrigin != null ? m_Caster.castOrigin : m_Interactor.transform;
+            float max = Mathf.Min(m_MaxStopSurfaceRayLength, m_Visual.maxVisualCurveDistance);
+            m_Visual.restingVisualLineLength = LengthToSurface(origin.position, origin.forward, surface, k_MinStopSurfaceRayLength, max);
+        }
+
+        private RectTransform ActiveStopSurface()
+        {
+            foreach (KeyValuePair<Object, RectTransform> pair in m_StopSurfaces)
+            {
+                if (pair.Key != null && pair.Value != null && pair.Value.gameObject.activeInHierarchy) return pair.Value;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Largo del rayo desde <paramref name="origin"/> en dirección <paramref name="direction"/> hasta el plano de
+        /// <paramref name="surface"/>, acotado a [<paramref name="min"/>, <paramref name="max"/>]. Si el rayo no corta el plano
+        /// hacia adelante (apunta en contra o paralelo), devuelve <paramref name="max"/>.
+        /// </summary>
+        public static float LengthToSurface(Vector3 origin, Vector3 direction, RectTransform surface, float min, float max)
+        {
+            if (surface == null || direction.sqrMagnitude < 1e-8f) return max;
+
+            var plane = new Plane(surface.forward, surface.position);
+            if (plane.Raycast(new Ray(origin, direction), out float distance) && distance > 0f)
+            {
+                return Mathf.Clamp(distance, min, max);
+            }
+
+            return max;
         }
 
         private void RestoreVisualOverrides()
