@@ -552,59 +552,59 @@ namespace PrimerVolante.Lessons
                     }
                     return false;
 
-                // Lección 5: Giros e Intersecciones (Delegación en validación física real)
+                // Lección 6: Giros e Intersecciones (Delegación en validación física real)
                 case LessonActionType.CompleteTurnSignalRightIntro:
-                    return Lesson05TurnIntersectionsController.Instance != null &&
-                           Lesson05TurnIntersectionsController.Instance.IsTurnIntroCompleted;
+                    return Lesson06TurnIntersectionsController.Instance != null &&
+                           Lesson06TurnIntersectionsController.Instance.IsTurnIntroCompleted;
 
                 case LessonActionType.TurnSignalAnticipation20m:
-                    return Lesson05TurnIntersectionsController.Instance != null &&
-                           Lesson05TurnIntersectionsController.Instance.IsAnticipationTurnCompleted;
+                    return Lesson06TurnIntersectionsController.Instance != null &&
+                           Lesson06TurnIntersectionsController.Instance.IsAnticipationTurnCompleted;
 
                 case LessonActionType.CrossTrafficLightIntersection:
-                    return Lesson05TurnIntersectionsController.Instance != null &&
-                           Lesson05TurnIntersectionsController.Instance.IsTrafficLightCrossCompleted;
+                    return Lesson06TurnIntersectionsController.Instance != null &&
+                           Lesson06TurnIntersectionsController.Instance.IsTrafficLightCrossCompleted;
 
                 case LessonActionType.CompleteLeftTurnCrossing:
-                    return Lesson05TurnIntersectionsController.Instance != null &&
-                           Lesson05TurnIntersectionsController.Instance.IsLeftTurnCompleted;
+                    return Lesson06TurnIntersectionsController.Instance != null &&
+                           Lesson06TurnIntersectionsController.Instance.IsLeftTurnCompleted;
 
                 case LessonActionType.CurbsideStop:
-                    return Lesson05TurnIntersectionsController.Instance != null &&
-                           Lesson05TurnIntersectionsController.Instance.IsCurbsideStopCompleted;
+                    return Lesson06TurnIntersectionsController.Instance != null &&
+                           Lesson06TurnIntersectionsController.Instance.IsCurbsideStopCompleted;
 
-                // Lección 6: Maniobras de Estacionamiento (Delegación en dársenas y físicas)
+                // Lección 7: Maniobras de Estacionamiento (Delegación en dársenas y físicas)
                 case LessonActionType.ParkDiagonal45:
-                    return Lesson06ParkingController.Instance != null &&
-                           Lesson06ParkingController.Instance.IsDiagonalPositioned;
+                    return Lesson07ParkingController.Instance != null &&
+                           Lesson07ParkingController.Instance.IsDiagonalPositioned;
 
                 case LessonActionType.SecureDiagonal45:
-                    return Lesson06ParkingController.Instance != null &&
-                           Lesson06ParkingController.Instance.IsDiagonalSecured;
+                    return Lesson07ParkingController.Instance != null &&
+                           Lesson07ParkingController.Instance.IsDiagonalSecured;
 
                 case LessonActionType.ParkBay90Reverse:
-                    return Lesson06ParkingController.Instance != null &&
-                           Lesson06ParkingController.Instance.IsBay90Positioned;
+                    return Lesson07ParkingController.Instance != null &&
+                           Lesson07ParkingController.Instance.IsBay90Positioned;
 
                 case LessonActionType.SecureBay90:
-                    return Lesson06ParkingController.Instance != null &&
-                           Lesson06ParkingController.Instance.IsBay90Secured;
+                    return Lesson07ParkingController.Instance != null &&
+                           Lesson07ParkingController.Instance.IsBay90Secured;
 
                 case LessonActionType.ParkParallelAngle45:
-                    return Lesson06ParkingController.Instance != null &&
-                           Lesson06ParkingController.Instance.IsParallelAngle45Positioned;
+                    return Lesson07ParkingController.Instance != null &&
+                           Lesson07ParkingController.Instance.IsParallelAngle45Positioned;
 
                 case LessonActionType.ParkParallelRight:
-                    if (Lesson06ParkingController.Instance != null)
-                        return Lesson06ParkingController.Instance.IsParallelPositioned;
+                    if (Lesson07ParkingController.Instance != null)
+                        return Lesson07ParkingController.Instance.IsParallelPositioned;
                     if (Circuit01Controller.Instance != null)
                         return Circuit01Controller.Instance.IsFinished;
                     ParkingZoneTrigger pz = UnityEngine.Object.FindAnyObjectByType<ParkingZoneTrigger>();
                     return pz != null && (pz.IsVehicleParkedProperly || pz.IsVehiclePositionedProperly);
 
                 case LessonActionType.SecureParkDeactivateHazards:
-                    return Lesson06ParkingController.Instance != null &&
-                           Lesson06ParkingController.Instance.IsVehicleSecured;
+                    return Lesson07ParkingController.Instance != null &&
+                           Lesson07ParkingController.Instance.IsVehicleSecured;
 
                 case LessonActionType.CompleteCircuitNavigation:
                     if (Circuit01Controller.Instance != null)
@@ -612,13 +612,14 @@ namespace PrimerVolante.Lessons
                     ParkingZoneTrigger pzt = UnityEngine.Object.FindAnyObjectByType<ParkingZoneTrigger>();
                     return pzt != null && (pzt.IsVehicleParkedProperly || pzt.IsVehiclePositionedProperly);
 
+                // Lección 5: Dominio del Volante y Slalom entre Conos
                 case LessonActionType.SlalomForwardComplete:
-                    return Lesson07BarrierManeuversController.Instance != null &&
-                           Lesson07BarrierManeuversController.Instance.IsForwardSlalomComplete;
+                    return Lesson05BarrierManeuversController.Instance != null &&
+                           Lesson05BarrierManeuversController.Instance.IsForwardSlalomComplete;
 
                 case LessonActionType.SlalomReverseComplete:
-                    return Lesson07BarrierManeuversController.Instance != null &&
-                           Lesson07BarrierManeuversController.Instance.IsReverseSlalomComplete;
+                    return Lesson05BarrierManeuversController.Instance != null &&
+                           Lesson05BarrierManeuversController.Instance.IsReverseSlalomComplete;
 
                 default:
                     return false;

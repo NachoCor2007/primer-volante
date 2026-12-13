@@ -6,19 +6,19 @@ using PrimerVolante.VR;
 namespace PrimerVolante.Lessons
 {
     /// <summary>
-    /// Controlador integral de la Lección 7: Dominio del Volante y Slalom entre Conos (adelante y en reversa con espejos).
+    /// Controlador integral de la Lección 5: Dominio del Volante y Slalom entre Conos (adelante y en reversa con espejos).
     /// Supervisa:
     /// 1. Slalom hacia adelante en zig-zag entre una fila de conos, con vallas transversales que obligan el zigzag.
     /// 2. Maniobra de slalom en reversa utilizando la regla del "medio auto" en los espejos retrovisores laterales.
     /// 3. Detención y aseguramiento del vehículo (P y freno de mano).
     /// La finalización de los recuadros amarillos es puramente geométrica (no depende de eventos de trigger) y los
     /// toques de conos y vallas se cuentan y se avisan en el HUD sin penalizar ni reiniciar el tramo.
-    /// La pista (conos, vallas, corredor y recuadros) está armada en la escena por <c>Lesson07BarrierManeuversSetup</c>:
+    /// La pista (conos, vallas, corredor y recuadros) está armada en la escena por <c>Lesson05BarrierManeuversSetup</c>:
     /// este componente no construye nada en runtime.
     /// Cumple estrictamente con la regla de cero APIs obsoletas (AGENTS.md).
     /// </summary>
     [DisallowMultipleComponent]
-    public class Lesson07BarrierManeuversController : MonoBehaviour
+    public class Lesson05BarrierManeuversController : MonoBehaviour
     {
         /// <summary>Índice del paso "Slalom hacia Adelante" dentro de la lección.</summary>
         public const int ForwardSlalomStepIndex = 3;
@@ -35,7 +35,7 @@ namespace PrimerVolante.Lessons
         /// <summary>Aviso cuando el auto queda detenido solapando el recuadro sin estar completo adentro.</summary>
         public const string PositionWarningMessage = "Ubicá el auto completo dentro del recuadro amarillo";
 
-        private static Lesson07BarrierManeuversController s_Instance;
+        private static Lesson05BarrierManeuversController s_Instance;
 
         [Header("Subsistemas de Lección")]
         [SerializeField] private LessonManager m_LessonManager;
@@ -84,13 +84,13 @@ namespace PrimerVolante.Lessons
         private readonly Dictionary<Transform, float> m_LastBarrierTouchTime = new Dictionary<Transform, float>();
 
         /// <summary>Controlador de la escena, o null si no hay ninguno (no se crea uno solo).</summary>
-        public static Lesson07BarrierManeuversController Instance
+        public static Lesson05BarrierManeuversController Instance
         {
             get
             {
                 if (s_Instance == null)
                 {
-                    s_Instance = UnityEngine.Object.FindAnyObjectByType<Lesson07BarrierManeuversController>();
+                    s_Instance = UnityEngine.Object.FindAnyObjectByType<Lesson05BarrierManeuversController>();
                 }
                 return s_Instance;
             }
@@ -239,7 +239,7 @@ namespace PrimerVolante.Lessons
         private void HandleConeImpact(ObstacleImpact impact)
         {
             m_ConeContacts++;
-            Debug.Log($"[Lesson07] Toque de cono '{(impact.Obstacle != null ? impact.Obstacle.name : "?")}' a {impact.PlayerSpeedKmh:F1} km/h. Toques de cono: {m_ConeContacts}");
+            Debug.Log($"[Lesson05] Toque de cono '{(impact.Obstacle != null ? impact.Obstacle.name : "?")}' a {impact.PlayerSpeedKmh:F1} km/h. Toques de cono: {m_ConeContacts}");
             ShowTouchWarning($"Tocaste un cono — {m_ConeContacts} {(m_ConeContacts == 1 ? "toque" : "toques")}");
         }
 
@@ -276,7 +276,7 @@ namespace PrimerVolante.Lessons
         private void RegisterBarrierTouch(string barrierName, float speedKmh)
         {
             m_BarrierContacts++;
-            Debug.Log($"[Lesson07] Toque de valla '{barrierName}' a {speedKmh:F1} km/h. Toques de valla: {m_BarrierContacts}");
+            Debug.Log($"[Lesson05] Toque de valla '{barrierName}' a {speedKmh:F1} km/h. Toques de valla: {m_BarrierContacts}");
             ShowTouchWarning($"Tocaste una valla — {m_BarrierContacts} {(m_BarrierContacts == 1 ? "toque" : "toques")}");
         }
 

@@ -14,21 +14,21 @@ using PrimerVolante.VR;
 namespace PrimerVolante.Testing.Editor
 {
     /// <summary>
-    /// Herramienta de Editor automatizada e idempotente para configurar la Lección 7:
+    /// Herramienta de Editor automatizada e idempotente para configurar la Lección 5:
     /// "Dominio del Volante y Slalom entre Conos (Slalom y Reversa con Espejos)".
-    /// - Clona de forma segura Lesson_01_BasicDriving.unity a Assets/Scenes/Lessons/Lesson_07_BarrierManeuvers.unity.
-    /// - Genera los ScriptableObjects didácticos (LessonData_07.asset y los 7 pasos).
+    /// - Clona de forma segura Lesson_01_BasicDriving.unity a Assets/Scenes/Lessons/Lesson_05_BarrierManeuvers.unity.
+    /// - Genera los ScriptableObjects didácticos (LessonData_05.asset y los 7 pasos).
     /// - Construye la pista: fila recta de 6 conos (X=60), vallas transversales alternadas que obligan el zigzag y un
     ///   corredor de vallas (LessonBoundary) alrededor; todo guardado en la escena (nada se arma en runtime).
     /// - Configura los recuadros amarillos de inicio (Z = 14.3) y de llegada (Z = 84), de 3.6 x 7 m.
     /// - Agrega las zonas de exención de contramano y de giro sin señalizar sobre toda la pista.
-    /// - Ensambla el Lesson07BarrierManeuversController en la escena.
+    /// - Ensambla el Lesson05BarrierManeuversController en la escena.
     /// - Cumple estrictamente la regla de cero APIs obsoletas (AGENTS.md).
     /// </summary>
     [InitializeOnLoad]
-    public static class Lesson07BarrierManeuversSetup
+    public static class Lesson05BarrierManeuversSetup
     {
-        static Lesson07BarrierManeuversSetup()
+        static Lesson05BarrierManeuversSetup()
         {
             EditorApplication.delayCall += AutoSetupIfMissing;
             EditorSceneManager.sceneOpened += HandleSceneOpened;
@@ -61,18 +61,18 @@ namespace PrimerVolante.Testing.Editor
                 bool needsUpdate = GameObject.Find(START_ZONE_NAME) == null || GameObject.Find(SLALOM_ROOT_NAME) == null;
                 if (needsUpdate)
                 {
-                    Debug.Log("[Lesson07BarrierManeuversSetup] 🔄 Auto-ejecutando SetupLesson07() en escena activa...");
-                    SetupLesson07();
+                    Debug.Log("[Lesson05BarrierManeuversSetup] 🔄 Auto-ejecutando SetupLesson05() en escena activa...");
+                    SetupLesson05();
                 }
             }
         }
         public const string ORIGINAL_SCENE_PATH = "Assets/Scenes/Lessons/Lesson_01_BasicDriving.unity";
         public const string TARGET_SCENE_DIR = "Assets/Scenes/Lessons";
-        public const string TARGET_SCENE_PATH = "Assets/Scenes/Lessons/Lesson_07_BarrierManeuvers.unity";
+        public const string TARGET_SCENE_PATH = "Assets/Scenes/Lessons/Lesson_05_BarrierManeuvers.unity";
 
         public const string CURRICULUM_DIR = "Assets/Scripts/Lessons/Curriculum";
-        public const string STEPS_DIR = "Assets/Scripts/Lessons/Steps/Lesson07";
-        public const string LESSON_07_PATH = "Assets/Scripts/Lessons/Curriculum/LessonData_07.asset";
+        public const string STEPS_DIR = "Assets/Scripts/Lessons/Steps/Lesson05";
+        public const string LESSON_05_PATH = "Assets/Scripts/Lessons/Curriculum/LessonData_05.asset";
 
         public const string BARRIER_PREFAB_PATH = "Assets/Prefabs/Environment/LessonBarrier.prefab";
         public const string CONE_PREFAB_PATH = "Assets/SimplePoly City - Low Poly Assets/Prefab/Props/Props_Traffic cone.prefab";
@@ -97,22 +97,22 @@ namespace PrimerVolante.Testing.Editor
         public const string START_ZONE_NAME = "ParkingZone_Start";
         public const string FORWARD_FINISH_ZONE_NAME = "ParkingZone_ForwardFinish";
 
-        [MenuItem("Tools/Primer Volante/Lessons/Setup Lesson 7 Scene")]
-        public static void SetupLesson07()
+        [MenuItem("Tools/Primer Volante/Lessons/Setup Lesson 5 Scene")]
+        public static void SetupLesson05()
         {
             Debug.Log("=================================================================");
-            Debug.Log("🚀 [Lesson07BarrierManeuversSetup] Iniciando configuración de Lección 7...");
+            Debug.Log("🚀 [Lesson05BarrierManeuversSetup] Iniciando configuración de Lección 5...");
             Debug.Log("=================================================================");
 
             EnsureDirectories();
 
-            // 1. Crear o actualizar los ScriptableObjects de la Lección 7
-            LessonDefinitionSO lessonData = CreateOrUpdateLesson07Assets();
+            // 1. Crear o actualizar los ScriptableObjects de la Lección 5
+            LessonDefinitionSO lessonData = CreateOrUpdateLesson05Assets();
 
             // 2. Asegurar que la escena clonada exista
             EnsureClonedSceneExists();
 
-            // 3. Abrir la escena de la Lección 7
+            // 3. Abrir la escena de la Lección 5
             Scene scene = SceneManager.GetActiveScene();
             if (scene.path != TARGET_SCENE_PATH)
             {
@@ -121,7 +121,7 @@ namespace PrimerVolante.Testing.Editor
 
             if (!scene.IsValid() || !scene.isLoaded)
             {
-                Debug.LogError($"[Lesson07BarrierManeuversSetup] ❌ No se pudo abrir la escena: {TARGET_SCENE_PATH}");
+                Debug.LogError($"[Lesson05BarrierManeuversSetup] ❌ No se pudo abrir la escena: {TARGET_SCENE_PATH}");
                 return;
             }
 
@@ -134,7 +134,7 @@ namespace PrimerVolante.Testing.Editor
                 EditorUtility.SetDirty(car09);
             }
 
-            // 5. Configurar Lesson_Manager con LessonData_07
+            // 5. Configurar Lesson_Manager con LessonData_05
             GameObject mgrObj = GameObject.Find("Lesson_Manager");
             if (mgrObj != null)
             {
@@ -163,7 +163,7 @@ namespace PrimerVolante.Testing.Editor
             // 8b. Zonas de exención de contramano / giro sin señalizar sobre toda la pista
             BuildExemptZone(scene);
 
-            // 9. Configurar Lesson07BarrierManeuversController
+            // 9. Configurar Lesson05BarrierManeuversController
             SetupController(scene, startZone, forwardZone, startHighlight, forwardHighlight, cones, transverse, boundaries);
 
             // 10. Asegurar escena en EditorBuildSettings
@@ -175,7 +175,7 @@ namespace PrimerVolante.Testing.Editor
             EditorSceneManager.SaveScene(scene);
 
             Debug.Log("=================================================================");
-            Debug.Log("✅ [Lesson07BarrierManeuversSetup] ¡Lección 7 configurada y guardada con éxito!");
+            Debug.Log("✅ [Lesson05BarrierManeuversSetup] ¡Lección 5 configurada y guardada con éxito!");
             Debug.Log("=================================================================");
         }
 
@@ -186,14 +186,14 @@ namespace PrimerVolante.Testing.Editor
             if (!Directory.Exists(TARGET_SCENE_DIR)) Directory.CreateDirectory(TARGET_SCENE_DIR);
         }
 
-        public static LessonDefinitionSO CreateOrUpdateLesson07Assets()
+        public static LessonDefinitionSO CreateOrUpdateLesson05Assets()
         {
             EnsureDirectories();
 
             var steps = new List<LessonStepSO>
             {
                 // Paso 1: Comprobación y Giro del Volante
-                CreateOrUpdateStep("Lesson07_Step01_SteeringGripTechnique",
+                CreateOrUpdateStep("Lesson05_Step01_SteeringGripTechnique",
                     "Comprobación y Giro del Volante",
                     "Gira el volante con fluidez hacia ambos lados (derecha e izquierda) para comprobar su recorrido y la respuesta del vehículo antes de iniciar la marcha.",
                     LessonStepCompletionMode.ActionRequired,
@@ -203,7 +203,7 @@ namespace PrimerVolante.Testing.Editor
                     20f),
 
                 // Paso 2: Encendido del Motor
-                CreateOrUpdateStep("Lesson07_Step02_StartAndDrive",
+                CreateOrUpdateStep("Lesson05_Step02_StartAndDrive",
                     "Encendido del Motor",
                     "Presiona el botón START para encender el motor del vehículo.",
                     LessonStepCompletionMode.ActionRequired,
@@ -212,7 +212,7 @@ namespace PrimerVolante.Testing.Editor
                     "StartButton"),
 
                 // Paso 3: Puesta en Marcha (Drive)
-                CreateOrUpdateStep("Lesson07_Step03_ForwardSlalom",
+                CreateOrUpdateStep("Lesson05_Step03_ForwardSlalom",
                     "Puesta en Marcha (Drive)",
                     "Pisa y mantén presionado el pedal de freno, coloca la palanca de cambios en Drive (D) y baja el freno de mano.",
                     LessonStepCompletionMode.ActionRequired,
@@ -221,7 +221,7 @@ namespace PrimerVolante.Testing.Editor
                     "VRGearShifter"),
 
                 // Paso 4: Slalom hacia Adelante entre Conos
-                CreateOrUpdateStep("Lesson07_Step04_StopAndShiftReverse",
+                CreateOrUpdateStep("Lesson05_Step04_StopAndShiftReverse",
                     "Slalom hacia Adelante entre Conos",
                     "Avanza despacio (5-10 km/h) haciendo zigzag entre los conos: pasa cada uno por el lado libre de cada valla, sin tocar nada. Al final, detén el auto con el auto completo dentro del recuadro amarillo.",
                     LessonStepCompletionMode.ActionRequired,
@@ -230,7 +230,7 @@ namespace PrimerVolante.Testing.Editor
                     ""),
 
                 // Paso 5: Detención y Cambio a Reversa
-                CreateOrUpdateStep("Lesson07_Step05_MirrorHalfCarRule",
+                CreateOrUpdateStep("Lesson05_Step05_MirrorHalfCarRule",
                     "Detención y Cambio a Reversa",
                     "¡Excelente slalom hacia adelante! Detén el auto por completo en la dársena. Pisa el freno y coloca la palanca de cambios en Reversa (R).",
                     LessonStepCompletionMode.ActionRequired,
@@ -239,7 +239,7 @@ namespace PrimerVolante.Testing.Editor
                     "VRGearShifter"),
 
                 // Paso 6: Slalom en Reversa con Espejos
-                CreateOrUpdateStep("Lesson07_Step06_ReverseSlalom",
+                CreateOrUpdateStep("Lesson05_Step06_ReverseSlalom",
                     "Slalom en Reversa con Espejos",
                     "Retrocede despacio (5-10 km/h) aplicando la regla del medio auto: observa con atención el espejo del lado del cono y, cuando veas que pasó la mitad del auto, invierte el volante para esquivar el siguiente por el lado libre de cada valla. Detén el auto con el auto completo dentro del recuadro amarillo de inicio.",
                     LessonStepCompletionMode.ActionRequired,
@@ -248,7 +248,7 @@ namespace PrimerVolante.Testing.Editor
                     ""),
 
                 // Paso 7: Asegurar el Vehículo
-                CreateOrUpdateStep("Lesson07_Step07_SecureVehicle",
+                CreateOrUpdateStep("Lesson05_Step07_SecureVehicle",
                     "Asegurar el Vehículo",
                     "Detén la marcha, coloca la palanca de cambios en Parking (P) y acciona el freno de mano hacia arriba para finalizar la lección exitosamente.",
                     LessonStepCompletionMode.ActionRequired,
@@ -257,21 +257,21 @@ namespace PrimerVolante.Testing.Editor
                     "VRGearShifter")
             };
 
-            LessonDefinitionSO lesson = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(LESSON_07_PATH);
+            LessonDefinitionSO lesson = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(LESSON_05_PATH);
             if (lesson == null)
             {
                 lesson = ScriptableObject.CreateInstance<LessonDefinitionSO>();
-                AssetDatabase.CreateAsset(lesson, LESSON_07_PATH);
+                AssetDatabase.CreateAsset(lesson, LESSON_05_PATH);
             }
 
-            lesson.lessonId = "LESSON_07";
-            lesson.lessonTitle = "Lección 7: Dominio del Volante y Slalom entre Conos";
+            lesson.lessonId = "LESSON_05";
+            lesson.lessonTitle = "Lección 5: Dominio del Volante y Slalom entre Conos";
             lesson.steps = steps;
 
             EditorUtility.SetDirty(lesson);
             AssetDatabase.SaveAssets();
 
-            Debug.Log($"[Lesson07BarrierManeuversSetup] 📋 LessonData_07 actualizado con {steps.Count} pasos didácticos automáticos.");
+            Debug.Log($"[Lesson05BarrierManeuversSetup] 📋 LessonData_05 actualizado con {steps.Count} pasos didácticos automáticos.");
             return lesson;
         }
 
@@ -308,11 +308,11 @@ namespace PrimerVolante.Testing.Editor
                 return;
             }
 
-            Debug.Log($"[Lesson07BarrierManeuversSetup] 📋 Clonando escena {ORIGINAL_SCENE_PATH} -> {TARGET_SCENE_PATH}...");
+            Debug.Log($"[Lesson05BarrierManeuversSetup] 📋 Clonando escena {ORIGINAL_SCENE_PATH} -> {TARGET_SCENE_PATH}...");
             bool ok = AssetDatabase.CopyAsset(ORIGINAL_SCENE_PATH, TARGET_SCENE_PATH);
             if (!ok)
             {
-                Debug.LogError($"[Lesson07BarrierManeuversSetup] ❌ Falló la clonación de la escena a {TARGET_SCENE_PATH}");
+                Debug.LogError($"[Lesson05BarrierManeuversSetup] ❌ Falló la clonación de la escena a {TARGET_SCENE_PATH}");
             }
         }
 
@@ -415,7 +415,7 @@ namespace PrimerVolante.Testing.Editor
             GameObject conePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(CONE_PREFAB_PATH);
             if (barrierPrefab == null || conePrefab == null)
             {
-                Debug.LogError($"[Lesson07BarrierManeuversSetup] ❌ Faltan prefabs: valla={barrierPrefab != null} cono={conePrefab != null}");
+                Debug.LogError($"[Lesson05BarrierManeuversSetup] ❌ Faltan prefabs: valla={barrierPrefab != null} cono={conePrefab != null}");
                 return;
             }
 
@@ -453,7 +453,7 @@ namespace PrimerVolante.Testing.Editor
                 cone.transform.SetPositionAndRotation(new Vector3(CONE_X, 0f, z), Quaternion.identity);
                 ObstacleCollisionDetector detector = cone.GetComponentInChildren<ObstacleCollisionDetector>(true);
                 if (detector != null) cones.Add(detector);
-                else Debug.LogError($"[Lesson07BarrierManeuversSetup] ❌ {cone.name} no tiene ObstacleCollisionDetector");
+                else Debug.LogError($"[Lesson05BarrierManeuversSetup] ❌ {cone.name} no tiene ObstacleCollisionDetector");
 
                 bool passRight = i % 2 == 0;
                 string side = passRight ? "Left" : "Right";
@@ -489,7 +489,7 @@ namespace PrimerVolante.Testing.Editor
                 }
             }
 
-            Debug.Log($"[Lesson07BarrierManeuversSetup] 🚧 Pista: {cones.Count} conos, {transverse.Count} piezas transversales, {boundaries.Count} tramos de corredor.");
+            Debug.Log($"[Lesson05BarrierManeuversSetup] 🚧 Pista: {cones.Count} conos, {transverse.Count} piezas transversales, {boundaries.Count} tramos de corredor.");
         }
 
         // Mitad del espesor (en X) del AlertTrigger de las vallas de una pared recta a lo largo de Z.
@@ -503,7 +503,7 @@ namespace PrimerVolante.Testing.Editor
                 }
             }
 
-            Debug.LogError("[Lesson07BarrierManeuversSetup] ❌ No se pudo medir el AlertTrigger de la pared");
+            Debug.LogError("[Lesson05BarrierManeuversSetup] ❌ No se pudo medir el AlertTrigger de la pared");
             return 0.4f;
         }
 
@@ -523,7 +523,7 @@ namespace PrimerVolante.Testing.Editor
             so.FindProperty("m_SplineIndex").intValue = 0;
             so.ApplyModifiedProperties();
 
-            if (!boundary.TryRebuildBarriers()) Debug.LogError($"[Lesson07BarrierManeuversSetup] ❌ No se pudieron generar las vallas de {boundaryName}");
+            if (!boundary.TryRebuildBarriers()) Debug.LogError($"[Lesson05BarrierManeuversSetup] ❌ No se pudieron generar las vallas de {boundaryName}");
             boundaries.Add(boundary);
         }
 
@@ -546,7 +546,7 @@ namespace PrimerVolante.Testing.Editor
 
             int layer = LayerMask.NameToLayer(RoadLaneZone.LayerName);
             if (layer >= 0) go.layer = layer;
-            else Debug.LogError($"[Lesson07BarrierManeuversSetup] ❌ No existe la capa {RoadLaneZone.LayerName}");
+            else Debug.LogError($"[Lesson05BarrierManeuversSetup] ❌ No existe la capa {RoadLaneZone.LayerName}");
 
             go.AddComponent<WrongWayExemptZone>();
             go.AddComponent<TurnSignalExemptZone>();
@@ -557,16 +557,16 @@ namespace PrimerVolante.Testing.Editor
             GameObject startHighlight, GameObject forwardHighlight,
             List<ObstacleCollisionDetector> cones, List<LessonBarrier> transverse, List<LessonBoundary> boundaries)
         {
-            GameObject ctrlObj = GameObject.Find("Lesson07_Controller");
+            GameObject ctrlObj = GameObject.Find("Lesson05_Controller");
             if (ctrlObj == null)
             {
-                ctrlObj = new GameObject("Lesson07_Controller");
+                ctrlObj = new GameObject("Lesson05_Controller");
                 Undo.RegisterCreatedObjectUndo(ctrlObj, "Create Lesson07 Controller");
                 SceneManager.MoveGameObjectToScene(ctrlObj, scene);
             }
 
-            Lesson07BarrierManeuversController ctrl = ctrlObj.GetComponent<Lesson07BarrierManeuversController>();
-            if (ctrl == null) ctrl = ctrlObj.AddComponent<Lesson07BarrierManeuversController>();
+            Lesson05BarrierManeuversController ctrl = ctrlObj.GetComponent<Lesson05BarrierManeuversController>();
+            if (ctrl == null) ctrl = ctrlObj.AddComponent<Lesson05BarrierManeuversController>();
 
             var so = new SerializedObject(ctrl);
             so.FindProperty("m_LessonManager").objectReferenceValue = UnityEngine.Object.FindAnyObjectByType<LessonManager>();
@@ -603,7 +603,7 @@ namespace PrimerVolante.Testing.Editor
             {
                 buildScenes.Add(new EditorBuildSettingsScene(TARGET_SCENE_PATH, true));
                 EditorBuildSettings.scenes = buildScenes.ToArray();
-                Debug.Log($"[Lesson07BarrierManeuversSetup] ➕ Escena {TARGET_SCENE_PATH} agregada a EditorBuildSettings.");
+                Debug.Log($"[Lesson05BarrierManeuversSetup] ➕ Escena {TARGET_SCENE_PATH} agregada a EditorBuildSettings.");
             }
         }
 
@@ -611,19 +611,19 @@ namespace PrimerVolante.Testing.Editor
         public static bool VerifyLesson07()
         {
             Debug.Log("=================================================================");
-            Debug.Log("🔍 [Lesson07BarrierManeuversSetup] Verificando Lección 7...");
+            Debug.Log("🔍 [Lesson05BarrierManeuversSetup] Verificando Lección 5...");
             Debug.Log("=================================================================");
 
             var failures = new List<string>();
 
             // 1. Verificar ScriptableObjects
-            LessonDefinitionSO lesson = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(LESSON_07_PATH);
-            if (lesson == null) failures.Add($"No se encontró {LESSON_07_PATH}");
+            LessonDefinitionSO lesson = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(LESSON_05_PATH);
+            if (lesson == null) failures.Add($"No se encontró {LESSON_05_PATH}");
             else
             {
                 if (lesson.steps == null || lesson.steps.Count != 7)
                 {
-                    failures.Add($"LessonData_07 debe tener 7 pasos (tiene {lesson.steps?.Count ?? 0}).");
+                    failures.Add($"LessonData_05 debe tener 7 pasos (tiene {lesson.steps?.Count ?? 0}).");
                 }
                 else
                 {
@@ -642,7 +642,7 @@ namespace PrimerVolante.Testing.Editor
             }
 
             // 2. Verificar Escena
-            Scene scene = SceneManager.GetSceneByName("Lesson_07_BarrierManeuvers");
+            Scene scene = SceneManager.GetSceneByName("Lesson_05_BarrierManeuvers");
             if (!scene.IsValid() || !scene.isLoaded)
             {
                 scene = EditorSceneManager.OpenScene(TARGET_SCENE_PATH, OpenSceneMode.Single);
@@ -663,8 +663,8 @@ namespace PrimerVolante.Testing.Editor
                 if (mgr == null) failures.Add("Falta Lesson_Manager en la escena.");
 
                 // Controller
-                Lesson07BarrierManeuversController ctrl = UnityEngine.Object.FindAnyObjectByType<Lesson07BarrierManeuversController>();
-                if (ctrl == null) failures.Add("Falta Lesson07BarrierManeuversController en la escena.");
+                Lesson05BarrierManeuversController ctrl = UnityEngine.Object.FindAnyObjectByType<Lesson05BarrierManeuversController>();
+                if (ctrl == null) failures.Add("Falta Lesson05BarrierManeuversController en la escena.");
                 else
                 {
                     if (ctrl.StartZone == null) failures.Add("Controller: StartZone está null.");
@@ -683,11 +683,11 @@ namespace PrimerVolante.Testing.Editor
 
             if (failures.Count > 0)
             {
-                Debug.LogError($"[Lesson07BarrierManeuversSetup] ❌ Verificación falló con {failures.Count} errores:\n - " + string.Join("\n - ", failures));
+                Debug.LogError($"[Lesson05BarrierManeuversSetup] ❌ Verificación falló con {failures.Count} errores:\n - " + string.Join("\n - ", failures));
                 return false;
             }
 
-            Debug.Log("[Lesson07BarrierManeuversSetup] 🏆 ¡VERIFICACIÓN DE LECCIÓN 7 EXITOSA! Todos los assets, escena, vallas y controlador están en orden.");
+            Debug.Log("[Lesson05BarrierManeuversSetup] 🏆 ¡VERIFICACIÓN DE LECCIÓN 7 EXITOSA! Todos los assets, escena, vallas y controlador están en orden.");
             return true;
         }
     }

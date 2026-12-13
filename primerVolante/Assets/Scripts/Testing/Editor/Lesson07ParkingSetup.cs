@@ -12,44 +12,44 @@ using PrimerVolante.VR;
 namespace PrimerVolante.Testing.Editor
 {
     /// <summary>
-    /// Herramienta de Editor idempotente para configurar y ensamblar la Lección 6:
+    /// Herramienta de Editor idempotente para configurar y ensamblar la Lección 7:
     /// "Maniobras de Estacionamiento" (TASK-301 / Issue #10 / PRI-46).
-    /// Clona de forma segura Lesson_01_BasicDriving.unity a Assets/Scenes/Lessons/Lesson_06_ParkingManeuvers.unity,
+    /// Clona de forma segura Lesson_01_BasicDriving.unity a Assets/Scenes/Lessons/Lesson_07_ParkingManeuvers.unity,
     /// crea los ScriptableObjects correspondientes y construye el área de dársenas en el playón (X=120, Z=60 a 120)
     /// con TurnSignalExemptZone, recuadros amarillos demarcados en el asfalto, conos de tránsito y vehículos
     /// estáticos equipados con ObstacleCollisionDetector, limpiando vehículos residuales de la calle.
     /// Cumple estrictamente la regla de cero APIs obsoletas (AGENTS.md).
     /// </summary>
-    public static class Lesson06ParkingSetup
+    public static class Lesson07ParkingSetup
     {
         public const string ORIGINAL_SCENE_PATH = "Assets/Scenes/Lessons/Lesson_01_BasicDriving.unity";
         public const string TARGET_SCENE_DIR = "Assets/Scenes/Lessons";
-        public const string TARGET_SCENE_PATH = "Assets/Scenes/Lessons/Lesson_06_ParkingManeuvers.unity";
+        public const string TARGET_SCENE_PATH = "Assets/Scenes/Lessons/Lesson_07_ParkingManeuvers.unity";
 
         public const string CURRICULUM_DIR = "Assets/Scripts/Lessons/Curriculum";
-        public const string STEPS_DIR = "Assets/Scripts/Lessons/Steps/Lesson06";
-        public const string LESSON_06_PATH = "Assets/Scripts/Lessons/Curriculum/LessonData_06.asset";
+        public const string STEPS_DIR = "Assets/Scripts/Lessons/Steps/Lesson07";
+        public const string LESSON_07_PATH = "Assets/Scripts/Lessons/Curriculum/LessonData_07.asset";
 
         public const string CONE_PREFAB_PATH = "Assets/SimplePoly City - Low Poly Assets/Prefab/Props/Props_Traffic cone.prefab";
         public const string STATIC_CAR_PREFAB_PATH = "Assets/SimplePoly City - Low Poly Assets/Prefab/Vehicles/Vehicle with Static Wheels/Vehicle_Car_color01.prefab";
         public const string YELLOW_MATERIAL_PATH = "Assets/Environment/Materials/M_Parking_YellowZone.mat";
 
-        [MenuItem("Tools/Primer Volante/Lessons/Setup Lesson 6 Scene")]
-        public static void SetupLesson06()
+        [MenuItem("Tools/Primer Volante/Lessons/Setup Lesson 7 Scene")]
+        public static void SetupLesson07()
         {
             Debug.Log("=================================================================");
-            Debug.Log("🚀 [Lesson06ParkingSetup] Iniciando configuración de Lección 6...");
+            Debug.Log("🚀 [Lesson07ParkingSetup] Iniciando configuración de Lección 7...");
             Debug.Log("=================================================================");
 
             EnsureDirectories();
 
-            // 1. Crear o actualizar los ScriptableObjects de la Lección 6 con textos claros y concisos
-            LessonDefinitionSO lessonData = CreateOrUpdateLesson06Assets();
+            // 1. Crear o actualizar los ScriptableObjects de la Lección 7 con textos claros y concisos
+            LessonDefinitionSO lessonData = CreateOrUpdateLesson07Assets();
 
             // 2. Asegurar que la escena clonada exista
             EnsureClonedSceneExists();
 
-            // 3. Abrir la escena de la Lección 6 si no está abierta
+            // 3. Abrir la escena de la Lección 7 si no está abierta
             Scene scene = SceneManager.GetActiveScene();
             if (scene.path != TARGET_SCENE_PATH)
             {
@@ -57,7 +57,7 @@ namespace PrimerVolante.Testing.Editor
             }
             if (!scene.IsValid() || !scene.isLoaded)
             {
-                Debug.LogError($"[Lesson06ParkingSetup] ❌ No se pudo abrir la escena: {TARGET_SCENE_PATH}");
+                Debug.LogError($"[Lesson07ParkingSetup] ❌ No se pudo abrir la escena: {TARGET_SCENE_PATH}");
                 return;
             }
 
@@ -65,7 +65,7 @@ namespace PrimerVolante.Testing.Editor
             GameObject car09 = EnsureCar09InScene(scene);
             if (car09 == null)
             {
-                Debug.LogError("[Lesson06ParkingSetup] ❌ No se pudo encontrar o configurar Car09 en la escena.");
+                Debug.LogError("[Lesson07ParkingSetup] ❌ No se pudo encontrar o configurar Car09 en la escena.");
                 return;
             }
 
@@ -116,7 +116,7 @@ namespace PrimerVolante.Testing.Editor
                 }
             }
 
-            // 12. Configurar LessonManager, HUD y Lesson06ParkingController
+            // 12. Configurar LessonManager, HUD y Lesson07ParkingController
             SetupLessonControllers(scene, car09, lessonData, spawnPoints, exemptZone,
                 trigger45, trigger90, triggerParallel, hl45, hl90, hlParallel, screenFader);
 
@@ -126,9 +126,9 @@ namespace PrimerVolante.Testing.Editor
             AssetDatabase.SaveAssets();
 
             Debug.Log("=================================================================");
-            Debug.Log("✅ [Lesson06ParkingSetup] ¡Lección 6 configurada exitosamente!");
+            Debug.Log("✅ [Lesson07ParkingSetup] ¡Lección 7 configurada exitosamente!");
             Debug.Log($"   Escena: {TARGET_SCENE_PATH}");
-            Debug.Log($"   Asset:  {LESSON_06_PATH}");
+            Debug.Log($"   Asset:  {LESSON_07_PATH}");
             Debug.Log("=================================================================");
         }
 
@@ -156,15 +156,15 @@ namespace PrimerVolante.Testing.Editor
             }
             if (!AssetDatabase.IsValidFolder(STEPS_DIR))
             {
-                AssetDatabase.CreateFolder("Assets/Scripts/Lessons/Steps", "Lesson06");
+                AssetDatabase.CreateFolder("Assets/Scripts/Lessons/Steps", "Lesson07");
             }
         }
 
-        public static LessonDefinitionSO CreateOrUpdateLesson06Assets()
+        public static LessonDefinitionSO CreateOrUpdateLesson07Assets()
         {
             EnsureDirectories();
 
-            LessonStepSO step1 = CreateOrUpdateStep("Lesson06_Step01_HazardLightsApproach",
+            LessonStepSO step1 = CreateOrUpdateStep("Lesson07_Step01_HazardLightsApproach",
                 "Luces de Emergencia",
                 "Presiona el botón rojo de balizas (triángulo) para advertir tu maniobra.",
                 LessonStepCompletionMode.ActionRequired,
@@ -173,7 +173,7 @@ namespace PrimerVolante.Testing.Editor
                 CockpitControlFlags.All,
                 "HazardButton");
 
-            LessonStepSO step2 = CreateOrUpdateStep("Lesson06_Step02_DiagonalParking45",
+            LessonStepSO step2 = CreateOrUpdateStep("Lesson07_Step02_DiagonalParking45",
                 "Maniobra a 45° (Espiga)",
                 "Avanza y entra de frente centrado en el recuadro amarillo hasta detenerte.",
                 LessonStepCompletionMode.ActionRequired,
@@ -182,7 +182,7 @@ namespace PrimerVolante.Testing.Editor
                 CockpitControlFlags.All,
                 "");
 
-            LessonStepSO step3 = CreateOrUpdateStep("Lesson06_Step03_SecureDiagonal45",
+            LessonStepSO step3 = CreateOrUpdateStep("Lesson07_Step03_SecureDiagonal45",
                 "Asegurar en Dársena 45°",
                 "Coloca la palanca en Parking (P) y sube firmemente el freno de mano.",
                 LessonStepCompletionMode.ActionRequired,
@@ -191,7 +191,7 @@ namespace PrimerVolante.Testing.Editor
                 CockpitControlFlags.All,
                 "VRGearShifter, VRHandbrake");
 
-            LessonStepSO step4 = CreateOrUpdateStep("Lesson06_Step04_BayParking90Reverse",
+            LessonStepSO step4 = CreateOrUpdateStep("Lesson07_Step04_BayParking90Reverse",
                 "Maniobra a 90° (Culata)",
                 "Pasa la dársena, pon Reversa (R) y estaciona de culata dentro del recuadro amarillo.",
                 LessonStepCompletionMode.ActionRequired,
@@ -200,7 +200,7 @@ namespace PrimerVolante.Testing.Editor
                 CockpitControlFlags.All,
                 "");
 
-            LessonStepSO step5 = CreateOrUpdateStep("Lesson06_Step05_SecureBay90",
+            LessonStepSO step5 = CreateOrUpdateStep("Lesson07_Step05_SecureBay90",
                 "Asegurar en Batería 90°",
                 "Coloca la palanca en Parking (P) y sube firmemente el freno de mano.",
                 LessonStepCompletionMode.ActionRequired,
@@ -209,7 +209,7 @@ namespace PrimerVolante.Testing.Editor
                 CockpitControlFlags.All,
                 "VRGearShifter, VRHandbrake");
 
-            LessonStepSO step6 = CreateOrUpdateStep("Lesson06_Step06_ParallelApproach45",
+            LessonStepSO step6 = CreateOrUpdateStep("Lesson07_Step06_ParallelApproach45",
                 "Paralelo: Giro a 45°",
                 "Observa a tu derecha: estás paralelo a 1 m del vehículo (espejo con espejo). Detrás a la derecha está el espacio libre. Gira TODO el volante a la DERECHA, pon Marcha Atrás (R) y retrocede despacio hasta inclinarte a 45°.",
                 LessonStepCompletionMode.ActionRequired,
@@ -218,7 +218,7 @@ namespace PrimerVolante.Testing.Editor
                 CockpitControlFlags.All,
                 "VRSteeringWheel, VRGearShifter, SideMirror_Right");
 
-            LessonStepSO step7 = CreateOrUpdateStep("Lesson06_Step07_ParallelAlign",
+            LessonStepSO step7 = CreateOrUpdateStep("Lesson07_Step07_ParallelAlign",
                 "Paralelo: Quiebre y Entrada",
                 "Con el auto a 45°, gira TODO el volante a la IZQUIERDA. Continúa retrocediendo despacio marcha atrás hasta que el vehículo entre y quede paralelo dentro del recuadro amarillo.",
                 LessonStepCompletionMode.ActionRequired,
@@ -227,7 +227,7 @@ namespace PrimerVolante.Testing.Editor
                 CockpitControlFlags.All,
                 "VRSteeringWheel");
 
-            LessonStepSO step8 = CreateOrUpdateStep("Lesson06_Step08_SecurePark",
+            LessonStepSO step8 = CreateOrUpdateStep("Lesson07_Step08_SecurePark",
                 "Asegurar y Finalizar",
                 "¡Maniobra completada! Endereza el volante al centro. Coloca Parking (P), sube firmemente el freno de mano y apaga las balizas para finalizar.",
                 LessonStepCompletionMode.ActionRequired,
@@ -236,15 +236,15 @@ namespace PrimerVolante.Testing.Editor
                 CockpitControlFlags.All,
                 "HazardButton, VRGearShifter, VRHandbrake, VRSteeringWheel");
 
-            LessonDefinitionSO lesson = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(LESSON_06_PATH);
+            LessonDefinitionSO lesson = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(LESSON_07_PATH);
             if (lesson == null)
             {
                 lesson = ScriptableObject.CreateInstance<LessonDefinitionSO>();
-                AssetDatabase.CreateAsset(lesson, LESSON_06_PATH);
+                AssetDatabase.CreateAsset(lesson, LESSON_07_PATH);
             }
 
-            lesson.lessonId = "LESSON_06";
-            lesson.lessonTitle = "Lección 6: Maniobras de Estacionamiento";
+            lesson.lessonId = "LESSON_07";
+            lesson.lessonTitle = "Lección 7: Maniobras de Estacionamiento";
             lesson.steps = new List<LessonStepSO> { step1, step2, step3, step4, step5, step6, step7, step8 };
             EditorUtility.SetDirty(lesson);
             AssetDatabase.SaveAssets();
@@ -280,7 +280,7 @@ namespace PrimerVolante.Testing.Editor
             if (!File.Exists(TARGET_SCENE_PATH))
             {
                 string source = File.Exists(ORIGINAL_SCENE_PATH) ? ORIGINAL_SCENE_PATH : Lesson01SceneSetup.ORIGINAL_SCENE_PATH;
-                Debug.Log($"[Lesson06ParkingSetup] 📋 Clonando escena base desde {source} hacia {TARGET_SCENE_PATH}...");
+                Debug.Log($"[Lesson07ParkingSetup] 📋 Clonando escena base desde {source} hacia {TARGET_SCENE_PATH}...");
                 File.Copy(source, TARGET_SCENE_PATH, true);
                 AssetDatabase.ImportAsset(TARGET_SCENE_PATH, ImportAssetOptions.ForceSynchronousImport);
             }
@@ -317,7 +317,7 @@ namespace PrimerVolante.Testing.Editor
 
             if (count > 0)
             {
-                Debug.Log($"[Lesson06ParkingSetup] 🧹 Se eliminaron {count} vehículos residuales para despejar la calle X=120.");
+                Debug.Log($"[Lesson07ParkingSetup] 🧹 Se eliminaron {count} vehículos residuales para despejar la calle X=120.");
             }
         }
 
@@ -785,10 +785,10 @@ namespace PrimerVolante.Testing.Editor
 
         private static Transform[] EnsureSpawnPoints(Scene scene)
         {
-            GameObject container = GameObject.Find("Lesson06_SpawnPoints");
+            GameObject container = GameObject.Find("Lesson07_SpawnPoints");
             if (container == null)
             {
-                container = new GameObject("Lesson06_SpawnPoints");
+                container = new GameObject("Lesson07_SpawnPoints");
                 SceneManager.MoveGameObjectToScene(container, scene);
             }
 
@@ -854,7 +854,7 @@ namespace PrimerVolante.Testing.Editor
             LessonHUDPanel hud = UnityEngine.Object.FindAnyObjectByType<LessonHUDPanel>();
             DriverSeatFollower seatFollower = UnityEngine.Object.FindAnyObjectByType<DriverSeatFollower>();
 
-            lessonData = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(LESSON_06_PATH);
+            lessonData = AssetDatabase.LoadAssetAtPath<LessonDefinitionSO>(LESSON_07_PATH);
 
             // Configurar LessonManager
             var so = new SerializedObject(manager);
@@ -883,9 +883,9 @@ namespace PrimerVolante.Testing.Editor
             }
             so.ApplyModifiedProperties();
 
-            // Configurar Lesson06ParkingController
-            Lesson06ParkingController ctrl = managerObj.GetComponent<Lesson06ParkingController>();
-            if (ctrl == null) ctrl = managerObj.AddComponent<Lesson06ParkingController>();
+            // Configurar Lesson07ParkingController
+            Lesson07ParkingController ctrl = managerObj.GetComponent<Lesson07ParkingController>();
+            if (ctrl == null) ctrl = managerObj.AddComponent<Lesson07ParkingController>();
 
             var soCtrl = new SerializedObject(ctrl);
             soCtrl.FindProperty("m_LessonManager").objectReferenceValue = manager;

@@ -30,7 +30,7 @@ namespace PrimerVolante.Testing.Editor
     {
         private const string NEW_MAIN_MENU_SCENE = "Assets/Scenes/car09/NewMainMenu.unity";
         private const string CITY_WITH_INFRACTIONS_SCENE = "Assets/Scenes/car09/CityWithInfractions.unity";
-        private const string BEHAVIOUR_SCENE = "Assets/Scenes/Lessons/Lesson_05_TurnIntersections.unity";
+        private const string BEHAVIOUR_SCENE = "Assets/Scenes/Lessons/Lesson_06_TurnIntersections.unity";
         private const BindingFlags k_Instance = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
 
         private static int s_Total;
@@ -565,7 +565,7 @@ namespace PrimerVolante.Testing.Editor
                 // Transición en curso: devuelven false y no limpian
                 flowGo = NewFlowManager(scene, transitioning: true);
                 var flow = flowGo.GetComponent<LessonSceneFlowManager>();
-                SetField(flow, "m_CurrentOverlayScene", "Lesson_05_TurnIntersections");
+                SetField(flow, "m_CurrentOverlayScene", "Lesson_06_TurnIntersections");
                 bool restart = flow.RestartCurrentLesson();
                 bool exit = flow.ReturnToMainMenu();
                 Check(!restart && !exit, "Con una transición en curso, RestartCurrentLesson y ReturnToMainMenu devuelven false");

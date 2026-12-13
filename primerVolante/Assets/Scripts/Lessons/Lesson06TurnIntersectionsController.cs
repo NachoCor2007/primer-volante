@@ -9,7 +9,7 @@ using PrimerVolante.VR;
 namespace PrimerVolante.Lessons
 {
     /// <summary>
-    /// Controlador integral de la Lección 5: Giros e Intersecciones.
+    /// Controlador integral de la Lección 6: Giros e Intersecciones.
     /// Supervisa la señalización dinámica (anticipación de 20 m), la semaforización urbana,
     /// el giro amplio sin invasión de contramano y la parada junto al cordón.
     /// Implementa la mecánica de reintento de paso en Realidad Virtual (Fade Out 0.4s -> Reposición -> ResetTracking -> Fade In 0.4s)
@@ -17,9 +17,9 @@ namespace PrimerVolante.Lessons
     /// Cumple estrictamente la regla de cero APIs obsoletas (AGENTS.md).
     /// </summary>
     [DisallowMultipleComponent]
-    public class Lesson05TurnIntersectionsController : MonoBehaviour
+    public class Lesson06TurnIntersectionsController : MonoBehaviour
     {
-        private static Lesson05TurnIntersectionsController s_Instance;
+        private static Lesson06TurnIntersectionsController s_Instance;
 
         [Header("Subsistemas de Lección")]
         [SerializeField] private LessonManager m_LessonManager;
@@ -35,7 +35,7 @@ namespace PrimerVolante.Lessons
         [SerializeField] private GPSRouteRenderer m_RouteRenderer;
 
         [Header("Puntos de Partida de Cada Paso")]
-        [Tooltip("Transform de spawn para cada uno de los 4 pasos de la Lección 5.")]
+        [Tooltip("Transform de spawn para cada uno de los 4 pasos de la Lección 6.")]
         [SerializeField] private Transform[] m_StepSpawnPoints = new Transform[4];
 
         [Header("Referencias Geométricas de Paso")]
@@ -71,7 +71,7 @@ namespace PrimerVolante.Lessons
         private bool m_IsLeftTurnCompleted = false;
         private bool m_IsCurbsideStopCompleted = false;
 
-        public static Lesson05TurnIntersectionsController Instance => s_Instance;
+        public static Lesson06TurnIntersectionsController Instance => s_Instance;
         public LessonManager LessonManager => m_LessonManager;
         public VehicleController Vehicle => m_VehicleController;
         public TurnSignalDetector TurnDetector => m_TurnSignalDetector;
@@ -212,14 +212,14 @@ namespace PrimerVolante.Lessons
 
         private void OnLessonStarted(LessonDefinitionSO lesson)
         {
-            if (lesson == null || lesson.lessonId != "LESSON_05") return;
+            if (lesson == null || lesson.lessonId != "LESSON_06") return;
             ResetStepMetrics(0);
             UpdateVisualIndicators(0);
         }
 
         private void OnLessonCompleted(LessonDefinitionSO lesson)
         {
-            if (lesson == null || lesson.lessonId != "LESSON_05") return;
+            if (lesson == null || lesson.lessonId != "LESSON_06") return;
 
             // Al finalizar la lección, desacelerar y frenar el auto a cero suavemente
             // para que no siga rodando mientras el alumno mira el panel de felicitaciones.

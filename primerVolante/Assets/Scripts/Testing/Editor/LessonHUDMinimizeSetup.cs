@@ -22,8 +22,9 @@ namespace PrimerVolante.Testing.Editor
             "Assets/Scenes/Lessons/Lesson_02_EngineTransmission.unity",
             "Assets/Scenes/Lessons/Lesson_03_LightingSignals.unity",
             "Assets/Scenes/Lessons/Lesson_04_DrivingManeuvers.unity",
-            "Assets/Scenes/Lessons/Lesson_05_TurnIntersections.unity",
-            "Assets/Scenes/Lessons/Lesson_06_ParkingManeuvers.unity",
+            "Assets/Scenes/Lessons/Lesson_05_BarrierManeuvers.unity",
+            "Assets/Scenes/Lessons/Lesson_06_TurnIntersections.unity",
+            "Assets/Scenes/Lessons/Lesson_07_ParkingManeuvers.unity",
         };
 
         [MenuItem("Tools/Primer Volante/Lessons/Setup Lesson HUD Minimize")]

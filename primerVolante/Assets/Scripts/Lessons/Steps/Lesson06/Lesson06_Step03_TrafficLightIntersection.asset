@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c08a250539fc03546a951f514f400827, type: 3}
-  m_Name: Lesson07_Step06_ReverseSlalom
+  m_Name: Lesson06_Step03_TrafficLightIntersection
   m_EditorClassIdentifier: Assembly-CSharp::PrimerVolante.Lessons.LessonStepSO
-  stepTitle: Slalom en Reversa con Espejos
-  instructionText: "Retrocede despacio (5-10 km/h) aplicando la regla del medio auto: observa con atenci\xF3n el espejo del lado del cono y, cuando veas que pas\xF3 la mitad del auto, invierte el volante para esquivar el siguiente por el lado libre de cada valla. Det\xE9n el auto con el auto completo dentro del recuadro amarillo de inicio."
+  stepTitle: "Sem\xE1foro y Giro a la Derecha"
+  instructionText: "Frena ante la l\xEDnea amarilla y el sem\xE1foro en rojo con gui\xF1o derecho. Al cambiar a verde, dobla a la derecha."
   completionMode: 1
-  requiredAction: 65
+  requiredAction: 27
   actionNumericParameter: 0
   allowedControls: -1
-  highlightTargetName: 
+  highlightTargetName: VRTurnSignal
   ambienceIntensity: 0
