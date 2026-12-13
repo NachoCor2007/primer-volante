@@ -124,8 +124,8 @@ namespace PrimerVolante.Testing.Editor
         public static void RunVerificationBatch()
         {
             // Ejecutar setups idempotentes previos
-            Lesson06TurnIntersectionsSetup.SetupLesson05();
-            Lesson07ParkingSetup.SetupLesson06();
+            Lesson06TurnIntersectionsSetup.SetupLesson06();
+            Lesson07ParkingSetup.SetupLesson07();
 
             bool pass = RunVerification();
             if (Application.isBatchMode)
