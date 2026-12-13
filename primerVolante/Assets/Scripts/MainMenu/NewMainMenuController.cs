@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using PrimerVolante.Lessons;
+using PrimerVolante.UI;
 using PrimerVolante.VR;
 using XRNode = UnityEngine.XR.XRNode;
 using XRInputDevice = UnityEngine.XR.InputDevice;
@@ -184,6 +185,7 @@ namespace PrimerVolante.MainMenu
             InitializeDefaultCircuitsIfEmpty();
             FindDependenciesIfNull();
             LockPlayerStationary();
+            InstallClickSound();
         }
 
         private void OnValidate()
@@ -215,6 +217,9 @@ namespace PrimerVolante.MainMenu
             SetupCircuitItems();
             SetupExitModal();
 
+            // Las tarjetas de lecciones y circuitos se acaban de poblar: se vuelve a recorrer para cubrir las clonadas.
+            InstallClickSound();
+
             // Solapa inicial: Controles y Mandos
             SelectTab(NewMenuTab.Controles);
         }
@@ -235,6 +240,17 @@ namespace PrimerVolante.MainMenu
         {
             EnableUIFarCasting(false);
             DisconnectPauseMenu();
+        }
+
+        /// <summary>
+        /// Instala el clic en toda la raíz del canvas del menú (idempotente, incluye botones inactivos). El clic va por el
+        /// <c>UIClickSoundTrigger</c> de cada botón y por <see cref="TryClickButton"/>; no usa <c>onClick</c> porque este
+        /// controlador lo vacía con <c>RemoveAllListeners()</c>.
+        /// </summary>
+        public void InstallClickSound()
+        {
+            Canvas canvas = GetComponentInParent<Canvas>(true);
+            UIClickSound.Install(canvas != null ? canvas.rootCanvas.transform : transform);
         }
 
         private void FindDependenciesIfNull()
@@ -288,7 +304,8 @@ namespace PrimerVolante.MainMenu
 
                 if (enable)
                 {
-                    UIOnlyFarCasting.Request(m_FarCastInteractors[i], this);
+                    // El rayo del menú principal queda siempre visible y largo: los testers lo perdían al apuntar fuera de la UI.
+                    UIOnlyFarCasting.Request(m_FarCastInteractors[i], this, keepRayVisible: true);
                 }
                 else
                 {
@@ -410,6 +427,8 @@ namespace PrimerVolante.MainMenu
         {
             if (btn == null || !btn.IsInteractable() || !btn.gameObject.activeInHierarchy) return false;
 
+            // Este camino no pasa por eventos de puntero: el clic se reproduce acá (UIClickSound deduplica con el otro camino).
+            UIClickSound.PlayClick();
             btn.onClick.Invoke();
             return true;
         }
