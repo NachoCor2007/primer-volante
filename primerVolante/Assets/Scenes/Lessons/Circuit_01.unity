@@ -942,7 +942,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 56336693}
-  m_Mesh: {fileID: 522673961}
+  m_Mesh: {fileID: 584415224}
 --- !u!1001 &73273473
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5083,17 +5083,17 @@ MonoBehaviour:
   - m_EditModeType: 1
     m_Knots:
     - Position:
-        x: 242.4
+        x: 233.5
         y: 0
         z: -3.7
       TangentIn:
-        x: -37.922016
+        x: -35.3
         y: 0
-        z: 0
+        z: -0.1
       TangentOut:
-        x: 3.3137085
+        x: 5.7824
         y: 0
-        z: 0
+        z: 0.0164
       Rotation:
         value:
           x: 0
@@ -5101,17 +5101,17 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: 243.5
+        x: 243.97
         y: 0
-        z: 12
+        z: 7
       TangentIn:
-        x: -0
-        y: -0
-        z: -3.3137085
+        x: 0
+        y: 0
+        z: -5.9094
       TangentOut:
         x: 0
         y: 0
-        z: 12.0421
+        z: 16.4
       Rotation:
         value:
           x: 0
@@ -5155,35 +5155,17 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: 131.1
+        x: 126.5
         y: 0
         z: 63.8
       TangentIn:
-        x: 35.514523
+        x: 36
         y: 0
-        z: -0.75562793
+        z: -0.2664
       TangentOut:
-        x: -2.9334517
+        x: -6.1855
         y: 0
-        z: 0.062413864
-      Rotation:
-        value:
-          x: 0
-          y: 0
-          z: 0
-          w: 1
-    - Position:
-        x: 117.9
-        y: 0
-        z: 61.8
-      TangentIn:
-        x: 0.54244757
-        y: -0
-        z: 2.883537
-      TangentOut:
-        x: -5.0999985
-        y: 0
-        z: -3.0999985
+        z: 0.0458
       Rotation:
         value:
           x: 0
@@ -5193,15 +5175,15 @@ MonoBehaviour:
     - Position:
         x: 115.3
         y: 0
-        z: 13.1
+        z: 53
       TangentIn:
-        x: 0.69999695
+        x: 0
         y: 0
-        z: 16.3
+        z: 5.9647
       TangentOut:
-        x: -0.69481707
+        x: 0
         y: 0
-        z: -3.6935012
+        z: -13.3
       Rotation:
         value:
           x: 0
@@ -5209,17 +5191,35 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: 127.5
+        x: 115.3
+        y: 0
+        z: 7
+      TangentIn:
+        x: 0
+        y: 0
+        z: 15.3
+      TangentOut:
+        x: 0
+        y: 0
+        z: -6.0751
+      Rotation:
+        value:
+          x: 0
+          y: 0
+          z: 0
+          w: 1
+    - Position:
+        x: 126.5
         y: 0
         z: -4
       TangentIn:
-        x: -12.5
+        x: -6.1855
         y: 0
-        z: -3
+        z: -0.0173
       TangentOut:
-        x: 37.922016
+        x: 35.67
         y: 0
-        z: 0
+        z: 0.1
       Rotation:
         value:
           x: 0
@@ -5797,7 +5797,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!43 &522673961
+--- !u!1 &554956087
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 554956088}
+  m_Layer: 0
+  m_Name: Blockade_02_Avenue240_CornerSouth (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &554956088
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 554956087}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 180.36, y: 0, z: 10.04}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1398115437}
+  - {fileID: 906311250}
+  - {fileID: 1667733435}
+  - {fileID: 152004455}
+  - {fileID: 821733877}
+  - {fileID: 1856467486}
+  m_Father: {fileID: 1387259982}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+--- !u!114 &559396638 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1883230248363655243, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+  m_PrefabInstance: {fileID: 1603674471}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25a07ef133a37d140a87cdf1f1c75fdf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!43 &584415224
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5976,54 +6024,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &554956087
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 554956088}
-  m_Layer: 0
-  m_Name: Blockade_02_Avenue240_CornerSouth (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &554956088
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 554956087}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 180.36, y: 0, z: 10.04}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1398115437}
-  - {fileID: 906311250}
-  - {fileID: 1667733435}
-  - {fileID: 152004455}
-  - {fileID: 821733877}
-  - {fileID: 1856467486}
-  m_Father: {fileID: 1387259982}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
---- !u!114 &559396638 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1883230248363655243, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
-  m_PrefabInstance: {fileID: 1603674471}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25a07ef133a37d140a87cdf1f1c75fdf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &591180957
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15898,15 +15898,15 @@ MonoBehaviour:
   - m_EditModeType: 1
     m_Knots:
     - Position:
-        x: 13
+        x: 7.5
         y: 0
-        z: 124.3
+        z: 124.5
       TangentIn:
-        x: 18.12899
+        x: 14.67
         y: 0
         z: 0
       TangentOut:
-        x: -3.3137085
+        x: -6.0751
         y: 0
         z: 0
       Rotation:
@@ -15918,15 +15918,15 @@ MonoBehaviour:
     - Position:
         x: -3.5
         y: 0
-        z: 122.1
+        z: 113.5
       TangentIn:
-        x: -0
-        y: -0
-        z: 3.3137085
+        x: 0
+        y: 0
+        z: 6.0751
       TangentOut:
         x: 0
         y: 0
-        z: -25.636656
+        z: -15.5
       Rotation:
         value:
           x: 0
@@ -15936,15 +15936,15 @@ MonoBehaviour:
     - Position:
         x: -3.5
         y: 0
-        z: 71.090034
+        z: 67
       TangentIn:
         x: 0
         y: 0
-        z: 25.636656
+        z: 15.5
       TangentOut:
-        x: -0.9000001
+        x: 0
         y: 0
-        z: -2.8900375
+        z: -6.0751
       Rotation:
         value:
           x: 0
@@ -15952,35 +15952,17 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: -0.03
-        y: 0
-        z: 57.08
-      TangentIn:
-        x: -2.81
-        y: 0
-        z: 0.6500015
-      TangentOut:
-        x: 4.07
-        y: 0
-        z: -3.1200027
-      Rotation:
-        value:
-          x: 0
-          y: 0
-          z: 0
-          w: 1
-    - Position:
-        x: 47.7
+        x: 7.5
         y: 0
         z: 56
       TangentIn:
-        x: -15.972202
+        x: -6.0751
         y: 0
-        z: -0.8454628
+        z: 0
       TangentOut:
-        x: 3.9277954
+        x: 14.67
         y: 0
-        z: -0.64546204
+        z: 0
       Rotation:
         value:
           x: 0
@@ -15988,17 +15970,17 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: 62
+        x: 51.5
         y: 0
-        z: 63.53
+        z: 56
       TangentIn:
-        x: -1.5
+        x: -14.67
         y: 0
-        z: -6.2299995
+        z: 0
       TangentOut:
-        x: 2.0999985
+        x: 6.0751
         y: 0
-        z: 21.400002
+        z: 0
       Rotation:
         value:
           x: 0
@@ -16006,17 +15988,17 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: 62.9
+        x: 62.5
         y: 0
-        z: 122.8
+        z: 67
       TangentIn:
-        x: 0.8413086
+        x: 0
         y: 0
-        z: -41.81814
+        z: -6.0751
       TangentOut:
-        x: 0.34365177
+        x: 0
         y: 0
-        z: 3.5269525
+        z: 15.5
       Rotation:
         value:
           x: 0
@@ -16024,15 +16006,33 @@ MonoBehaviour:
           z: 0
           w: 1
     - Position:
-        x: 48.9
+        x: 62.5
         y: 0
-        z: 124.7
+        z: 113.5
       TangentIn:
-        x: 3.543655
-        y: -0
-        z: -0
+        x: 0
+        y: 0
+        z: -15.5
       TangentOut:
-        x: -18.12899
+        x: 0
+        y: 0
+        z: 6.0751
+      Rotation:
+        value:
+          x: 0
+          y: 0
+          z: 0
+          w: 1
+    - Position:
+        x: 51.5
+        y: 0
+        z: 124.5
+      TangentIn:
+        x: 6.0751
+        y: 0
+        z: 0
+      TangentOut:
+        x: -14.67
         y: 0
         z: 0
       Rotation:
@@ -26628,6 +26628,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0.0000011436641
       objectReference: {fileID: 0}
+    - target: {fileID: 8019324595107752203, guid: a35a469300fd5a945995803b490aa706, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9073715593141717369, guid: a35a469300fd5a945995803b490aa706, type: 3}
       propertyPath: m_SplineContainer
       value: 
@@ -27948,12 +27952,12 @@ PrefabInstance:
       value: -11
       objectReference: {fileID: 0}
     - target: {fileID: 6420882344475070487, guid: e82212efee40ce146b0b5a124351f764, type: 3}
-      propertyPath: m_Center.z
-      value: -15
-      objectReference: {fileID: 0}
-    - target: {fileID: 6420882344475070487, guid: e82212efee40ce146b0b5a124351f764, type: 3}
       propertyPath: m_Size.z
       value: 42.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6420882344475070487, guid: e82212efee40ce146b0b5a124351f764, type: 3}
+      propertyPath: m_Center.z
+      value: -15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
