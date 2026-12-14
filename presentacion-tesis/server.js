@@ -6,7 +6,7 @@ const os = require('os');
 const PORT = process.env.PORT ? Number(process.env.PORT) : 8080;
 
 const SLIDE_TITLES = [
-  '1. Carátula — Mi Primer Volante',
+  '1. Apertura — ¿A qué edad sacaron la licencia?',
   '2. El Motivo — Anécdota y Problemática',
   '3. Desarrollo con IA — Skills y Enfoque',
   '4. Demo en Vivo — Meta Quest 3S',
@@ -16,13 +16,23 @@ const SLIDE_TITLES = [
   '8. [Extra] Plan de Trabajo'
 ];
 
+// Cantidad de pasos internos por diapositiva (debe coincidir con data-steps en index.html)
+const SLIDE_STEPS = [5, 1, 1, 1, 1, 1, 1, 1];
+
+// Un string por diapo, o un array con una guia por paso
 const SPEAKER_CUES = [
-  'Presentación del equipo, Universidad Austral y título del Trabajo de Grado.',
+  [
+    'Buenas tardes. ¿A qué edad sacaron la licencia? Encuesta La Caja: +50 % a los 18; mujeres desde los 25; 91 % de ellas por miedo.',
+    'Extrapolable a todo principiante: el miedo de chocar el auto de tus padres...',
+    '...de chocar contra otros vehículos o peatones...',
+    '...de las miles de cosas que pueden pasar en la calle.',
+    'Experiencia personal + presentación: Tomás Bernardez e Ignacio Correa → entorno VR seguro y de bajo riesgo.'
+  ],
   'Contar la anécdota disparadora + 43 % víctimas 15-34 años (ANSV) + 0 hs obligatorias (Ley 24.449).',
   'Cita central: "Nos permitió enfocarnos en el problema, y no en su código". Explicar IA con skills.',
   'Demo en vivo: 1) Lección 1 (calibración) · 2) Circuito urbano con infracciones en tiempo real.',
   '16 testers (13 sin VR), 0 cinetosis, 10/17 hallazgos a código. Destacar al participante de 16 años.',
-  'Cierre y espacio de preguntas. Extras listos en botones 7 y 8.',
+  'Cierre: alumnos, director y profesora. Espacio de preguntas. Extras listos en botones 7 y 8.',
   'Anexo técnico: Unity 6 + OpenXR standalone, ScriptableObjects, Splines y física cinemática-híbrida.',
   'Anexo gestión: Scrumban, 4 sprints / 12 semanas, 345 hs cumplidas, 566 commits, 41/41 CI.'
 ];
@@ -40,6 +50,8 @@ const MIME_TYPES = {
 
 let state = {
   slide: 0,
+  step: 0,
+  steps: SLIDE_STEPS,
   total: SLIDE_TITLES.length,
   titles: SLIDE_TITLES,
   cues: SPEAKER_CUES
@@ -137,12 +149,26 @@ const server = http.createServer((req, res) => {
     req.on('end', () => {
       try {
         const msg = JSON.parse(body || '{}');
+        const stepsOf = (i) => SLIDE_STEPS[i] || 1;
         if (msg.action === 'next') {
-          state.slide = Math.min(state.total - 1, state.slide + 1);
+          // Primero recorre los pasos internos de la diapo, despues pasa a la siguiente
+          if (state.step < stepsOf(state.slide) - 1) {
+            state.step++;
+          } else if (state.slide < state.total - 1) {
+            state.slide++;
+            state.step = 0;
+          }
         } else if (msg.action === 'prev') {
-          state.slide = Math.max(0, state.slide - 1);
+          // Al volver a una diapo anterior se muestra completa (ultimo paso)
+          if (state.step > 0) {
+            state.step--;
+          } else if (state.slide > 0) {
+            state.slide--;
+            state.step = stepsOf(state.slide) - 1;
+          }
         } else if (msg.action === 'goto' && typeof msg.index === 'number') {
           state.slide = Math.max(0, Math.min(state.total - 1, Math.floor(msg.index)));
+          state.step = 0;
         }
         broadcast();
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });

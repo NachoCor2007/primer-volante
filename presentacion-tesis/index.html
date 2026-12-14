@@ -129,29 +129,14 @@
     }
 
     /* ============================================================
-       SLIDE 1: CARATULA
+       CIERRE: LOGO Y CREDITOS
        ============================================================ */
-    .slide-cover {
-      background:
-        radial-gradient(circle at 22% 18%, rgba(59, 130, 246, 0.24), transparent 52%),
-        radial-gradient(circle at 82% 82%, rgba(245, 158, 11, 0.14), transparent 48%),
-        var(--bg);
-      text-align: center;
-    }
-
     .cover-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 1.4rem;
       max-width: 980px;
-    }
-
-    .cover-logos {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      margin-bottom: 0.4rem;
     }
 
     .logo-isotipo {
@@ -161,21 +146,6 @@
       object-fit: cover;
       border: 2px solid rgba(96, 165, 250, 0.55);
       box-shadow: 0 0 36px rgba(59, 130, 246, 0.35);
-    }
-
-    .logo-ua-pill {
-      background: rgba(255, 255, 255, 0.95);
-      padding: 0.55rem 1.1rem;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    .logo-ua-pill img {
-      height: 44px;
-      width: auto;
-      display: block;
     }
 
     .meta-strip {
@@ -751,6 +721,173 @@
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
     }
 
+    /* ============================================================
+       SLIDE APERTURA: ¿A QUE EDAD SACARON LA LICENCIA? (POR PASOS)
+       Cada elemento con data-step="n" aparece en el paso n;
+       data-until="m" lo oculta a partir del paso m.
+       ============================================================ */
+    .slide-hook {
+      background:
+        radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.12), transparent 55%),
+        radial-gradient(circle at 15% 85%, rgba(59, 130, 246, 0.12), transparent 45%),
+        var(--bg);
+      overflow: hidden;
+    }
+
+    .hook-title {
+      font-size: clamp(2.8rem, 6vw, 5.6rem);
+      text-align: center;
+      white-space: nowrap;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide-hook:not([data-current="0"]) .hook-title {
+      transform: translateY(-34vh) scale(0.6);
+    }
+
+    .fear-quote {
+      position: absolute;
+      left: 50%;
+      max-width: 34vw;
+      white-space: nowrap;
+      padding: 1.1rem 1.7rem;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.16), rgba(17, 24, 43, 0.95));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      font-size: clamp(1.3rem, 2.1vw, 2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      opacity: 0;
+      transform: translate(calc(-50% + var(--dx)), 22px) scale(0.96);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fear-quote.shown {
+      opacity: 1;
+      transform: translate(calc(-50% + var(--dx)), 0) scale(1);
+    }
+
+    .fear-quote::after {
+      content: '';
+      position: absolute;
+      bottom: -11px;
+      width: 20px;
+      height: 20px;
+      background: #1a1f2c;
+      border-right: 1px solid rgba(245, 158, 11, 0.45);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.45);
+      transform: rotate(45deg);
+    }
+
+    .fear-quote.q1 { top: 34vh; --dx: -6vw; }
+    .fear-quote.q1::after { left: 2.4rem; }
+    .fear-quote.q2 { top: 54vh; --dx: 6vw; }
+    .fear-quote.q2::after { right: 2.4rem; }
+
+    .fear-bubble {
+      position: absolute;
+      top: var(--y);
+      max-width: 19vw;
+      padding: 0.7rem 1.1rem;
+      border-radius: 18px;
+      background: rgba(17, 24, 43, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #e2e8f0;
+      font-size: clamp(0.95rem, 1.35vw, 1.25rem);
+      font-weight: 600;
+      line-height: 1.3;
+      opacity: 0;
+      transform: rotate(var(--r)) scale(0.6);
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.5s ease;
+    }
+
+    .fear-bubble.left { left: var(--x); }
+    .fear-bubble.right { right: var(--x); }
+
+    .fear-bubble.shown {
+      opacity: 1;
+      transform: rotate(var(--r)) scale(1);
+      transition-delay: var(--d);
+    }
+
+    .fear-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -7px;
+      width: 12px;
+      height: 12px;
+      background: #121a2c;
+      border-right: 1px solid rgba(148, 163, 184, 0.32);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.32);
+      transform: rotate(45deg);
+    }
+
+    .fear-bubble.left::after { left: 1.3rem; }
+    .fear-bubble.right::after { right: 1.3rem; }
+
+    .slide-hook[data-current="4"] .fear-bubble.shown {
+      opacity: 0.22;
+      filter: blur(1.5px);
+      transition-delay: 0ms;
+    }
+
+    .hook-statement {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(58vw, 980px);
+      padding: 2rem 2.4rem;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.14), rgba(17, 24, 43, 0.96));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      font-size: clamp(1.6rem, 2.8vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.3;
+      text-align: center;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.94);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .hook-statement.shown {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Barra de progreso: un segmento por diapositiva principal */
+    .progress-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      gap: 4px;
+      z-index: 18;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .progress-bar.hidden { opacity: 0; }
+
+    .progress-seg {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px 3px 0 0;
+      background: rgba(148, 163, 184, 0.22);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .progress-seg.lit {
+      background: var(--accent-soft);
+    }
+
+    .progress-seg.current {
+      background: #93c5fd;
+      box-shadow: 0 0 12px rgba(96, 165, 250, 0.75);
+    }
+
     /* Botones, HUD y Modal Setup */
     button {
       font-family: inherit;
@@ -773,7 +910,7 @@
 
     .hud-bar {
       position: fixed;
-      bottom: 16px;
+      bottom: 18px;
       right: 22px;
       display: flex;
       align-items: center;
@@ -784,6 +921,12 @@
     }
 
     .hud-bar:hover { opacity: 1; }
+
+    /* En pantalla completa (boton/tecla F o F11 del navegador) el HUD desaparece */
+    :root:fullscreen .hud-bar { display: none; }
+    @media (display-mode: fullscreen) {
+      .hud-bar { display: none; }
+    }
 
     .hud-pill {
       padding: 6px 12px;
@@ -875,26 +1018,28 @@
 <body>
   <div class="deck">
     <!-- ============================================================
-         DIAPO 1: CARATULA
+         DIAPO 1: APERTURA (POR PASOS, SE AVANZA CON "SIGUIENTE")
+         Paso 0: solo la pregunta · 1-2: miedos · 3: globos · 4: frase central
          ============================================================ -->
-    <section class="slide slide-cover active" data-slide="0">
-      <div class="cover-wrap">
-        <div class="cover-logos">
-          <img class="logo-isotipo" src="/assets/Logo.jpeg" alt="Isotipo Mi Primer Volante" />
-          <div class="logo-ua-pill">
-            <img src="/assets/logo_ua.png" alt="Universidad Austral" />
-          </div>
-        </div>
-        <div class="eyebrow">Trabajo de Grado · Ingeniería en Informática · 2026</div>
-        <h1>Mi Primer Volante</h1>
-        <p class="subtitle">
-          Simulador de conducción en Realidad Virtual autónoma para el aprendizaje preliminar en un entorno seguro
-        </p>
-        <div class="meta-strip">
-          <div class="meta-pill">Alumnos: <strong>Tomás Bernardez · Ignacio Nicolás Correa Rodríguez</strong></div>
-          <div class="meta-pill">Director: <strong>Matías Gayo</strong></div>
-          <div class="meta-pill">Profesora: <strong>Gabriela Robiolo</strong></div>
-        </div>
+    <section class="slide slide-hook active" data-slide="0" data-steps="5">
+      <h1 class="hook-title">¿A qué edad sacaron la licencia?</h1>
+
+      <div class="fear-quote q1" data-step="1" data-until="4">“Tengo miedo de chocar el auto.”</div>
+      <div class="fear-quote q2" data-step="2" data-until="4">“Tengo miedo de chocar a otros.”</div>
+
+      <div class="fear-bubble left"  data-step="3" style="--x: 3vw;   --y: 20vh; --r: -4deg; --d: 0ms;">¿Y si se me apaga en la subida?</div>
+      <div class="fear-bubble right" data-step="3" style="--x: 3.5vw; --y: 22vh; --r: 3deg;  --d: 120ms;">¿Y si no freno a tiempo?</div>
+      <div class="fear-bubble left"  data-step="3" style="--x: 5vw;   --y: 35vh; --r: 3deg;  --d: 240ms;">¿Y si un peatón cruza sin mirar?</div>
+      <div class="fear-bubble right" data-step="3" style="--x: 6.5vw; --y: 37vh; --r: -3deg; --d: 360ms;">Me tocan bocina y me trabo</div>
+      <div class="fear-bubble left"  data-step="3" style="--x: 2.5vw; --y: 50vh; --r: -2deg; --d: 480ms;">Estacionar me paraliza</div>
+      <div class="fear-bubble right" data-step="3" style="--x: 2.5vw; --y: 52vh; --r: 4deg;  --d: 600ms;">¿Y si se me cruza una moto?</div>
+      <div class="fear-bubble left"  data-step="3" style="--x: 6vw;   --y: 65vh; --r: 4deg;  --d: 720ms;">¿Y si me paso un semáforo?</div>
+      <div class="fear-bubble right" data-step="3" style="--x: 5vw;   --y: 67vh; --r: -4deg; --d: 840ms;">Los colectivos me intimidan</div>
+      <div class="fear-bubble left"  data-step="3" style="--x: 3vw;   --y: 79vh; --r: -3deg; --d: 960ms;">¿Y si me meto de contramano?</div>
+      <div class="fear-bubble right" data-step="3" style="--x: 3.5vw; --y: 80vh; --r: 2deg;  --d: 1080ms;">¿Y si rayo el auto de mis viejos?</div>
+
+      <div class="hook-statement" data-step="4">
+        “La primera práctica al volante casi siempre ocurre directo en la calle, con tráfico real y sin margen para el error.”
       </div>
     </section>
 
@@ -904,7 +1049,6 @@
     <section class="slide slide-motivo" data-slide="1">
       <div class="slide-content">
         <div>
-          <div class="eyebrow amber" style="margin-bottom: 0.75rem;">01 · El Motivo</div>
           <h2>Aprender a manejar sin exponerse el primer día</h2>
         </div>
 
@@ -955,7 +1099,6 @@
     <section class="slide slide-ia" data-slide="2">
       <div class="slide-content">
         <div>
-          <div class="eyebrow purple" style="margin-bottom: 0.75rem;">02 · Ingeniería Asistida por IA</div>
           <h2>IA preparada con skills de dominio</h2>
         </div>
 
@@ -1019,7 +1162,6 @@
       </div>
 
       <div id="demoPlaceholder" class="demo-placeholder">
-        <div class="eyebrow green">03 · Demo en Vivo · Meta Quest 3S</div>
         <h2>Mi Primer Volante en tiempo real</h2>
         <p class="lead" style="margin: 0 auto;">
           Conectá el casting del casco antes de empezar (tecla <b>S</b>) o hacelo ahora con un clic.
@@ -1051,7 +1193,6 @@
     <section class="slide slide-testing" data-slide="4">
       <div class="slide-content">
         <div>
-          <div class="eyebrow green" style="margin-bottom: 0.75rem;">04 · Pruebas con Usuarios</div>
           <h2>Validación iterativa en Meta Quest standalone</h2>
         </div>
 
@@ -1123,7 +1264,9 @@
         <h1>¡Muchas gracias!</h1>
         <p class="subtitle">¿Preguntas?</p>
         <div class="meta-strip" style="margin-top: 0.6rem;">
-          <div class="meta-pill"><strong>Tomás Bernardez</strong> · <strong>Ignacio Nicolás Correa Rodríguez</strong></div>
+          <div class="meta-pill">Alumnos: <strong>Tomás Bernardez · Ignacio Nicolás Correa Rodríguez</strong></div>
+          <div class="meta-pill">Director: <strong>Matías Gayo</strong></div>
+          <div class="meta-pill">Profesora: <strong>Gabriela Robiolo</strong></div>
         </div>
         <div class="end-hint">
           Anexos disponibles · Tecla <strong>7</strong>: Arquitectura · Tecla <strong>8</strong>: Plan de Trabajo
@@ -1137,7 +1280,6 @@
     <section class="slide slide-extra" data-slide="6">
       <div class="slide-content">
         <div>
-          <div class="eyebrow" style="margin-bottom: 0.7rem;">Extra 01 · Arquitectura</div>
           <h2>Arquitectura modular para VR standalone</h2>
         </div>
 
@@ -1175,7 +1317,6 @@
     <section class="slide slide-extra" data-slide="7">
       <div class="slide-content">
         <div>
-          <div class="eyebrow amber" style="margin-bottom: 0.7rem;">Extra 02 · Plan de Trabajo</div>
           <h2>Planificado vs. Real: 4 Sprints en 12 semanas</h2>
         </div>
 
@@ -1213,9 +1354,12 @@
     <img id="lightboxImg" src="" alt="Vista ampliada" />
   </div>
 
+  <!-- Barra de progreso (se genera desde JS segun MAIN_SLIDES) -->
+  <div id="progressBar" class="progress-bar"></div>
+
   <!-- Barra discreta en la esquina inferior derecha -->
   <div class="hud-bar">
-    <span id="slideCounter" class="hud-pill">1 / 8</span>
+    <span id="slideCounter" class="hud-pill">1 / 6</span>
     <span id="streamPill" class="hud-pill">VR: sin conectar</span>
     <button id="btnOpenSetup" class="hud-btn secondary" title="Configurar VR y Control Remoto (S)">Config (S)</button>
     <button id="btnFullscreen" class="hud-btn secondary" title="Pantalla completa (F)">Pantalla completa</button>
@@ -1254,7 +1398,15 @@
 
   <script>
     const DEMO_SLIDE_INDEX = 3;
+    const MAIN_SLIDES = 6; // Las diapositivas posteriores son extras para preguntas del jurado
     const slides = Array.from(document.querySelectorAll('.slide'));
+    const progressBarEl = document.getElementById('progressBar');
+    const progressSegs = Array.from({ length: MAIN_SLIDES }, () => {
+      const seg = document.createElement('div');
+      seg.className = 'progress-seg';
+      progressBarEl.appendChild(seg);
+      return seg;
+    });
     const counterEl = document.getElementById('slideCounter');
     const streamPillEl = document.getElementById('streamPill');
     const vrVideo = document.getElementById('vrVideo');
@@ -1268,14 +1420,41 @@
     const lightboxImg = document.getElementById('lightboxImg');
 
     let currentSlide = 0;
+    let currentStep = 0;
     let activeStream = null;
     let badgeTimer = null;
 
-    function renderSlide(index) {
-      currentSlide = Math.max(0, Math.min(slides.length - 1, index));
+    function stepsOf(i) {
+      return Number(slides[i]?.dataset.steps || 1);
+    }
+
+    // Muestra los elementos por pasos de una diapositiva (data-step / data-until)
+    function applySteps(slideEl, step) {
+      slideEl.dataset.current = step;
+      slideEl.querySelectorAll('[data-step]').forEach(el => {
+        const from = Number(el.dataset.step);
+        const until = el.dataset.until !== undefined ? Number(el.dataset.until) : Infinity;
+        el.classList.toggle('shown', step >= from && step < until);
+      });
+    }
+
+    // step omitido: conserva el paso actual si la diapo no cambia, si no arranca en 0
+    function renderSlide(index, step) {
+      const target = Math.max(0, Math.min(slides.length - 1, index));
+      if (typeof step !== 'number') step = target === currentSlide ? currentStep : 0;
+      currentSlide = target;
+      currentStep = Math.max(0, Math.min(stepsOf(currentSlide) - 1, step));
       slides.forEach((el, i) => el.classList.toggle('active', i === currentSlide));
-      const label = currentSlide >= 6 ? `Extra ${currentSlide - 5}` : `${currentSlide + 1} / 6`;
+      applySteps(slides[currentSlide], currentStep);
+      const label = currentSlide >= MAIN_SLIDES ? `Extra ${currentSlide - MAIN_SLIDES + 1}` : `${currentSlide + 1} / ${MAIN_SLIDES}`;
       counterEl.textContent = `${label} (${currentSlide + 1}/${slides.length})`;
+
+      // En los extras la barra queda completa; durante el video en vivo se oculta
+      progressSegs.forEach((seg, i) => {
+        seg.classList.toggle('lit', i <= currentSlide);
+        seg.classList.toggle('current', i === currentSlide);
+      });
+      progressBarEl.classList.toggle('hidden', currentSlide === DEMO_SLIDE_INDEX && !!activeStream);
 
       if (currentSlide === DEMO_SLIDE_INDEX && activeStream) {
         vrVideo.play().catch(() => {});
@@ -1295,9 +1474,16 @@
           body: JSON.stringify({ action, index })
         });
       } catch {
-        if (action === 'next') renderSlide(currentSlide + 1);
-        else if (action === 'prev') renderSlide(currentSlide - 1);
-        else if (action === 'goto') renderSlide(index);
+        // Sin server.js: misma logica de pasos en local
+        if (action === 'next') {
+          if (currentStep < stepsOf(currentSlide) - 1) renderSlide(currentSlide, currentStep + 1);
+          else if (currentSlide < slides.length - 1) renderSlide(currentSlide + 1, 0);
+        } else if (action === 'prev') {
+          if (currentStep > 0) renderSlide(currentSlide, currentStep - 1);
+          else if (currentSlide > 0) renderSlide(currentSlide - 1, stepsOf(currentSlide - 1) - 1);
+        } else if (action === 'goto') {
+          renderSlide(index, 0);
+        }
       }
     }
 
@@ -1306,7 +1492,7 @@
       const ev = new EventSource('/events');
       ev.onmessage = (e) => {
         const data = JSON.parse(e.data);
-        if (typeof data.slide === 'number') renderSlide(data.slide);
+        if (typeof data.slide === 'number') renderSlide(data.slide, data.step || 0);
       };
     } catch {}
 
@@ -1360,6 +1546,7 @@
       setupStatus.textContent = 'Sin fuente conectada.';
       setupStatus.style.color = 'var(--muted)';
       modalBtnStop.style.display = 'none';
+      renderSlide(currentSlide);
     }
 
     async function captureTabOrWindow() {
@@ -1457,7 +1644,7 @@
       }
     });
 
-    renderSlide(0);
+    renderSlide(0, 0);
   </script>
 </body>
 </html>

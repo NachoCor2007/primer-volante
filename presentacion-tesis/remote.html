@@ -157,7 +157,7 @@
   <div class="app">
     <div class="header">
       <div id="connStatus" class="status">Conectando...</div>
-      <div id="currentTitle" class="current-title">1. Carátula</div>
+      <div id="currentTitle" class="current-title">1. Apertura</div>
       <div id="speakerCue" class="speaker-cue">Cargando guía del presentador...</div>
     </div>
 
@@ -170,7 +170,7 @@
 
     <div class="quick-label">Presentación principal</div>
     <div class="quick-row">
-      <button class="quick-btn" data-goto="0">1 · Inicio</button>
+      <button class="quick-btn" data-goto="0">1 · Apertura</button>
       <button class="quick-btn" data-goto="1">2 · Motivo</button>
       <button class="quick-btn" data-goto="2">3 · IA</button>
       <button class="quick-btn" data-goto="3">4 · VR Live</button>
@@ -211,11 +211,17 @@
     }
 
     function updateState(data) {
-      titleEl.textContent = data.titles[data.slide] || `Diapositiva ${data.slide + 1}`;
-      cueEl.textContent = (data.cues && data.cues[data.slide]) ? data.cues[data.slide] : '';
-      nextHintEl.textContent = data.slide + 1 < data.total
-        ? `Sigue: ${data.titles[data.slide + 1]}`
-        : 'Última diapositiva';
+      const step = data.step || 0;
+      const steps = (data.steps && data.steps[data.slide]) || 1;
+      const baseTitle = data.titles[data.slide] || `Diapositiva ${data.slide + 1}`;
+      titleEl.textContent = steps > 1 ? `${baseTitle} (paso ${step + 1}/${steps})` : baseTitle;
+      const cue = data.cues ? data.cues[data.slide] : '';
+      cueEl.textContent = Array.isArray(cue) ? (cue[step] || '') : (cue || '');
+      nextHintEl.textContent = step + 1 < steps
+        ? `Sigue: paso ${step + 2} de ${steps}`
+        : data.slide + 1 < data.total
+          ? `Sigue: ${data.titles[data.slide + 1]}`
+          : 'Última diapositiva';
       quickBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.goto) === data.slide));
     }
 
