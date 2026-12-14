@@ -940,6 +940,75 @@
     }
 
     /* ============================================================
+       SLIDE SINIESTRALIDAD: TITULO ARRIBA + CARDS CUADRADAS EN FILA
+       ============================================================ */
+    .slide-stats {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(248, 113, 113, 0.12), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(59, 130, 246, 0.12), transparent 45%),
+        var(--bg);
+      justify-content: flex-start;
+      padding-top: 7vh;
+    }
+
+    .slide-stats .slide-content {
+      height: 100%;
+      gap: 3.5vh;
+    }
+
+    .crash-row {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.4vw;
+    }
+
+    .crash-card {
+      --c: 96, 165, 250;
+      width: min(26vw, 52vh, 400px);
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      padding: 2rem;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 70%);
+      border: 1px solid rgba(var(--c), 0.42);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .crash-card.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .crash-card.red   { --c: 248, 113, 113; }
+    .crash-card.amber { --c: 251, 191, 36; }
+
+    .crash-card-num {
+      font-size: clamp(3.4rem, 6.5vw, 6.2rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: rgb(var(--c));
+      filter: drop-shadow(0 0 22px rgba(var(--c), 0.3));
+    }
+
+    .crash-card-label {
+      font-size: clamp(1.1rem, 1.7vw, 1.55rem);
+      font-weight: 600;
+      line-height: 1.3;
+      color: #cbd5e1;
+    }
+
+    /* ============================================================
        SLIDE PROPUESTA: 4 CARACTERISTICAS (POR PASOS)
        ============================================================ */
     .slide-plan {
@@ -1231,10 +1300,35 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 3: QUE NOS PLANTEAMOS HACER (POR PASOS)
+         DIAPO 3: SINIESTRALIDAD (POR PASOS)
+         Titulo fijo arriba · 1: 4.060 victimas · 2: 43 % de 15 a 34 · 3: 0 hs de practica
+         ============================================================ -->
+    <section class="slide slide-stats" data-slide="2" data-steps="4">
+      <div class="slide-content">
+        <h2>Siniestralidad</h2>
+
+        <div class="crash-row">
+          <div class="crash-card" data-step="1">
+            <div class="crash-card-num">4.060</div>
+            <div class="crash-card-label">víctimas fatales en 2025</div>
+          </div>
+          <div class="crash-card red" data-step="2">
+            <div class="crash-card-num">43%</div>
+            <div class="crash-card-label">tenía entre 15 y 34 años</div>
+          </div>
+          <div class="crash-card amber" data-step="3">
+            <div class="crash-card-num">0 hs</div>
+            <div class="crash-card-label">de práctica exigida por ley</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIAPO 4: QUE NOS PLANTEAMOS HACER (POR PASOS)
          Paso 0: solo el titulo · 1-4: una card por caracteristica
          ============================================================ -->
-    <section class="slide slide-plan" data-slide="2" data-steps="5">
+    <section class="slide slide-plan" data-slide="3" data-steps="5">
       <div class="slide-content">
         <h2>¿Qué nos planteamos hacer?</h2>
 
@@ -1298,7 +1392,7 @@
     <!-- ============================================================
          DIAPO 4: MOTIVO (ANECDOTA + CITAS QUE REPRESENTAN)
          ============================================================ -->
-    <section class="slide slide-motivo" data-slide="3">
+    <section class="slide slide-motivo" data-slide="4">
       <div class="slide-content">
         <div>
           <h2>Aprender a manejar sin exponerse el primer día</h2>
@@ -1348,7 +1442,7 @@
     <!-- ============================================================
          DIAPO 5: IA PREPARADA CON SKILLS
          ============================================================ -->
-    <section class="slide slide-ia" data-slide="4">
+    <section class="slide slide-ia" data-slide="5">
       <div class="slide-content">
         <div>
           <h2>IA preparada con skills de dominio</h2>
@@ -1406,7 +1500,7 @@
     <!-- ============================================================
          DIAPO 6: DEMO LIVE (VR FULLSCREEN)
          ============================================================ -->
-    <section class="slide slide-demo" data-slide="5">
+    <section class="slide slide-demo" data-slide="6">
       <video id="vrVideo" autoplay playsinline muted></video>
       <div id="liveBadge" class="live-badge">
         <span class="live-dot"></span>
@@ -1442,7 +1536,7 @@
     <!-- ============================================================
          DIAPO 7: USER TESTING
          ============================================================ -->
-    <section class="slide slide-testing" data-slide="6">
+    <section class="slide slide-testing" data-slide="7">
       <div class="slide-content">
         <div>
           <h2>Validación iterativa en Meta Quest standalone</h2>
@@ -1509,7 +1603,7 @@
     <!-- ============================================================
          DIAPO 8: CIERRE / MUCHAS GRACIAS
          ============================================================ -->
-    <section class="slide slide-end" data-slide="7">
+    <section class="slide slide-end" data-slide="8">
       <div class="cover-wrap">
         <img class="logo-isotipo" src="/assets/Logo.jpeg" alt="Isotipo Mi Primer Volante" style="width: 96px; height: 96px;" />
         <div class="eyebrow green">Mi Primer Volante · Trabajo de Grado 2026</div>
@@ -1529,7 +1623,7 @@
     <!-- ============================================================
          DIAPO 9 (EXTRA): ARQUITECTURA
          ============================================================ -->
-    <section class="slide slide-extra" data-slide="8">
+    <section class="slide slide-extra" data-slide="9">
       <div class="slide-content">
         <div>
           <h2>Arquitectura modular para VR standalone</h2>
@@ -1566,7 +1660,7 @@
     <!-- ============================================================
          DIAPO 10 (EXTRA): PLAN DE TRABAJO
          ============================================================ -->
-    <section class="slide slide-extra" data-slide="9">
+    <section class="slide slide-extra" data-slide="10">
       <div class="slide-content">
         <div>
           <h2>Planificado vs. Real: 4 Sprints en 12 semanas</h2>
@@ -1611,7 +1705,7 @@
 
   <!-- Barra discreta en la esquina inferior derecha -->
   <div class="hud-bar">
-    <span id="slideCounter" class="hud-pill">1 / 8</span>
+    <span id="slideCounter" class="hud-pill">1 / 9</span>
     <span id="streamPill" class="hud-pill">VR: sin conectar</span>
     <button id="btnOpenSetup" class="hud-btn secondary" title="Configurar VR y Control Remoto (S)">Config (S)</button>
     <button id="btnFullscreen" class="hud-btn secondary" title="Pantalla completa (F)">Pantalla completa</button>
@@ -1621,7 +1715,7 @@
   <div id="setupModal" class="setup-modal">
     <div class="setup-box">
       <h3>Preparación de Demo VR y Control Remoto</h3>
-      <p>Conectá el video del casco antes de arrancar. Al pasar a la Diapo 6 (Demo en Vivo) va a aparecer automáticamente a pantalla completa.</p>
+      <p>Conectá el video del casco antes de arrancar. Al pasar a la Diapo 7 (Demo en Vivo) va a aparecer automáticamente a pantalla completa.</p>
 
       <div class="setup-section">
         <strong>1. Fuente de video del Meta Quest 3S</strong>
@@ -1649,8 +1743,8 @@
   </div>
 
   <script>
-    const DEMO_SLIDE_INDEX = 5;
-    const MAIN_SLIDES = 8; // Las diapositivas posteriores son extras para preguntas del jurado
+    const DEMO_SLIDE_INDEX = 6;
+    const MAIN_SLIDES = 9; // Las diapositivas posteriores son extras para preguntas del jurado
     const slides = Array.from(document.querySelectorAll('.slide'));
     const progressBarEl = document.getElementById('progressBar');
     const progressSegs = Array.from({ length: MAIN_SLIDES }, () => {

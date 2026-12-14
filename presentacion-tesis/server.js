@@ -8,18 +8,19 @@ const PORT = process.env.PORT ? Number(process.env.PORT) : 8080;
 const SLIDE_TITLES = [
   '1. Apertura — ¿A qué edad sacaron la licencia?',
   '2. El miedo',
-  '3. ¿Qué nos planteamos hacer?',
-  '4. El Motivo — Anécdota y Problemática',
-  '5. Desarrollo con IA — Skills y Enfoque',
-  '6. Demo en Vivo — Meta Quest 3S',
-  '7. User Testing — Hallazgos e Impacto',
-  '8. Cierre — ¡Muchas gracias!',
-  '9. [Extra] Arquitectura del Sistema',
-  '10. [Extra] Plan de Trabajo'
+  '3. Siniestralidad',
+  '4. ¿Qué nos planteamos hacer?',
+  '5. El Motivo — Anécdota y Problemática',
+  '6. Desarrollo con IA — Skills y Enfoque',
+  '7. Demo en Vivo — Meta Quest 3S',
+  '8. User Testing — Hallazgos e Impacto',
+  '9. Cierre — ¡Muchas gracias!',
+  '10. [Extra] Arquitectura del Sistema',
+  '11. [Extra] Plan de Trabajo'
 ];
 
 // Cantidad de pasos internos por diapositiva (debe coincidir con data-steps en index.html)
-const SLIDE_STEPS = [4, 5, 5, 1, 1, 1, 1, 1, 1, 1];
+const SLIDE_STEPS = [4, 5, 4, 5, 1, 1, 1, 1, 1, 1, 1];
 
 // Un string por diapo, o un array con una guia por paso
 const SPEAKER_CUES = [
@@ -36,6 +37,12 @@ const SPEAKER_CUES = [
     'Experiencia personal + presentación: Tomás Bernardez e Ignacio Correa → entorno VR seguro y de bajo riesgo.'
   ],
   [
+    'Siniestralidad: pero el miedo no es infundado.',
+    'ANSV 2025: 3.255 siniestros fatales, 4.060 víctimas → más de 11 por día.',
+    'El 43 % tenía entre 15 y 34 años: justo la franja en la que se empieza a manejar.',
+    'Ley 24.449: curso + exámenes, pero ninguna cantidad mínima de horas de práctica. Depende de autoescuela o familiar → preparación desigual.'
+  ],
+  [
     '¿Qué nos planteamos hacer? Un entorno VR para el primer acercamiento al volante.',
     'Familiarizarse con los elementos del habitáculo del auto.',
     'Lecciones que hagan aplicar buenas prácticas y reglas de manejo.',
@@ -46,7 +53,7 @@ const SPEAKER_CUES = [
   'Cita central: "Nos permitió enfocarnos en el problema, y no en su código". Explicar IA con skills.',
   'Demo en vivo: 1) Lección 1 (calibración) · 2) Circuito urbano con infracciones en tiempo real.',
   '16 testers (13 sin VR), 0 cinetosis, 10/17 hallazgos a código. Destacar al participante de 16 años.',
-  'Cierre: alumnos, director y profesora. Espacio de preguntas. Extras listos en botones 9 y 0.',
+  'Cierre: alumnos, director y profesora. Espacio de preguntas. Extras en el control remoto (Arquitectura y Plan de Trabajo).',
   'Anexo técnico: Unity 6 + OpenXR standalone, ScriptableObjects, Splines y física cinemática-híbrida.',
   'Anexo gestión: Scrumban, 4 sprints / 12 semanas, 345 hs cumplidas, 566 commits, 41/41 CI.'
 ];
