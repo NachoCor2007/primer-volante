@@ -856,6 +856,89 @@
       transform: translate(-50%, -50%) scale(1);
     }
 
+    /* Tarjetas de datos de la apertura */
+    .hook-stats {
+      position: absolute;
+      top: 54%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 3vw;
+    }
+
+    .hook-stat {
+      width: min(26vw, 420px);
+      padding: 2.2rem 2rem;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(59, 130, 246, 0.16), rgba(17, 24, 43, 0.96));
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(22px) scale(0.96);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .hook-stat.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .hook-stat-num {
+      font-size: clamp(3.6rem, 7.5vw, 7rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #60a5fa;
+    }
+
+    .hook-stat-label {
+      margin-top: 0.7rem;
+      font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .hook-stat.red {
+      background: linear-gradient(160deg, rgba(248, 113, 113, 0.16), rgba(17, 24, 43, 0.96));
+      border-color: rgba(248, 113, 113, 0.42);
+    }
+
+    .hook-stat.red .hook-stat-num { color: #fca5a5; }
+
+    .hook-focus {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(7, 11, 22, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .hook-focus.shown { opacity: 1; }
+
+    .hook-stat.hook-stat-focus {
+      width: min(34vw, 560px);
+      padding: 2.8rem 2.4rem;
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.2), rgba(17, 24, 43, 0.97));
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      transition-delay: 0.1s;
+    }
+
+    .hook-focus.shown .hook-stat-focus {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .hook-stat-focus .hook-stat-num {
+      font-size: clamp(5rem, 11vw, 10rem);
+      color: #fbbf24;
+    }
+
     /* Barra de progreso: un segmento por diapositiva principal */
     .progress-bar {
       position: fixed;
@@ -1019,10 +1102,36 @@
   <div class="deck">
     <!-- ============================================================
          DIAPO 1: APERTURA (POR PASOS, SE AVANZA CON "SIGUIENTE")
-         Paso 0: solo la pregunta · 1-2: miedos · 3: globos · 4: frase central
+         Paso 0: solo la pregunta · 1: >50 % a los 18 · 2: mujeres 25+ · 3: 91 % (fondo desenfocado)
          ============================================================ -->
-    <section class="slide slide-hook active" data-slide="0" data-steps="5">
+    <section class="slide slide-hook active" data-slide="0" data-steps="4">
       <h1 class="hook-title">¿A qué edad sacaron la licencia?</h1>
+
+      <div class="hook-stats">
+        <div class="hook-stat" data-step="1">
+          <div class="hook-stat-num">&gt;50%</div>
+          <div class="hook-stat-label">a los 18 años</div>
+        </div>
+        <div class="hook-stat red" data-step="2">
+          <div class="hook-stat-num">25 →</div>
+          <div class="hook-stat-label">si sos mujer</div>
+        </div>
+      </div>
+
+      <div class="hook-focus" data-step="3">
+        <div class="hook-stat hook-stat-focus">
+          <div class="hook-stat-num">91%</div>
+          <div class="hook-stat-label">por la misma razón</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIAPO 2: EL MIEDO (POR PASOS)
+         Paso 0: solo el titulo · 1-2: citas · 3: globos · 4: frase central
+         ============================================================ -->
+    <section class="slide slide-hook" data-slide="1" data-steps="5">
+      <h1 class="hook-title">El miedo</h1>
 
       <div class="fear-quote q1" data-step="1" data-until="4">“Tengo miedo de chocar el auto.”</div>
       <div class="fear-quote q2" data-step="2" data-until="4">“Tengo miedo de chocar a otros.”</div>
@@ -1044,9 +1153,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 2: MOTIVO (ANECDOTA + CITAS QUE REPRESENTAN)
+         DIAPO 3: MOTIVO (ANECDOTA + CITAS QUE REPRESENTAN)
          ============================================================ -->
-    <section class="slide slide-motivo" data-slide="1">
+    <section class="slide slide-motivo" data-slide="2">
       <div class="slide-content">
         <div>
           <h2>Aprender a manejar sin exponerse el primer día</h2>
@@ -1094,9 +1203,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 3: IA PREPARADA CON SKILLS
+         DIAPO 4: IA PREPARADA CON SKILLS
          ============================================================ -->
-    <section class="slide slide-ia" data-slide="2">
+    <section class="slide slide-ia" data-slide="3">
       <div class="slide-content">
         <div>
           <h2>IA preparada con skills de dominio</h2>
@@ -1152,9 +1261,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 4: DEMO LIVE (VR FULLSCREEN)
+         DIAPO 5: DEMO LIVE (VR FULLSCREEN)
          ============================================================ -->
-    <section class="slide slide-demo" data-slide="3">
+    <section class="slide slide-demo" data-slide="4">
       <video id="vrVideo" autoplay playsinline muted></video>
       <div id="liveBadge" class="live-badge">
         <span class="live-dot"></span>
@@ -1188,9 +1297,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 5: USER TESTING
+         DIAPO 6: USER TESTING
          ============================================================ -->
-    <section class="slide slide-testing" data-slide="4">
+    <section class="slide slide-testing" data-slide="5">
       <div class="slide-content">
         <div>
           <h2>Validación iterativa en Meta Quest standalone</h2>
@@ -1255,9 +1364,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 6: CIERRE / MUCHAS GRACIAS
+         DIAPO 7: CIERRE / MUCHAS GRACIAS
          ============================================================ -->
-    <section class="slide slide-end" data-slide="5">
+    <section class="slide slide-end" data-slide="6">
       <div class="cover-wrap">
         <img class="logo-isotipo" src="/assets/Logo.jpeg" alt="Isotipo Mi Primer Volante" style="width: 96px; height: 96px;" />
         <div class="eyebrow green">Mi Primer Volante · Trabajo de Grado 2026</div>
@@ -1269,15 +1378,15 @@
           <div class="meta-pill">Profesora: <strong>Gabriela Robiolo</strong></div>
         </div>
         <div class="end-hint">
-          Anexos disponibles · Tecla <strong>7</strong>: Arquitectura · Tecla <strong>8</strong>: Plan de Trabajo
+          Anexos disponibles · Tecla <strong>8</strong>: Arquitectura · Tecla <strong>9</strong>: Plan de Trabajo
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         DIAPO 7 (EXTRA): ARQUITECTURA
+         DIAPO 8 (EXTRA): ARQUITECTURA
          ============================================================ -->
-    <section class="slide slide-extra" data-slide="6">
+    <section class="slide slide-extra" data-slide="7">
       <div class="slide-content">
         <div>
           <h2>Arquitectura modular para VR standalone</h2>
@@ -1312,9 +1421,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 8 (EXTRA): PLAN DE TRABAJO
+         DIAPO 9 (EXTRA): PLAN DE TRABAJO
          ============================================================ -->
-    <section class="slide slide-extra" data-slide="7">
+    <section class="slide slide-extra" data-slide="8">
       <div class="slide-content">
         <div>
           <h2>Planificado vs. Real: 4 Sprints en 12 semanas</h2>
@@ -1359,7 +1468,7 @@
 
   <!-- Barra discreta en la esquina inferior derecha -->
   <div class="hud-bar">
-    <span id="slideCounter" class="hud-pill">1 / 6</span>
+    <span id="slideCounter" class="hud-pill">1 / 7</span>
     <span id="streamPill" class="hud-pill">VR: sin conectar</span>
     <button id="btnOpenSetup" class="hud-btn secondary" title="Configurar VR y Control Remoto (S)">Config (S)</button>
     <button id="btnFullscreen" class="hud-btn secondary" title="Pantalla completa (F)">Pantalla completa</button>
@@ -1369,7 +1478,7 @@
   <div id="setupModal" class="setup-modal">
     <div class="setup-box">
       <h3>Preparación de Demo VR y Control Remoto</h3>
-      <p>Conectá el video del casco antes de arrancar. Al pasar a la Diapo 4 (Demo en Vivo) va a aparecer automáticamente a pantalla completa.</p>
+      <p>Conectá el video del casco antes de arrancar. Al pasar a la Diapo 5 (Demo en Vivo) va a aparecer automáticamente a pantalla completa.</p>
 
       <div class="setup-section">
         <strong>1. Fuente de video del Meta Quest 3S</strong>
@@ -1397,8 +1506,8 @@
   </div>
 
   <script>
-    const DEMO_SLIDE_INDEX = 3;
-    const MAIN_SLIDES = 6; // Las diapositivas posteriores son extras para preguntas del jurado
+    const DEMO_SLIDE_INDEX = 4;
+    const MAIN_SLIDES = 7; // Las diapositivas posteriores son extras para preguntas del jurado
     const slides = Array.from(document.querySelectorAll('.slide'));
     const progressBarEl = document.getElementById('progressBar');
     const progressSegs = Array.from({ length: MAIN_SLIDES }, () => {
