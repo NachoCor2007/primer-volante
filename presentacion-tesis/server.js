@@ -8,17 +8,18 @@ const PORT = process.env.PORT ? Number(process.env.PORT) : 8080;
 const SLIDE_TITLES = [
   '1. Apertura — ¿A qué edad sacaron la licencia?',
   '2. El miedo',
-  '3. El Motivo — Anécdota y Problemática',
-  '4. Desarrollo con IA — Skills y Enfoque',
-  '5. Demo en Vivo — Meta Quest 3S',
-  '6. User Testing — Hallazgos e Impacto',
-  '7. Cierre — ¡Muchas gracias!',
-  '8. [Extra] Arquitectura del Sistema',
-  '9. [Extra] Plan de Trabajo'
+  '3. ¿Qué nos planteamos hacer?',
+  '4. El Motivo — Anécdota y Problemática',
+  '5. Desarrollo con IA — Skills y Enfoque',
+  '6. Demo en Vivo — Meta Quest 3S',
+  '7. User Testing — Hallazgos e Impacto',
+  '8. Cierre — ¡Muchas gracias!',
+  '9. [Extra] Arquitectura del Sistema',
+  '10. [Extra] Plan de Trabajo'
 ];
 
 // Cantidad de pasos internos por diapositiva (debe coincidir con data-steps en index.html)
-const SLIDE_STEPS = [4, 5, 1, 1, 1, 1, 1, 1, 1];
+const SLIDE_STEPS = [4, 5, 5, 1, 1, 1, 1, 1, 1, 1];
 
 // Un string por diapo, o un array con una guia por paso
 const SPEAKER_CUES = [
@@ -34,11 +35,18 @@ const SPEAKER_CUES = [
     '...de las miles de cosas que pueden pasar en la calle.',
     'Experiencia personal + presentación: Tomás Bernardez e Ignacio Correa → entorno VR seguro y de bajo riesgo.'
   ],
+  [
+    '¿Qué nos planteamos hacer? Un entorno VR para el primer acercamiento al volante.',
+    'Familiarizarse con los elementos del habitáculo del auto.',
+    'Lecciones que hagan aplicar buenas prácticas y reglas de manejo.',
+    'Circuitos integradores para aplicar todo lo aprendido.',
+    'Registro de infracciones para poder mejorar la técnica.'
+  ],
   'Contar la anécdota disparadora + 43 % víctimas 15-34 años (ANSV) + 0 hs obligatorias (Ley 24.449).',
   'Cita central: "Nos permitió enfocarnos en el problema, y no en su código". Explicar IA con skills.',
   'Demo en vivo: 1) Lección 1 (calibración) · 2) Circuito urbano con infracciones en tiempo real.',
   '16 testers (13 sin VR), 0 cinetosis, 10/17 hallazgos a código. Destacar al participante de 16 años.',
-  'Cierre: alumnos, director y profesora. Espacio de preguntas. Extras listos en botones 8 y 9.',
+  'Cierre: alumnos, director y profesora. Espacio de preguntas. Extras listos en botones 9 y 0.',
   'Anexo técnico: Unity 6 + OpenXR standalone, ScriptableObjects, Splines y física cinemática-híbrida.',
   'Anexo gestión: Scrumban, 4 sprints / 12 semanas, 345 hs cumplidas, 566 commits, 41/41 CI.'
 ];
@@ -206,6 +214,6 @@ server.listen(PORT, '0.0.0.0', () => {
     console.log(`  Control Remoto: http://<IP-DE-LA-PC>:${PORT}/remote`);
   }
   console.log('==============================================================');
-  console.log('  Atajos: Flechas / Espacio (navegar) | S (setup VR) | F (fullscreen) | 1-9 (ir a diapo)');
+  console.log('  Atajos: Flechas / Espacio (navegar) | S (setup VR) | F (fullscreen) | 1-9 y 0 (ir a diapo)');
   console.log('  Presiona Ctrl+C para cerrar el servidor.');
 });

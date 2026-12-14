@@ -939,6 +939,84 @@
       color: #fbbf24;
     }
 
+    /* ============================================================
+       SLIDE PROPUESTA: 4 CARACTERISTICAS (POR PASOS)
+       ============================================================ */
+    .slide-plan {
+      background:
+        radial-gradient(circle at 15% 18%, rgba(59, 130, 246, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.12), transparent 45%),
+        var(--bg);
+      justify-content: flex-start;
+      padding-top: 7vh;
+    }
+
+    .slide-plan .slide-content {
+      height: 100%;
+      gap: 3.5vh;
+    }
+
+    .feature-row {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.6vw;
+      max-height: 64vh;
+    }
+
+    .feature-card {
+      --c: 96, 165, 250;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.4rem 1.8rem 2.2rem;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 62%);
+      border: 1px solid rgba(var(--c), 0.42);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .feature-card.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .feature-card.amber  { --c: 251, 191, 36; }
+    .feature-card.green  { --c: 52, 211, 153; }
+    .feature-card.red    { --c: 248, 113, 113; }
+
+    .feature-num {
+      font-size: clamp(1rem, 1.3vw, 1.2rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: rgb(var(--c));
+    }
+
+    .feature-icon {
+      align-self: center;
+      width: clamp(84px, 9vw, 140px);
+      height: clamp(84px, 9vw, 140px);
+      color: rgb(var(--c));
+      filter: drop-shadow(0 0 22px rgba(var(--c), 0.35));
+    }
+
+    .feature-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .feature-card h3 {
+      font-size: clamp(1.4rem, 2vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
     /* Barra de progreso: un segmento por diapositiva principal */
     .progress-bar {
       position: fixed;
@@ -1153,9 +1231,74 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 3: MOTIVO (ANECDOTA + CITAS QUE REPRESENTAN)
+         DIAPO 3: QUE NOS PLANTEAMOS HACER (POR PASOS)
+         Paso 0: solo el titulo · 1-4: una card por caracteristica
          ============================================================ -->
-    <section class="slide slide-motivo" data-slide="2">
+    <section class="slide slide-plan" data-slide="2" data-steps="5">
+      <div class="slide-content">
+        <h2>¿Qué nos planteamos hacer?</h2>
+
+        <div class="feature-row">
+          <div class="feature-card" data-step="1">
+            <div class="feature-num">01</div>
+            <div class="feature-icon">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="32" cy="32" r="24" />
+                <circle cx="32" cy="32" r="6" />
+                <path d="M9 28c8-3 15-4 23-4s15 1 23 4" />
+                <path d="M30 38l-5 17M34 38l5 17" />
+              </svg>
+            </div>
+            <h3>Familiarizarse con el habitáculo</h3>
+          </div>
+
+          <div class="feature-card amber" data-step="2">
+            <div class="feature-num">02</div>
+            <div class="feature-icon">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="21" y="5" width="22" height="46" rx="7" />
+                <circle cx="32" cy="16" r="4.5" />
+                <circle cx="32" cy="28" r="4.5" />
+                <circle cx="32" cy="40" r="4.5" />
+                <path d="M32 51v9M24 60h16" />
+              </svg>
+            </div>
+            <h3>Lecciones de buenas prácticas y reglas</h3>
+          </div>
+
+          <div class="feature-card green" data-step="3">
+            <div class="feature-num">03</div>
+            <div class="feature-icon">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="14" cy="50" r="5" />
+                <path d="M19 50h18a9 9 0 0 0 0-18H27a9 9 0 0 1 0-18h18" />
+                <path d="M47 6v16" />
+                <path d="M47 6h11l-3 4 3 4H47" />
+              </svg>
+            </div>
+            <h3>Circuitos integradores</h3>
+          </div>
+
+          <div class="feature-card red" data-step="4">
+            <div class="feature-num">04</div>
+            <div class="feature-icon">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="13" y="10" width="38" height="48" rx="5" />
+                <path d="M24 10V6h16v4" />
+                <path d="M32 24v13" />
+                <circle cx="32" cy="45" r="0.6" stroke-width="4.5" />
+              </svg>
+            </div>
+            <h3>Registro de infracciones</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIAPO 4: MOTIVO (ANECDOTA + CITAS QUE REPRESENTAN)
+         ============================================================ -->
+    <section class="slide slide-motivo" data-slide="3">
       <div class="slide-content">
         <div>
           <h2>Aprender a manejar sin exponerse el primer día</h2>
@@ -1203,9 +1346,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 4: IA PREPARADA CON SKILLS
+         DIAPO 5: IA PREPARADA CON SKILLS
          ============================================================ -->
-    <section class="slide slide-ia" data-slide="3">
+    <section class="slide slide-ia" data-slide="4">
       <div class="slide-content">
         <div>
           <h2>IA preparada con skills de dominio</h2>
@@ -1261,9 +1404,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 5: DEMO LIVE (VR FULLSCREEN)
+         DIAPO 6: DEMO LIVE (VR FULLSCREEN)
          ============================================================ -->
-    <section class="slide slide-demo" data-slide="4">
+    <section class="slide slide-demo" data-slide="5">
       <video id="vrVideo" autoplay playsinline muted></video>
       <div id="liveBadge" class="live-badge">
         <span class="live-dot"></span>
@@ -1297,9 +1440,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 6: USER TESTING
+         DIAPO 7: USER TESTING
          ============================================================ -->
-    <section class="slide slide-testing" data-slide="5">
+    <section class="slide slide-testing" data-slide="6">
       <div class="slide-content">
         <div>
           <h2>Validación iterativa en Meta Quest standalone</h2>
@@ -1364,9 +1507,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 7: CIERRE / MUCHAS GRACIAS
+         DIAPO 8: CIERRE / MUCHAS GRACIAS
          ============================================================ -->
-    <section class="slide slide-end" data-slide="6">
+    <section class="slide slide-end" data-slide="7">
       <div class="cover-wrap">
         <img class="logo-isotipo" src="/assets/Logo.jpeg" alt="Isotipo Mi Primer Volante" style="width: 96px; height: 96px;" />
         <div class="eyebrow green">Mi Primer Volante · Trabajo de Grado 2026</div>
@@ -1378,15 +1521,15 @@
           <div class="meta-pill">Profesora: <strong>Gabriela Robiolo</strong></div>
         </div>
         <div class="end-hint">
-          Anexos disponibles · Tecla <strong>8</strong>: Arquitectura · Tecla <strong>9</strong>: Plan de Trabajo
+          Anexos disponibles · Tecla <strong>9</strong>: Arquitectura · Tecla <strong>0</strong>: Plan de Trabajo
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         DIAPO 8 (EXTRA): ARQUITECTURA
+         DIAPO 9 (EXTRA): ARQUITECTURA
          ============================================================ -->
-    <section class="slide slide-extra" data-slide="7">
+    <section class="slide slide-extra" data-slide="8">
       <div class="slide-content">
         <div>
           <h2>Arquitectura modular para VR standalone</h2>
@@ -1421,9 +1564,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 9 (EXTRA): PLAN DE TRABAJO
+         DIAPO 10 (EXTRA): PLAN DE TRABAJO
          ============================================================ -->
-    <section class="slide slide-extra" data-slide="8">
+    <section class="slide slide-extra" data-slide="9">
       <div class="slide-content">
         <div>
           <h2>Planificado vs. Real: 4 Sprints en 12 semanas</h2>
@@ -1468,7 +1611,7 @@
 
   <!-- Barra discreta en la esquina inferior derecha -->
   <div class="hud-bar">
-    <span id="slideCounter" class="hud-pill">1 / 7</span>
+    <span id="slideCounter" class="hud-pill">1 / 8</span>
     <span id="streamPill" class="hud-pill">VR: sin conectar</span>
     <button id="btnOpenSetup" class="hud-btn secondary" title="Configurar VR y Control Remoto (S)">Config (S)</button>
     <button id="btnFullscreen" class="hud-btn secondary" title="Pantalla completa (F)">Pantalla completa</button>
@@ -1478,7 +1621,7 @@
   <div id="setupModal" class="setup-modal">
     <div class="setup-box">
       <h3>Preparación de Demo VR y Control Remoto</h3>
-      <p>Conectá el video del casco antes de arrancar. Al pasar a la Diapo 5 (Demo en Vivo) va a aparecer automáticamente a pantalla completa.</p>
+      <p>Conectá el video del casco antes de arrancar. Al pasar a la Diapo 6 (Demo en Vivo) va a aparecer automáticamente a pantalla completa.</p>
 
       <div class="setup-section">
         <strong>1. Fuente de video del Meta Quest 3S</strong>
@@ -1506,8 +1649,8 @@
   </div>
 
   <script>
-    const DEMO_SLIDE_INDEX = 4;
-    const MAIN_SLIDES = 7; // Las diapositivas posteriores son extras para preguntas del jurado
+    const DEMO_SLIDE_INDEX = 5;
+    const MAIN_SLIDES = 8; // Las diapositivas posteriores son extras para preguntas del jurado
     const slides = Array.from(document.querySelectorAll('.slide'));
     const progressBarEl = document.getElementById('progressBar');
     const progressSegs = Array.from({ length: MAIN_SLIDES }, () => {
@@ -1744,8 +1887,10 @@
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         e.preventDefault();
         sendCommand('prev');
-      } else if (e.key >= '1' && e.key <= String(slides.length)) {
-        sendCommand('goto', Number(e.key) - 1);
+      } else if (/^[0-9]$/.test(e.key)) {
+        // 1-9 van a esa diapo; 0 va a la decima
+        const target = e.key === '0' ? 9 : Number(e.key) - 1;
+        if (target < slides.length) sendCommand('goto', target);
       } else if (e.key.toLowerCase() === 's') {
         toggleSetup(true);
       } else if (e.key.toLowerCase() === 'f') {
