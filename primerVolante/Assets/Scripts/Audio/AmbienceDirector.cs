@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using PrimerVolante.Lessons;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.SceneManagement;
 
 namespace PrimerVolante.Audio
 {
@@ -198,6 +199,7 @@ namespace PrimerVolante.Audio
                 Debug.LogWarning("[AmbienceDirector] ⚠️ Ya hay otro AmbienceDirector habilitado; este se ignora como Instance.", this);
             }
 
+            SceneManager.sceneLoaded += HandleSceneLoaded;
             if (m_Started) SubscribeToLessons();
         }
 
@@ -205,13 +207,8 @@ namespace PrimerVolante.Audio
         {
             if (Instance == this) Instance = null;
 
-            if (m_LessonManager != null)
-            {
-                m_LessonManager.StepChanged -= HandleLessonStepChanged;
-                m_LessonManager.LessonStarted -= HandleLessonBoundary;
-                m_LessonManager.LessonCompleted -= HandleLessonBoundary;
-                m_LessonManager = null;
-            }
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+            UnsubscribeFromLessons();
 
             // El ambiente no puede quedar con ducking pegado.
             m_DuckCurrentDb = 0f;
@@ -239,10 +236,33 @@ namespace PrimerVolante.Audio
             SubscribeToLessons();
         }
 
+        // City_Master queda cargada mientras las lecciones se cargan y descargan encima (LessonSceneFlowManager): con cada
+        // escena nueva se vuelve a buscar el LessonManager, porque el anterior pudo haberse destruido con su escena.
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (!m_Started) return;
+
+            UnsubscribeFromLessons();
+            SetIntensity(m_InitialIntensity);
+            SubscribeToLessons();
+        }
+
+        private void UnsubscribeFromLessons()
+        {
+            // ReferenceEquals: un LessonManager destruido con su escena compara == null, pero sus eventos siguen vivos.
+            if (ReferenceEquals(m_LessonManager, null)) return;
+
+            m_LessonManager.StepChanged -= HandleLessonStepChanged;
+            m_LessonManager.LessonStarted -= HandleLessonBoundary;
+            m_LessonManager.LessonCompleted -= HandleLessonBoundary;
+            m_LessonManager = null;
+        }
+
         // Integración opcional con lecciones: CityMerged3 no tiene LessonManager, así que si no hay no pasa nada.
         private void SubscribeToLessons()
         {
             if (m_LessonManager != null) return;
+            UnsubscribeFromLessons();
 
             m_LessonManager = FindAnyObjectByType<LessonManager>();
             if (m_LessonManager == null) return;

@@ -1,5 +1,6 @@
 using TMPro;
 using PrimerVolante.Lessons;
+using PrimerVolante.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -282,6 +283,7 @@ namespace PrimerVolante.VR
             if (m_MenuRoot != null)
             {
                 MoveMenuToUILayer();
+                UIClickSound.Install(m_MenuRoot.transform);
                 m_MenuRoot.SetActive(false);
             }
         }

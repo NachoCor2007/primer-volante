@@ -13,13 +13,9 @@ MonoBehaviour:
   m_Name: LessonData_06
   m_EditorClassIdentifier: Assembly-CSharp::PrimerVolante.Lessons.LessonDefinitionSO
   lessonId: LESSON_06
-  lessonTitle: "Lecci\xF3n 6: Maniobras de Estacionamiento"
+  lessonTitle: "Lecci\xF3n 6: Giros e Intersecciones"
   steps:
-  - {fileID: 11400000, guid: 923493342c5670b40b94580551d033ab, type: 2}
-  - {fileID: 11400000, guid: f46737f7d85e69347a620aacf190674f, type: 2}
-  - {fileID: 11400000, guid: a79a7e594fc9c234491d0b2646a8653b, type: 2}
-  - {fileID: 11400000, guid: 4e9046244a6fe624ba3b14f67aeddcde, type: 2}
-  - {fileID: 11400000, guid: b86399f4910ed78458e6bf79684316a5, type: 2}
-  - {fileID: 11400000, guid: d64a8c1cbb8fcb549a31ddc89afa782c, type: 2}
-  - {fileID: 11400000, guid: 4ea01208a23855d4b97eb8bac812146b, type: 2}
-  - {fileID: 11400000, guid: e1bdd7f3ecd63ee479aab9e21b07386b, type: 2}
+  - {fileID: 11400000, guid: 6104b690a76dbb441b31678e2b820f72, type: 2}
+  - {fileID: 11400000, guid: cdbf1f093dcf6d246aa05885b81ef114, type: 2}
+  - {fileID: 11400000, guid: a7baa56eb427f194fbec99df58e6dad1, type: 2}
+  - {fileID: 11400000, guid: 42598ad985e9ef64eac3de9335fd9812, type: 2}

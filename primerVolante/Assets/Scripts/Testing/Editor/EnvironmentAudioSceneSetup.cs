@@ -17,6 +17,9 @@ namespace PrimerVolante.Testing.Editor
     public static partial class EnvironmentAudioSetup
     {
         public const string CITY_SCENE_PATH = "Assets/Scenes/car09/CityMerged3.unity";
+
+        /// <summary>Ciudad que las lecciones y el circuito cargan de forma aditiva (LessonSceneFlowManager).</summary>
+        public const string CITY_MASTER_SCENE_PATH = "Assets/Scenes/City_Master.unity";
         public const string ROOT_NAME = "Audio_Environment";
         public const string ZONES_NAME = "Zones";
         public const string EMITTERS_NAME = "Emitters";
@@ -176,13 +179,20 @@ namespace PrimerVolante.Testing.Editor
             SetupEnvironmentAudioScene();
         }
 
+        [MenuItem("Tools/Primer Volante/Environment Audio/Setup Environment Audio (City_Master)")]
+        public static void SetupEnvironmentAudioCityMasterFromMenu()
+        {
+            SetupEnvironmentAudioScene(CITY_MASTER_SCENE_PATH);
+        }
+
         /// <summary>
-        /// Crea o actualiza <c>Audio_Environment</c> en <c>CityMerged3</c>: director, alarma de autos, zonas (cajas
-        /// calculadas con los bounds de los renderers), emisores por prefab de origen y
-        /// <see cref="GreenLightHonk"/> en la intersección controlada. Guarda la escena. Si hay cambios sin
-        /// guardar en alguna escena abierta, se detiene.
+        /// Crea o actualiza <c>Audio_Environment</c> en la escena de ciudad <paramref name="scenePath"/> (por defecto
+        /// <c>CityMerged3</c>; las lecciones y el circuito usan <c>City_Master</c>): director, alarma de autos, zonas
+        /// (cajas calculadas con los bounds de los renderers), emisores por prefab de origen y
+        /// <see cref="GreenLightHonk"/> en la intersección controlada si la escena la tiene. Guarda la escena. Si hay
+        /// cambios sin guardar en alguna escena abierta, se detiene.
         /// </summary>
-        public static void SetupEnvironmentAudioScene()
+        public static void SetupEnvironmentAudioScene(string scenePath = CITY_SCENE_PATH)
         {
             if (Application.isPlaying)
             {
@@ -203,9 +213,9 @@ namespace PrimerVolante.Testing.Editor
             if (!EnsureProfilesAndMixer(out AudioMixer mixer)) return;
 
             Scene scene = SceneManager.GetActiveScene();
-            if (scene.path != CITY_SCENE_PATH)
+            if (scene.path != scenePath)
             {
-                scene = EditorSceneManager.OpenScene(CITY_SCENE_PATH, OpenSceneMode.Single);
+                scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
             }
 
             AudioMixerGroup ambience = FindGroup(mixer, "Ambience");
@@ -250,7 +260,7 @@ namespace PrimerVolante.Testing.Editor
             string zoneSummary = string.Join("; ", zones.Select(z =>
                 $"{z.Name}: centro ({z.Center.x:F1}, {z.Center.z:F1}) tamaño ({z.Size.x:F1} × {z.Size.z:F1}) fade {z.Fade:F0} prio {z.Priority}"));
             string emitterSummary = string.Join(", ", emitterCounts.Select(kv => $"{kv.Key}={kv.Value}"));
-            Debug.Log($"[EnvironmentAudioSetup] ✅ Escena configurada. Zonas → {zoneSummary}. Emisores → {emitterSummary} " +
+            Debug.Log($"[EnvironmentAudioSetup] ✅ Escena {scene.name} configurada. Zonas → {zoneSummary}. Emisores → {emitterSummary} " +
                       $"(total {emitterCounts.Values.Sum()}).");
         }
 

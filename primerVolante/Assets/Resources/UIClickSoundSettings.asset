@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2746d17a04c44ee408da9152674db9ac, type: 3}
+  m_Name: UIClickSoundSettings
+  m_EditorClassIdentifier: Assembly-CSharp::PrimerVolante.UI.UIClickSoundSettings
+  m_Clip: {fileID: 8300000, guid: 47e5ff6f1b55e5a4b9ddf14b405a3cc8, type: 3}
+  m_Volume: 0.6
+  m_MixerGroup: {fileID: -5737214846691813134, guid: c0333ff32db33d843a068990c1c2a0cd, type: 2}
+  m_DedupeWindow: 0.1

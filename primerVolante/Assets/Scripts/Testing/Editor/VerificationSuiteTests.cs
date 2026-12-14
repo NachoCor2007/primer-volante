@@ -35,13 +35,14 @@ namespace PrimerVolante.Testing.Editor
             yield return Suite("InfractionWarning", InfractionWarningVerification.RunVerification);
             yield return Suite("InteractableHighlighter", InteractableHighlighterVerification.RunVerification);
             yield return Suite("Lesson01", () => Lesson01Verification.RunVerification());
-            yield return Suite("Lesson07Slalom", Lesson07SlalomVerification.RunVerification);
+            yield return Suite("Lesson05Slalom", Lesson05SlalomVerification.RunVerification);
             yield return Suite("LessonBoundary", LessonBoundaryVerification.RunVerification);
             yield return Suite("LessonHUDMinimize", LessonHUDMinimizeVerification.RunVerification);
             yield return Suite("LessonPauseActions", LessonPauseActionsVerification.RunVerification);
             yield return Suite("LessonsCurriculum",() => LessonsCurriculumVerification.RunVerification());
             yield return Suite("LowBeamInfraction", LowBeamInfractionVerification.RunVerification);
             yield return Suite("MainMenu", MainMenuVerification.RunVerification);
+            yield return Suite("MenuClickRay", MenuClickRayVerification.RunVerification);
             yield return Suite("MenuHeadPose", MenuHeadPoseVerification.RunVerification);
             yield return Suite("MirrorSelectorPoke", MirrorSelectorPokeVerification.RunVerification);
             yield return Suite("NewMainMenu", NewMainMenuVerification.RunVerification);
