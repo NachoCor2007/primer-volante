@@ -10,17 +10,24 @@ const SLIDE_TITLES = [
   '2. El miedo',
   '3. Siniestralidad',
   '4. ¿Qué nos planteamos hacer?',
-  '5. El Motivo — Anécdota y Problemática',
-  '6. Desarrollo con IA — Skills y Enfoque',
-  '7. Demo en Vivo — Meta Quest 3S',
-  '8. User Testing — Hallazgos e Impacto',
-  '9. Cierre — ¡Muchas gracias!',
-  '10. [Extra] Arquitectura del Sistema',
-  '11. [Extra] Plan de Trabajo'
+  '5. Otros simuladores',
+  '6. Desafíos',
+  '7. El código',
+  '8. Desarrollo asistido por IA',
+  '9. 01 · El habitáculo',
+  '10. 02 · Las lecciones',
+  '11. 03 · Circuito integrador',
+  '12. 04 · Registro de infracciones',
+  '13. El Motivo — Anécdota y Problemática',
+  '14. Demo en Vivo — Meta Quest 3S',
+  '15. User Testing — Hallazgos e Impacto',
+  '16. Cierre — ¡Muchas gracias!',
+  '17. [Extra] Arquitectura del Sistema',
+  '18. [Extra] Plan de Trabajo'
 ];
 
 // Cantidad de pasos internos por diapositiva (debe coincidir con data-steps en index.html)
-const SLIDE_STEPS = [4, 5, 4, 5, 1, 1, 1, 1, 1, 1, 1];
+const SLIDE_STEPS = [4, 5, 4, 5, 4, 8, 5, 6, 5, 6, 5, 5, 1, 1, 1, 1, 1, 1];
 
 // Un string por diapo, o un array con una guia por paso
 const SPEAKER_CUES = [
@@ -49,8 +56,67 @@ const SPEAKER_CUES = [
     'Circuitos integradores para aplicar todo lo aprendido.',
     'Registro de infracciones para poder mejorar la técnica.'
   ],
+  [
+    'Otros simuladores: no somos los primeros en pensarlo. Dos grandes grupos en el mercado.',
+    'Cabinas profesionales (DriveSim del ACA, LANDER, Simumak): volante, pedales, movimiento… pero miles de USD y fijas en una sede.',
+    'Simuladores de consumo (City Car Driving, Virtual Driving School): cualquiera los compra, pero enseñan reglas de Europa, EE. UU. o Rusia → señales y prioridades que acá no aplican.',
+    'Ninguno ofrece práctica accesible (solo un visor) + ley argentina. Ese lugar viene a ocupar Mi Primer Volante.'
+  ],
+  [
+    'Desafíos: llevar la idea a la realidad no fue directo.',
+    'Al principio pensamos en pedalera y volante físicos: encarecía la solución y dependía de periféricos.',
+    'Al probar el habitáculo con el casco: perillas difíciles de girar, espejos difíciles de regular, paneles que tapaban la vista.',
+    'Dentro del visor, la cámara: el usuario aparecía fuera del asiento, girado, o la vista saltaba de altura.',
+    'Descartamos la pedalera y optamos por standalone: solo el visor y sus mandos.',
+    'Probando con usuarios reales pulimos la ubicación y el uso de cada elemento del habitáculo.',
+    'Agregamos la calibración de la cámara: te ubica en el asiento y lo recuerda entre lecciones.',
+    'Y uno de los mayores obstáculos de un proyecto...'
+  ],
+  [
+    '...el código en sí, como en cualquier proyecto de software.',
+    'Documentación: motor + media docena de paquetes VR, cada uno con versiones y funciones que quedan obsoletas.',
+    'Dependencias: un cambio en el auto rompe una lección; uno en una lección rompe las infracciones.',
+    'Entropía: +500 cambios entre dos personas → duplicados, decisiones olvidadas, errores que vuelven.',
+    'Pruebas costosas: compilar, cargar en el visor y ponérselo. Mantener todo bajo control es un desafío tan grande como el simulador. (No adelantar la IA.)'
+  ],
+  [
+    'Para enfrentar ese obstáculo nos apoyamos en la IA. Pero no alcanza con pedirle "IA, hacé un simulador de manejo"...',
+    '...no conoce el proyecto, no sabe qué versiones usamos y escribe funciones obsoletas. Hay que prepararla para Unity + VR.',
+    'Skills: guías de cómo trabajar acá. Documentación oficial de los paquetes XR en las versiones exactas, la arquitectura elegida y reglas (qué funciones no usar).',
+    'Tools: abrir el editor de Unity, ejecutar el juego y manejar el auto de forma automática para comprobar lo que hizo, sin ponernos el casco en cada cambio.',
+    'Flujo: la IA investiga el código → acordamos el diseño → un agente especializado implementa → nuestra revisión + pruebas automáticas.',
+    'La IA no tomó las decisiones: nos sacó de encima el peso del código para enfocarnos en el problema.'
+  ],
+  [
+    'Ahora sí, el proyecto. Primero: familiarizarse con el habitáculo. Las tres primeras lecciones, con el auto detenido.',
+    'Lección 1: calibrar la posición en el asiento, sentir el recorrido del volante, ajustar el retrovisor con la mano y los laterales con el selector de la puerta y el joystick.',
+    'Lección 2: puesta en marcha. Freno antes de tocar cualquier mando, botón de arranque, bajar el freno de mano, de P a N.',
+    'Lección 3: guiños a cada lado, balizas y las tres posiciones de la perilla: posición, bajas y altas.',
+    'Todo se acciona con las manos, como en un auto real: cuando llegue a manejar, ya sabe dónde está cada cosa.'
+  ],
+  [
+    'Con el habitáculo conocido, las siguientes cuatro lecciones ponen el auto en movimiento.',
+    'Lección 4: arrancar, avanzar en línea recta, frenar de forma progresiva, reversa mirando los espejos y estacionar seguro.',
+    'Lección 5: slalom entre conos, adelante y en reversa, con la regla del medio auto mirando solo los espejos.',
+    'Lección 6: guiño con 20 m de anticipación, semáforo en rojo, giro a la izquierda sin invadir el carril contrario, detención en el cordón.',
+    'Lección 7: las tres maniobras del examen: espiga a 45°, culata a 90° y paralelo.',
+    'Cada lección en pasos cortos: un panel explica qué hacer, resalta el elemento a usar, y el sistema detecta solo cuándo se completó.'
+  ],
+  [
+    'Las lecciones enseñan cada habilidad por separado; en la calle hay que aplicarlas todas juntas. Para eso, el circuito integrador.',
+    'Un recorrido por una ciudad guiado por el GPS del tablero. Ya no hay paso a paso. Termina al estacionar en el destino.',
+    'Respetar semáforos, señalizar cada giro, mantener las luces bajas, no pasarse de la velocidad máxima y circular por su carril.',
+    'La ciudad está viva: otros autos que circulan y frenan, peatones que cruzan y sonido ambiente que cambia según la zona.',
+    'En un punto del recorrido aparece un peatón cruzando: hay que reaccionar a tiempo.'
+  ],
+  [
+    'Mientras maneja, el simulador está atento a lo que hace.',
+    'Siete infracciones basadas en la ley de tránsito: rojo, contramano y choque (graves); roce, velocidad, giro sin guiño y sin luces bajas (leves).',
+    'Se entera en el momento: testigo rojo en el tablero, aviso sonoro y el GPS le muestra qué hizo mal.',
+    'Al terminar: resumen de faltas agrupadas por gravedad y tipo, para saber qué mejorar la próxima vez.',
+    'El objetivo no es castigarlo: que se equivoque acá, en un entorno seguro, y no en la calle.'
+  ],
   'Contar la anécdota disparadora + 43 % víctimas 15-34 años (ANSV) + 0 hs obligatorias (Ley 24.449).',
-  'Cita central: "Nos permitió enfocarnos en el problema, y no en su código". Explicar IA con skills.',
   'Demo en vivo: 1) Lección 1 (calibración) · 2) Circuito urbano con infracciones en tiempo real.',
   '16 testers (13 sin VR), 0 cinetosis, 10/17 hallazgos a código. Destacar al participante de 16 años.',
   'Cierre: alumnos, director y profesora. Espacio de preguntas. Extras en el control remoto (Arquitectura y Plan de Trabajo).',
