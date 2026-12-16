@@ -1017,6 +1017,31 @@
       gap: 1.6vw;
     }
 
+    .deep-split.infra-split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+      align-items: center;
+    }
+
+    .infra-shot {
+      margin: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(var(--c), 0.42);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .infra-shot.shown { opacity: 1; transform: translateY(0) scale(1); }
+
+    .infra-shot img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
     /* ============================================================
        SLIDE USER TESTING (DISENO CYAN + AJUSTES + CITA)
        ============================================================ */
@@ -2335,9 +2360,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 9: 04 REGISTRO DE INFRACCIONES (5 PASOS)
+         DIAPO 9: 04 REGISTRO DE INFRACCIONES (3 PASOS)
          ============================================================ -->
-    <section class="slide slide-deep red" data-slide="9" data-steps="5">
+    <section class="slide slide-deep red" data-slide="9" data-steps="3">
       <div class="slide-content">
         <div class="deep-head">
           <span class="deep-num">04</span>
@@ -2345,7 +2370,7 @@
         </div>
 
         <div class="deep-body">
-          <div class="deep-split">
+          <div class="deep-split infra-split">
             <div class="deep-tile" data-step="1">
               <div class="deep-tag">Según la ley de tránsito</div>
               <h3>7 infracciones detectadas</h3>
@@ -2360,31 +2385,11 @@
               </div>
             </div>
 
-            <div class="deep-stack">
-              <div class="deep-tile" data-step="2">
-                <div class="deep-tag">En el momento</div>
-                <h3>Se entera al cometerla</h3>
-                <ul>
-                  <li>Testigo rojo en el tablero</li>
-                  <li>Aviso sonoro</li>
-                  <li>El GPS muestra qué hizo mal</li>
-                </ul>
-              </div>
-              <div class="deep-tile" data-step="3">
-                <div class="deep-tag">Al terminar</div>
-                <h3>Resumen de faltas</h3>
-                <ul>
-                  <li>Agrupadas por gravedad y tipo</li>
-                  <li>Qué mejorar la próxima vez</li>
-                </ul>
-              </div>
-            </div>
+            <figure class="infra-shot" data-step="2">
+              <img src="/assets/images/infracciones-recto.jpeg" alt="Pantalla de Resumen de faltas al terminar el circuito, con faltas graves y leves agrupadas por tipo" />
+            </figure>
           </div>
         </div>
-      </div>
-
-      <div class="chal-focus" data-step="4">
-        <div class="chal-focus-text">“Que se equivoque acá, y no en la calle.”</div>
       </div>
     </section>
 

@@ -40,7 +40,7 @@ const SLIDE_STEPS = [
   5, // 6: 01 Habitaculo (3 videos + banda)
   4, // 7: 02 Lecciones (2 videos + banda)
   2, // 8: 03 Circuito integrador (solo video)
-  5, // 9: 04 Infracciones
+  3, // 9: 04 Infracciones (catalogo + imagen del resumen)
   4, // 10: User testing (titulo + stats + fixes + cita)
   8, // 11: Desafios
   5, // 12: El codigo
@@ -109,9 +109,7 @@ const SPEAKER_CUES = [
   [
     '04 · Registro de infracciones: ante este grado de libertad, integramos un sistema que avisa cuando se incumple una regla.',
     '7 tipos de infracciones basadas en la Ley 24.449: 3 graves (rojo, contramano, choque) y 4 leves (roce, velocidad, guiño, luces bajas).',
-    'En el momento: testigo rojo en el tablero, aviso sonoro y el GPS muestra qué hizo mal.',
-    'Al terminar: resumen de faltas agrupadas por gravedad y tipo, para saber qué mejorar la próxima vez.',
-    'No buscamos castigarlo: que se equivoque acá, en un entorno seguro, y no en la calle.'
+    'En el momento avisamos con testigo rojo, sonido y GPS; al terminar, el resumen de faltas agrupadas por gravedad y tipo, para saber qué mejorar.'
   ],
   [
     'User testing: nada de esto lo diseñamos solos.',
