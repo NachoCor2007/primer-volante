@@ -11,20 +11,24 @@ const SLIDE_TITLES = [
   '3. Siniestralidad',
   '4. ¿Qué nos planteamos hacer?',
   '5. Otros simuladores',
-  '6. Desafíos',
-  '7. El código',
-  '8. Desarrollo asistido por IA',
-  '9. 01 · El habitáculo',
-  '10. 02 · Las lecciones',
-  '11. 03 · Circuito integrador',
-  '12. 04 · Registro de infracciones',
-  '13. Cierre — ¡Muchas gracias!',
-  '14. [Extra] Arquitectura del Sistema',
-  '15. [Extra] Plan de Trabajo'
+  '6. 01 · El habitáculo',
+  '7. 02 · Las lecciones',
+  '8. 03 · Circuito integrador',
+  '9. 04 · Registro de infracciones',
+  '10. User testing',
+  '11. Limitaciones',
+  '12. Desafíos',
+  '13. El código',
+  '14. Desarrollo asistido por IA',
+  '15. Trabajo futuro',
+  '16. Conclusión',
+  '17. Cierre — ¡Muchas gracias!',
+  '18. [Extra] Arquitectura del Sistema',
+  '19. [Extra] Plan de Trabajo'
 ];
 
 // Cantidad de pasos internos por diapositiva (debe coincidir con data-steps en index.html)
-const SLIDE_STEPS = [4, 5, 4, 5, 4, 8, 5, 6, 5, 6, 5, 5, 1, 1, 1];
+const SLIDE_STEPS = [4, 5, 4, 5, 4, 5, 6, 5, 5, 4, 4, 8, 5, 6, 5, 4, 1, 1, 1];
 
 // Un string por diapo, o un array con una guia por paso
 const SPEAKER_CUES = [
@@ -60,31 +64,6 @@ const SPEAKER_CUES = [
     'Ninguno ofrece práctica accesible (solo un visor) + ley argentina. Ese lugar viene a ocupar Mi Primer Volante.'
   ],
   [
-    'Desafíos: llevar la idea a la realidad no fue directo.',
-    'Al principio pensamos en pedalera y volante físicos: encarecía la solución y dependía de periféricos.',
-    'Al probar el habitáculo con el casco: perillas difíciles de girar, espejos difíciles de regular, paneles que tapaban la vista.',
-    'Dentro del visor, la cámara: el usuario aparecía fuera del asiento, girado, o la vista saltaba de altura.',
-    'Descartamos la pedalera y optamos por standalone: solo el visor y sus mandos.',
-    'Probando con usuarios reales pulimos la ubicación y el uso de cada elemento del habitáculo.',
-    'Agregamos la calibración de la cámara: te ubica en el asiento y lo recuerda entre lecciones.',
-    'Y uno de los mayores obstáculos de un proyecto...'
-  ],
-  [
-    '...el código en sí, como en cualquier proyecto de software.',
-    'Documentación: motor + media docena de paquetes VR, cada uno con versiones y funciones que quedan obsoletas.',
-    'Dependencias: un cambio en el auto rompe una lección; uno en una lección rompe las infracciones.',
-    'Entropía: +500 cambios entre dos personas → duplicados, decisiones olvidadas, errores que vuelven.',
-    'Pruebas costosas: compilar, cargar en el visor y ponérselo. Mantener todo bajo control es un desafío tan grande como el simulador. (No adelantar la IA.)'
-  ],
-  [
-    'Para enfrentar ese obstáculo nos apoyamos en la IA. Pero no alcanza con pedirle "IA, hacé un simulador de manejo"...',
-    '...no conoce el proyecto, no sabe qué versiones usamos y escribe funciones obsoletas. Hay que prepararla para Unity + VR.',
-    'Skills: guías de cómo trabajar acá. Documentación oficial de los paquetes XR en las versiones exactas, la arquitectura elegida y reglas (qué funciones no usar).',
-    'Tools: abrir el editor de Unity, ejecutar el juego y manejar el auto de forma automática para comprobar lo que hizo, sin ponernos el casco en cada cambio.',
-    'Flujo: la IA investiga el código → acordamos el diseño → un agente especializado implementa → nuestra revisión + pruebas automáticas.',
-    'La IA no tomó las decisiones: nos sacó de encima el peso del código para enfocarnos en el problema.'
-  ],
-  [
     'Ahora sí, el proyecto. Primero: familiarizarse con el habitáculo. Las tres primeras lecciones, con el auto detenido.',
     'Lección 1: calibrar la posición en el asiento, sentir el recorrido del volante, ajustar el retrovisor con la mano y los laterales con el selector de la puerta y el joystick.',
     'Lección 2: puesta en marcha. Freno antes de tocar cualquier mando, botón de arranque, bajar el freno de mano, de P a N.',
@@ -112,6 +91,56 @@ const SPEAKER_CUES = [
     'Se entera en el momento: testigo rojo en el tablero, aviso sonoro y el GPS le muestra qué hizo mal.',
     'Al terminar: resumen de faltas agrupadas por gravedad y tipo, para saber qué mejorar la próxima vez.',
     'El objetivo no es castigarlo: que se equivoque acá, en un entorno seguro, y no en la calle.'
+  ],
+  [
+    'User testing: nada de esto lo diseñamos solos.',
+    '19 personas de 16 a 27 años: algunos manejaban, otros nunca; algunos jugaban videojuegos y la mayoría nunca se había puesto un visor VR. Los observamos y anotamos dónde se trababan.',
+    'En las versiones tempranas se trabaron bastante: trabajamos la interacción con el interior del auto, sumamos lecciones de refuerzo y aclaramos los pasos.',
+    'Un adolescente: le gustó porque podía practicar sin usar el auto de su padre, con el miedo de romperlo. Es el miedo del principio, esta vez dicho por alguien que está por empezar a manejar.'
+  ],
+  [
+    'Limitaciones: tenemos que ser honestos con lo que este trabajo puede afirmar y lo que no.',
+    'Demostramos que se puede construir un simulador de manejo completo que funcione solo con un visor VR.',
+    'No podemos afirmar que enseñe a manejar: no medimos el manejo real. Sin instructor ni autoridad de tránsito que revise las reglas; 7 infracciones, no toda la ley. Gatillo ≠ pedal; la confusión de botones fue el problema más repetido.',
+    'Por eso no reemplaza a la autoescuela ni a la práctica real: es un primer acercamiento, previo a subirse al auto.'
+  ],
+  [
+    'Desafíos: llevar la idea a la realidad no fue directo.',
+    'Al principio pensamos en pedalera y volante físicos: encarecía la solución y dependía de periféricos.',
+    'Al probar el habitáculo con el casco: perillas difíciles de girar, espejos difíciles de regular, paneles que tapaban la vista.',
+    'Dentro del visor, la cámara: el usuario aparecía fuera del asiento, girado, o la vista saltaba de altura.',
+    'Descartamos la pedalera y optamos por standalone: solo el visor y sus mandos.',
+    'Probando con usuarios reales pulimos la ubicación y el uso de cada elemento del habitáculo.',
+    'Agregamos la calibración de la cámara: te ubica en el asiento y lo recuerda entre lecciones.',
+    'Y uno de los mayores obstáculos de un proyecto...'
+  ],
+  [
+    '...el código en sí, como en cualquier proyecto de software.',
+    'Documentación: motor + media docena de paquetes VR, cada uno con versiones y funciones que quedan obsoletas.',
+    'Dependencias: un cambio en el auto rompe una lección; uno en una lección rompe las infracciones.',
+    'Entropía: +500 cambios entre dos personas → duplicados, decisiones olvidadas, errores que vuelven.',
+    'Pruebas costosas: compilar, cargar en el visor y ponérselo. Mantener todo bajo control es un desafío tan grande como el simulador. (No adelantar la IA.)'
+  ],
+  [
+    'Para enfrentar ese obstáculo nos apoyamos en la IA. Pero no alcanza con pedirle "IA, hacé un simulador de manejo"...',
+    '...no conoce el proyecto, no sabe qué versiones usamos y escribe funciones obsoletas. Hay que prepararla para Unity + VR.',
+    'Skills: guías de cómo trabajar acá. Documentación oficial de los paquetes XR en las versiones exactas, la arquitectura elegida y reglas (qué funciones no usar).',
+    'Tools: abrir el editor de Unity, ejecutar el juego y manejar el auto de forma automática para comprobar lo que hizo, sin ponernos el casco en cada cambio.',
+    'Flujo: la IA investiga el código → acordamos el diseño → un agente especializado implementa → nuestra revisión + pruebas automáticas.',
+    'La IA no tomó las decisiones: nos sacó de encima el peso del código para enfocarnos en el problema.'
+  ],
+  [
+    'Trabajo futuro: empieza por las limitaciones que mencionamos.',
+    'Validar: instructores que revisen las reglas y una nueva ronda de pruebas que compare a quienes practicaron con quienes no.',
+    'Producto: más lecciones, circuitos y señales; guardar el progreso entre sesiones; pedalera como accesorio opcional, sin dejar de funcionar solo con el visor.',
+    'Negocio: tiendas de Meta y Steam. Autoescuelas: el alumno llega conociendo el auto y el instructor ve el resumen de faltas. Empresas con vehículos: capacitar y revalidar licencias.',
+    'Porque practicar sin riesgo no solo le sirve al que empieza: también al que ya maneja.'
+  ],
+  [
+    'Empezamos con una pregunta: a qué edad sacaron la licencia. Para muchos se demora por miedo, y no es un miedo infundado.',
+    'Mi Primer Volante es nuestra respuesta: conoce el auto, practica cada habilidad en lecciones cortas, la aplica en la ciudad y se equivoca donde no cuesta nada.',
+    'Solo un visor VR, reglas de la ley de tránsito argentina. No reemplaza a la autoescuela, pero la primera práctica puede ser en un entorno seguro.',
+    'Un adolescente nos dijo que podía practicar sin miedo a romper el auto de su padre. Ojalá que, para muchos más, el primer volante sea este. Muchas gracias.'
   ],
   'Cierre: alumnos, director y profesora. Espacio de preguntas. Extras en el control remoto (Arquitectura y Plan de Trabajo).',
   'Anexo técnico: Unity 6 + OpenXR standalone, ScriptableObjects, Splines y física cinemática-híbrida.',

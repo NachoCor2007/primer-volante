@@ -1663,6 +1663,376 @@
     }
 
 
+    /* ============================================================
+       SLIDE USER TESTING: PARTICIPANTES + AJUSTES + CITA (POR PASOS)
+       ============================================================ */
+    .slide-test {
+      --c: 34, 211, 238;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.13), transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(59, 130, 246, 0.12), transparent 45%),
+        var(--bg);
+      justify-content: flex-start;
+      padding-top: 7vh;
+      overflow: hidden;
+    }
+
+    .slide-test .slide-content { height: 100%; gap: 3.5vh; }
+
+    .test-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4vh;
+      padding-bottom: 4vh;
+    }
+
+    .test-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.6vw;
+    }
+
+    .test-stat {
+      padding: 2.6rem 1.8rem;
+      border-radius: 24px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 70%);
+      border: 1px solid rgba(var(--c), 0.42);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .test-stat-num {
+      font-size: clamp(3rem, 5.6vw, 5.4rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: rgb(var(--c));
+      filter: drop-shadow(0 0 22px rgba(var(--c), 0.3));
+    }
+
+    .test-stat-label {
+      margin-top: 1rem;
+      font-size: clamp(1.05rem, 1.6vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.3;
+      color: #cbd5e1;
+    }
+
+    .test-fixes {
+      display: flex;
+      align-items: center;
+      gap: 2.4vw;
+      padding: 1.8rem 2.4rem;
+      border-radius: 22px;
+      background: rgba(var(--c), 0.08);
+      border: 1px solid rgba(var(--c), 0.35);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .test-stat.shown,
+    .test-fixes.shown { opacity: 1; transform: translateY(0) scale(1); }
+
+    .test-fixes-tag {
+      flex-shrink: 0;
+      font-size: clamp(0.85rem, 1.1vw, 1rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      line-height: 1.5;
+      text-transform: uppercase;
+      color: rgb(var(--c));
+    }
+
+    .test-fixes-list {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 1rem 2vw;
+    }
+
+    .test-fixes-list span {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: clamp(1.15rem, 1.75vw, 1.6rem);
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .test-fixes-list span::before { content: '✓'; color: #34d399; font-weight: 800; }
+
+    /* Firma debajo de la frase del overlay .chal-focus */
+    .focus-sub {
+      display: block;
+      margin-top: 1.4rem;
+      font-size: clamp(1.05rem, 1.6vw, 1.45rem);
+      font-weight: 600;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       SLIDE LIMITACIONES: LO QUE DEMOSTRAMOS VS. LO QUE NO (POR PASOS)
+       ============================================================ */
+    .slide-lim {
+      background:
+        radial-gradient(circle at 12% 30%, rgba(52, 211, 153, 0.10), transparent 45%),
+        radial-gradient(circle at 88% 75%, rgba(251, 191, 36, 0.12), transparent 45%),
+        var(--bg);
+      justify-content: flex-start;
+      padding-top: 7vh;
+      overflow: hidden;
+    }
+
+    .slide-lim .slide-content { height: 100%; gap: 3.5vh; }
+
+    .lim-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 1.8vw;
+      align-items: center;
+      padding-bottom: 4vh;
+    }
+
+    .lim-panel {
+      --c: 52, 211, 153;
+      padding: 2.6rem 2.4rem;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 62%);
+      border: 1px solid rgba(var(--c), 0.42);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lim-panel.shown { opacity: 1; transform: translateY(0) scale(1); }
+    .lim-panel.amber { --c: 251, 191, 36; }
+
+    .lim-tag {
+      font-size: clamp(0.85rem, 1.1vw, 1rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgb(var(--c));
+    }
+
+    .lim-panel h3 {
+      margin-top: 0.8rem;
+      font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .lim-list {
+      margin-top: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .lim-item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      font-size: clamp(1.05rem, 1.55vw, 1.4rem);
+      font-weight: 600;
+      line-height: 1.3;
+      color: #e2e8f0;
+    }
+
+    .lim-item::before { content: '✕'; color: rgb(var(--c)); font-weight: 800; }
+
+    /* ============================================================
+       SLIDE TRABAJO FUTURO: HOJA DE RUTA EN 3 ETAPAS (POR PASOS)
+       ============================================================ */
+    .slide-future {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(96, 165, 250, 0.13), transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(52, 211, 153, 0.12), transparent 45%),
+        var(--bg);
+      justify-content: flex-start;
+      padding-top: 7vh;
+      overflow: hidden;
+    }
+
+    .slide-future .slide-content { height: 100%; gap: 3.5vh; }
+
+    .future-track {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.8vw;
+      align-content: center;
+      padding-bottom: 4vh;
+    }
+
+    .future-stage {
+      --c: 96, 165, 250;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.4vh;
+      opacity: 0;
+      transform: translateY(36px) scale(0.97);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .future-stage.shown { opacity: 1; transform: translateY(0) scale(1); }
+    .future-stage.amber { --c: 251, 191, 36; }
+    .future-stage.green { --c: 52, 211, 153; }
+
+    /* Tramo punteado hacia la etapa siguiente */
+    .future-stage:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 2.2rem;
+      left: calc(50% + 2.9rem);
+      width: calc(100% + 1.8vw - 5.8rem);
+      border-top: 3px dashed rgba(148, 163, 184, 0.4);
+    }
+
+    .future-node {
+      width: 4.4rem;
+      height: 4.4rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: rgb(var(--c));
+      background: rgba(var(--c), 0.14);
+      border: 2px solid rgba(var(--c), 0.6);
+      box-shadow: 0 0 24px rgba(var(--c), 0.3);
+    }
+
+    .future-card {
+      width: 100%;
+      flex: 1;
+      padding: 2.2rem 2rem;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 62%);
+      border: 1px solid rgba(var(--c), 0.42);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .future-tag {
+      font-size: clamp(1.7rem, 2.7vw, 2.5rem);
+      font-weight: 800;
+      color: rgb(var(--c));
+    }
+
+    .future-sub {
+      margin-top: 0.4rem;
+      font-size: clamp(1rem, 1.4vw, 1.3rem);
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .future-card ul {
+      margin: 1.6rem 0 0;
+      padding-left: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      font-size: clamp(1.05rem, 1.55vw, 1.4rem);
+      font-weight: 700;
+      line-height: 1.3;
+      color: #e2e8f0;
+    }
+
+    .future-card li::marker { color: rgb(var(--c)); }
+
+    /* ============================================================
+       SLIDE CONCLUSION: TITULO CENTRADO QUE SUBE + RECORRIDO DEL APRENDIZ
+       (reusa .slide-hook / .hook-title, .market-ours y el overlay .chal-focus)
+       ============================================================ */
+    .concl-body {
+      position: absolute;
+      top: 57%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(84vw, 1320px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5vh;
+    }
+
+    .concl-flow {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2.6vw;
+    }
+
+    .concl-body .market-ours {
+      width: 100%;
+      flex-wrap: nowrap;
+      gap: 2.4vw;
+    }
+
+    .concl-body .market-pro { white-space: nowrap; }
+
+    .concl-step {
+      --c: 96, 165, 250;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 2.2rem 1.4rem 2.6rem;
+      text-align: center;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 70%);
+      border: 1px solid rgba(var(--c), 0.42);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
+      font-size: clamp(1.3rem, 2vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+      transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .concl-step.shown { opacity: 1; transform: translateY(0) scale(1); }
+    .concl-step.amber { --c: 251, 191, 36; }
+    .concl-step.green { --c: 52, 211, 153; }
+    .concl-step.red   { --c: 248, 113, 113; }
+
+    .concl-step:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      top: 50%;
+      right: -1.3vw;
+      transform: translate(50%, -50%);
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      color: var(--muted);
+    }
+
+    .concl-step span {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .concl-num {
+      font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+      letter-spacing: 0.12em;
+      color: rgb(var(--c));
+    }
+
     /* Botones, HUD y Modal Setup */
     button {
       font-family: inherit;
@@ -1969,140 +2339,10 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 6: DESAFIOS (POR PASOS)
-         Paso 0: torta vacia con sus numeros · 1-3: cada porcion se llena de rojo con su problema
-         · 4-6: cada porcion pasa a verde con su solucion
-         · 7: "Y uno de los mayores obstaculos de un proyecto:" (fondo desenfocado)
-         ============================================================ -->
-    <section class="slide slide-chal" data-slide="5" data-steps="8">
-      <div class="slide-content">
-        <h2>Desafíos</h2>
-
-        <div class="chal-body">
-          <svg class="chal-pie" viewBox="-100 -100 200 200" aria-hidden="true">
-            <path class="pie-slice" data-step="1" d="M0 0 L0 -90 A90 90 0 0 1 77.94 45 Z" />
-            <path class="pie-slice" data-step="2" d="M0 0 L77.94 45 A90 90 0 0 1 -77.94 45 Z" />
-            <path class="pie-slice" data-step="3" d="M0 0 L-77.94 45 A90 90 0 0 1 0 -90 Z" />
-            <path class="pie-fix" data-step="4" d="M0 0 L0 -90 A90 90 0 0 1 77.94 45 Z" />
-            <path class="pie-fix" data-step="5" d="M0 0 L77.94 45 A90 90 0 0 1 -77.94 45 Z" />
-            <path class="pie-fix" data-step="6" d="M0 0 L-77.94 45 A90 90 0 0 1 0 -90 Z" />
-            <text x="42.9" y="-24.75">1</text>
-            <text x="0" y="49.5">2</text>
-            <text x="-42.9" y="-24.75">3</text>
-          </svg>
-
-          <div class="chal-list">
-            <div class="chal-item" data-step="1">
-              <div class="chal-num">1</div>
-              <div class="chal-text" data-step="4">
-                <div class="chal-problem">Pedalera y volante físicos</div>
-                <div class="chal-solution">Standalone: solo el visor y sus mandos</div>
-              </div>
-            </div>
-            <div class="chal-item" data-step="2">
-              <div class="chal-num">2</div>
-              <div class="chal-text" data-step="5">
-                <div class="chal-problem">Habitáculo incómodo con el casco</div>
-                <div class="chal-solution">Pulido probando con usuarios</div>
-              </div>
-            </div>
-            <div class="chal-item" data-step="3">
-              <div class="chal-num">3</div>
-              <div class="chal-text" data-step="6">
-                <div class="chal-problem">Cámara fuera del asiento</div>
-                <div class="chal-solution">Calibración de la cámara</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="chal-focus" data-step="7">
-        <div class="chal-focus-text">Y uno de los mayores obstáculos de un proyecto:</div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         DIAPO 7: EL CODIGO (POR PASOS)
-         Paso 0: solo el titulo centrado · 1-4: una causa por paso, solo su nombre (el titulo sube)
-         ============================================================ -->
-    <section class="slide slide-hook slide-code" data-slide="6" data-steps="5">
-      <h1 class="hook-title">El código</h1>
-
-      <div class="code-grid">
-        <div class="code-tile" data-step="1">
-          <div class="code-tile-head">Documentación</div>
-        </div>
-        <div class="code-tile" data-step="2">
-          <div class="code-tile-head">Dependencias</div>
-        </div>
-        <div class="code-tile" data-step="3">
-          <div class="code-tile-head">Entropía</div>
-        </div>
-        <div class="code-tile" data-step="4">
-          <div class="code-tile-head">Pruebas costosas</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         DIAPO 8: DESARROLLO ASISTIDO POR IA (POR PASOS)
-         Paso 0: burbuja "IA, hace un simulador de manejo." · 1: sello "No alcanza"
-         · 2: Skills · 3: Tools · 4: Flujo de trabajo · 5: frase final (fondo desenfocado)
-         ============================================================ -->
-    <section class="slide slide-ia slide-ai" data-slide="7" data-steps="6">
-      <div class="slide-content">
-        <h2>Desarrollo asistido por IA</h2>
-
-        <div class="ai-body">
-          <div class="ai-prompt" data-step="0" data-until="2">
-            <div class="ai-bubble">“IA, hacé un simulador de manejo.”</div>
-            <div class="ai-stamp" data-step="1">No alcanza</div>
-          </div>
-
-          <div class="ai-row">
-            <div class="ai-card" data-step="2">
-              <div class="ai-card-tag">Skills</div>
-              <div class="ai-card-sub">Le enseñan cómo trabajar en el proyecto</div>
-              <ul>
-                <li>Documentación XR en versiones exactas</li>
-                <li>Arquitectura del proyecto</li>
-                <li>Reglas: sin funciones obsoletas</li>
-              </ul>
-            </div>
-            <div class="ai-card amber" data-step="3">
-              <div class="ai-card-tag">Tools</div>
-              <div class="ai-card-sub">Le permiten comprobar lo que hace</div>
-              <ul>
-                <li>Abrir el editor de Unity</li>
-                <li>Ejecutar el juego</li>
-                <li>Manejar el auto sola</li>
-              </ul>
-            </div>
-            <div class="ai-card green" data-step="4">
-              <div class="ai-card-tag">Flujo de trabajo</div>
-              <div class="ai-card-sub">Las decisiones son nuestras</div>
-              <ol>
-                <li>Investiga el código</li>
-                <li>Acordamos el diseño</li>
-                <li>Un agente implementa</li>
-                <li>Revisión + pruebas automáticas</li>
-              </ol>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="chal-focus" data-step="5">
-        <div class="chal-focus-text">“Nos permitió enfocarnos en el problema, y no en su código.”</div>
-      </div>
-    </section>
-
-    <!-- ============================================================
          DIAPO 9: 01 EL HABITACULO (POR PASOS)
          Paso 0: titulo · 1-3: lecciones 1, 2 y 3 · 4: banda final
          ============================================================ -->
-    <section class="slide slide-deep" data-slide="8" data-steps="5">
+    <section class="slide slide-deep" data-slide="5" data-steps="5">
       <div class="slide-content">
         <div class="deep-head">
           <span class="deep-num">01</span>
@@ -2153,7 +2393,7 @@
          DIAPO 10: 02 LAS LECCIONES (POR PASOS)
          Paso 0: titulo · 1-4: lecciones 4 a 7 · 5: banda final
          ============================================================ -->
-    <section class="slide slide-deep amber" data-slide="9" data-steps="6">
+    <section class="slide slide-deep amber" data-slide="6" data-steps="6">
       <div class="slide-content">
         <div class="deep-head">
           <span class="deep-num">02</span>
@@ -2213,7 +2453,7 @@
          DIAPO 11: 03 CIRCUITO INTEGRADOR (POR PASOS)
          Paso 0: titulo · 1: GPS · 2: normas · 3: ciudad viva · 4: banda peaton
          ============================================================ -->
-    <section class="slide slide-deep green" data-slide="10" data-steps="5">
+    <section class="slide slide-deep green" data-slide="7" data-steps="5">
       <div class="slide-content">
         <div class="deep-head">
           <span class="deep-num">03</span>
@@ -2264,7 +2504,7 @@
          Paso 0: titulo · 1: catalogo · 2: aviso en el momento · 3: resumen final
          · 4: frase final (fondo desenfocado)
          ============================================================ -->
-    <section class="slide slide-deep red" data-slide="11" data-steps="5">
+    <section class="slide slide-deep red" data-slide="8" data-steps="5">
       <div class="slide-content">
         <div class="deep-head">
           <span class="deep-num">04</span>
@@ -2316,9 +2556,307 @@
     </section>
 
     <!-- ============================================================
+         DIAPO: USER TESTING (POR PASOS)
+         Paso 0: titulo · 1: participantes · 2: que ajustamos · 3: lo que dijo un adolescente (fondo desenfocado)
+         ============================================================ -->
+    <section class="slide slide-test" data-slide="9" data-steps="4">
+      <div class="slide-content">
+        <h2>User testing</h2>
+
+        <div class="test-body">
+          <div class="test-stats">
+            <div class="test-stat" data-step="1">
+              <div class="test-stat-num">19</div>
+              <div class="test-stat-label">personas probaron el simulador</div>
+            </div>
+            <div class="test-stat" data-step="1" style="--d: 120ms;">
+              <div class="test-stat-num">16–27</div>
+              <div class="test-stat-label">años: algunos manejaban, otros nunca</div>
+            </div>
+            <div class="test-stat" data-step="1" style="--d: 240ms;">
+              <div class="test-stat-num">1.ª vez</div>
+              <div class="test-stat-label">con un visor VR, para la mayoría</div>
+            </div>
+          </div>
+
+          <div class="test-fixes" data-step="2">
+            <div class="test-fixes-tag">Dónde se trababan<br />→ qué ajustamos</div>
+            <div class="test-fixes-list">
+              <span>Interacción con el habitáculo</span>
+              <span>Lecciones de refuerzo</span>
+              <span>Pasos más claros</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chal-focus" data-step="3">
+        <div class="chal-focus-text">
+          Practicar sin el miedo de romper el auto de su padre.
+          <span class="focus-sub">Lo que más destacó un participante adolescente</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIAPO: LIMITACIONES (POR PASOS)
+         Paso 0: titulo · 1: lo que demostramos · 2: lo que todavia no podemos afirmar
+         · 3: no reemplaza a la autoescuela (fondo desenfocado)
+         ============================================================ -->
+    <section class="slide slide-lim" data-slide="10" data-steps="4">
+      <div class="slide-content">
+        <h2>Limitaciones</h2>
+
+        <div class="lim-body">
+          <div class="lim-panel" data-step="1">
+            <div class="lim-tag">Lo que demostramos</div>
+            <h3>Se puede construir un simulador de manejo completo que funcione solo con un visor VR</h3>
+          </div>
+
+          <div class="lim-panel amber" data-step="2">
+            <div class="lim-tag">Lo que todavía no podemos afirmar</div>
+            <div class="lim-list">
+              <div class="lim-item">Que enseñe a manejar: no medimos el manejo real posterior</div>
+              <div class="lim-item">Reglas sin revisión de un instructor ni de una autoridad de tránsito</div>
+              <div class="lim-item">Siete tipos de infracciones, no toda la ley</div>
+              <div class="lim-item">Un gatillo no es un pedal, y los botones de los mandos se confunden</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chal-focus" data-step="3">
+        <div class="chal-focus-text">No reemplaza a la autoescuela: es un primer acercamiento, previo a subirse al auto.</div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIAPO 6: DESAFIOS (POR PASOS)
+         Paso 0: torta vacia con sus numeros · 1-3: cada porcion se llena de rojo con su problema
+         · 4-6: cada porcion pasa a verde con su solucion
+         · 7: "Y uno de los mayores obstaculos de un proyecto:" (fondo desenfocado)
+         ============================================================ -->
+    <section class="slide slide-chal" data-slide="11" data-steps="8">
+      <div class="slide-content">
+        <h2>Desafíos</h2>
+
+        <div class="chal-body">
+          <svg class="chal-pie" viewBox="-100 -100 200 200" aria-hidden="true">
+            <path class="pie-slice" data-step="1" d="M0 0 L0 -90 A90 90 0 0 1 77.94 45 Z" />
+            <path class="pie-slice" data-step="2" d="M0 0 L77.94 45 A90 90 0 0 1 -77.94 45 Z" />
+            <path class="pie-slice" data-step="3" d="M0 0 L-77.94 45 A90 90 0 0 1 0 -90 Z" />
+            <path class="pie-fix" data-step="4" d="M0 0 L0 -90 A90 90 0 0 1 77.94 45 Z" />
+            <path class="pie-fix" data-step="5" d="M0 0 L77.94 45 A90 90 0 0 1 -77.94 45 Z" />
+            <path class="pie-fix" data-step="6" d="M0 0 L-77.94 45 A90 90 0 0 1 0 -90 Z" />
+            <text x="42.9" y="-24.75">1</text>
+            <text x="0" y="49.5">2</text>
+            <text x="-42.9" y="-24.75">3</text>
+          </svg>
+
+          <div class="chal-list">
+            <div class="chal-item" data-step="1">
+              <div class="chal-num">1</div>
+              <div class="chal-text" data-step="4">
+                <div class="chal-problem">Pedalera y volante físicos</div>
+                <div class="chal-solution">Standalone: solo el visor y sus mandos</div>
+              </div>
+            </div>
+            <div class="chal-item" data-step="2">
+              <div class="chal-num">2</div>
+              <div class="chal-text" data-step="5">
+                <div class="chal-problem">Habitáculo incómodo con el casco</div>
+                <div class="chal-solution">Pulido probando con usuarios</div>
+              </div>
+            </div>
+            <div class="chal-item" data-step="3">
+              <div class="chal-num">3</div>
+              <div class="chal-text" data-step="6">
+                <div class="chal-problem">Cámara fuera del asiento</div>
+                <div class="chal-solution">Calibración de la cámara</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chal-focus" data-step="7">
+        <div class="chal-focus-text">Y uno de los mayores obstáculos de un proyecto:</div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIAPO 7: EL CODIGO (POR PASOS)
+         Paso 0: solo el titulo centrado · 1-4: una causa por paso, solo su nombre (el titulo sube)
+         ============================================================ -->
+    <section class="slide slide-hook slide-code" data-slide="12" data-steps="5">
+      <h1 class="hook-title">El código</h1>
+
+      <div class="code-grid">
+        <div class="code-tile" data-step="1">
+          <div class="code-tile-head">Documentación</div>
+        </div>
+        <div class="code-tile" data-step="2">
+          <div class="code-tile-head">Dependencias</div>
+        </div>
+        <div class="code-tile" data-step="3">
+          <div class="code-tile-head">Entropía</div>
+        </div>
+        <div class="code-tile" data-step="4">
+          <div class="code-tile-head">Pruebas costosas</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIAPO 8: DESARROLLO ASISTIDO POR IA (POR PASOS)
+         Paso 0: burbuja "IA, hace un simulador de manejo." · 1: sello "No alcanza"
+         · 2: Skills · 3: Tools · 4: Flujo de trabajo · 5: frase final (fondo desenfocado)
+         ============================================================ -->
+    <section class="slide slide-ia slide-ai" data-slide="13" data-steps="6">
+      <div class="slide-content">
+        <h2>Desarrollo asistido por IA</h2>
+
+        <div class="ai-body">
+          <div class="ai-prompt" data-step="0" data-until="2">
+            <div class="ai-bubble">“IA, hacé un simulador de manejo.”</div>
+            <div class="ai-stamp" data-step="1">No alcanza</div>
+          </div>
+
+          <div class="ai-row">
+            <div class="ai-card" data-step="2">
+              <div class="ai-card-tag">Skills</div>
+              <div class="ai-card-sub">Le enseñan cómo trabajar en el proyecto</div>
+              <ul>
+                <li>Documentación XR en versiones exactas</li>
+                <li>Arquitectura del proyecto</li>
+                <li>Reglas: sin funciones obsoletas</li>
+              </ul>
+            </div>
+            <div class="ai-card amber" data-step="3">
+              <div class="ai-card-tag">Tools</div>
+              <div class="ai-card-sub">Le permiten comprobar lo que hace</div>
+              <ul>
+                <li>Abrir el editor de Unity</li>
+                <li>Ejecutar el juego</li>
+                <li>Manejar el auto sola</li>
+              </ul>
+            </div>
+            <div class="ai-card green" data-step="4">
+              <div class="ai-card-tag">Flujo de trabajo</div>
+              <div class="ai-card-sub">Las decisiones son nuestras</div>
+              <ol>
+                <li>Investiga el código</li>
+                <li>Acordamos el diseño</li>
+                <li>Un agente implementa</li>
+                <li>Revisión + pruebas automáticas</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chal-focus" data-step="5">
+        <div class="chal-focus-text">“Nos permitió enfocarnos en el problema, y no en su código.”</div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIAPO: TRABAJO FUTURO (POR PASOS)
+         Paso 0: titulo · 1: validar · 2: ampliar el producto · 3: llegar a mas
+         · 4: frase final (fondo desenfocado)
+         ============================================================ -->
+    <section class="slide slide-future" data-slide="14" data-steps="5">
+      <div class="slide-content">
+        <h2>Trabajo futuro</h2>
+
+        <div class="future-track">
+          <div class="future-stage" data-step="1">
+            <div class="future-node">1</div>
+            <div class="future-card">
+              <div class="future-tag">Validar</div>
+              <div class="future-sub">Medir lo que hoy no podemos afirmar</div>
+              <ul>
+                <li>Instructores que revisen las reglas</li>
+                <li>Comparar a quienes practicaron con quienes no</li>
+              </ul>
+            </div>
+          </div>
+          <div class="future-stage amber" data-step="2">
+            <div class="future-node">2</div>
+            <div class="future-card">
+              <div class="future-tag">Ampliar</div>
+              <div class="future-sub">Más simulador, mismo visor</div>
+              <ul>
+                <li>Más lecciones, circuitos y señales</li>
+                <li>Guardar el progreso entre sesiones</li>
+                <li>Pedalera como accesorio opcional</li>
+              </ul>
+            </div>
+          </div>
+          <div class="future-stage green" data-step="3">
+            <div class="future-node">3</div>
+            <div class="future-card">
+              <div class="future-tag">Llegar a más</div>
+              <div class="future-sub">Del aprendiz a quien ya maneja</div>
+              <ul>
+                <li>Tiendas digitales: Meta y Steam</li>
+                <li>Autoescuelas: llegar a la primera clase conociendo el auto</li>
+                <li>Empresas: capacitar y revalidar licencias</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chal-focus" data-step="4">
+        <div class="chal-focus-text">“Practicar sin riesgo no solo le sirve al que empieza: también al que ya maneja.”</div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DIAPO: CONCLUSION (POR PASOS)
+         Paso 0: titulo centrado · 1: recorrido del aprendiz (el titulo sube) · 2: banda Mi Primer Volante
+         · 3: frase de cierre (fondo desenfocado)
+         ============================================================ -->
+    <section class="slide slide-hook slide-concl" data-slide="15" data-steps="4">
+      <h1 class="hook-title">Mi Primer Volante</h1>
+
+      <div class="concl-body">
+        <div class="concl-flow">
+          <div class="concl-step" data-step="1">
+            <div class="concl-num">01</div>
+            <span>Conoce el auto</span>
+          </div>
+          <div class="concl-step amber" data-step="1" style="--d: 150ms;">
+            <div class="concl-num">02</div>
+            <span>Practica cada habilidad</span>
+          </div>
+          <div class="concl-step green" data-step="1" style="--d: 300ms;">
+            <div class="concl-num">03</div>
+            <span>La aplica en la ciudad</span>
+          </div>
+          <div class="concl-step red" data-step="1" style="--d: 450ms;">
+            <div class="concl-num">04</div>
+            <span>Se equivoca sin costo</span>
+          </div>
+        </div>
+
+        <div class="market-ours" data-step="2">
+          <div class="market-pro">Solo un visor VR</div>
+          <div class="market-pro">Ley de tránsito argentina</div>
+          <div class="market-pro">Una primera práctica segura</div>
+        </div>
+      </div>
+
+      <div class="chal-focus" data-step="3">
+        <div class="chal-focus-text">Ojalá que, para muchos más, el primer volante sea este.</div>
+      </div>
+    </section>
+
+    <!-- ============================================================
          DIAPO 8: CIERRE / MUCHAS GRACIAS
          ============================================================ -->
-    <section class="slide slide-end" data-slide="12">
+    <section class="slide slide-end" data-slide="16">
       <div class="cover-wrap">
         <img class="logo-isotipo" src="/assets/Logo.jpeg" alt="Isotipo Mi Primer Volante" style="width: 96px; height: 96px;" />
         <div class="eyebrow green">Mi Primer Volante · Trabajo de Grado 2026</div>
@@ -2335,7 +2873,7 @@
     <!-- ============================================================
          DIAPO 9 (EXTRA): ARQUITECTURA
          ============================================================ -->
-    <section class="slide slide-extra" data-slide="13">
+    <section class="slide slide-extra" data-slide="17">
       <div class="slide-content">
         <div>
           <h2>Arquitectura modular para VR standalone</h2>
@@ -2372,7 +2910,7 @@
     <!-- ============================================================
          DIAPO 10 (EXTRA): PLAN DE TRABAJO
          ============================================================ -->
-    <section class="slide slide-extra" data-slide="14">
+    <section class="slide slide-extra" data-slide="18">
       <div class="slide-content">
         <div>
           <h2>Planificado vs. Real: 4 Sprints en 12 semanas</h2>
@@ -2414,7 +2952,7 @@
 
   <!-- Barra discreta en la esquina inferior derecha -->
   <div class="hud-bar">
-    <span id="slideCounter" class="hud-pill">1 / 13</span>
+    <span id="slideCounter" class="hud-pill">1 / 17</span>
     <span id="streamPill" class="hud-pill">VR: sin conectar</span>
     <button id="btnOpenSetup" class="hud-btn secondary" title="Configurar VR y Control Remoto (S)">Config (S)</button>
     <button id="btnFullscreen" class="hud-btn secondary" title="Pantalla completa (F)">Pantalla completa</button>
@@ -2453,7 +2991,7 @@
 
   <script>
     const DEMO_SLIDE_INDEX = -1; // Diapositiva de demo en vivo eliminada
-    const MAIN_SLIDES = 13; // Las diapositivas posteriores son extras para preguntas del jurado
+    const MAIN_SLIDES = 17; // Las diapositivas posteriores son extras para preguntas del jurado
     const slides = Array.from(document.querySelectorAll('.slide'));
     const counterEl = document.getElementById('slideCounter');
     const streamPillEl = document.getElementById('streamPill');
