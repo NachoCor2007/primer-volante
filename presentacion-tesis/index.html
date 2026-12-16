@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,9 +20,14 @@
       --border: rgba(148, 163, 184, 0.18);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       height: 100%;
       overflow: hidden;
@@ -137,7 +143,9 @@
       white-space: nowrap;
     }
 
-    .slide-source.shown { opacity: 0.85; }
+    .slide-source.shown {
+      opacity: 0.85;
+    }
 
     /* ============================================================
        PORTADA Y CIERRE
@@ -268,10 +276,23 @@
       transform: rotate(45deg);
     }
 
-    .fear-quote.q1 { top: 34vh; --dx: -6vw; }
-    .fear-quote.q1::after { left: 2.4rem; }
-    .fear-quote.q2 { top: 54vh; --dx: 6vw; }
-    .fear-quote.q2::after { right: 2.4rem; }
+    .fear-quote.q1 {
+      top: 34vh;
+      --dx: -6vw;
+    }
+
+    .fear-quote.q1::after {
+      left: 2.4rem;
+    }
+
+    .fear-quote.q2 {
+      top: 54vh;
+      --dx: 6vw;
+    }
+
+    .fear-quote.q2::after {
+      right: 2.4rem;
+    }
 
     .fear-bubble {
       position: absolute;
@@ -290,8 +311,13 @@
       transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.5s ease;
     }
 
-    .fear-bubble.left { left: var(--x); }
-    .fear-bubble.right { right: var(--x); }
+    .fear-bubble.left {
+      left: var(--x);
+    }
+
+    .fear-bubble.right {
+      right: var(--x);
+    }
 
     .fear-bubble.shown {
       opacity: 1;
@@ -311,8 +337,13 @@
       transform: rotate(45deg);
     }
 
-    .fear-bubble.left::after { left: 1.3rem; }
-    .fear-bubble.right::after { right: 1.3rem; }
+    .fear-bubble.left::after {
+      left: 1.3rem;
+    }
+
+    .fear-bubble.right::after {
+      right: 1.3rem;
+    }
 
     .slide-hook[data-current="4"] .fear-bubble.shown {
       opacity: 0.22;
@@ -390,7 +421,9 @@
       border-color: rgba(248, 113, 113, 0.42);
     }
 
-    .hook-stat.red .hook-stat-num { color: #fca5a5; }
+    .hook-stat.red .hook-stat-num {
+      color: #fca5a5;
+    }
 
     .hook-focus {
       position: absolute;
@@ -406,7 +439,9 @@
       transition: opacity 0.6s ease;
     }
 
-    .hook-focus.shown { opacity: 1; }
+    .hook-focus.shown {
+      opacity: 1;
+    }
 
     .hook-stat.hook-stat-focus {
       width: min(34vw, 560px);
@@ -474,8 +509,13 @@
       transform: translateY(0) scale(1);
     }
 
-    .crash-card.red   { --c: 248, 113, 113; }
-    .crash-card.amber { --c: 251, 191, 36; }
+    .crash-card.red {
+      --c: 248, 113, 113;
+    }
+
+    .crash-card.amber {
+      --c: 251, 191, 36;
+    }
 
     .crash-card-num {
       font-size: clamp(3.4rem, 6.5vw, 6.2rem);
@@ -571,8 +611,15 @@
       font-weight: 700;
     }
 
-    .market-con { color: var(--text); }
-    .market-con::before { content: '✕'; color: #f87171; font-weight: 800; }
+    .market-con {
+      color: var(--text);
+    }
+
+    .market-con::before {
+      content: '✕';
+      color: #f87171;
+      font-weight: 800;
+    }
 
     .market-ours {
       display: flex;
@@ -597,8 +644,15 @@
       color: #6ee7b7;
     }
 
-    .market-pro { color: #e2e8f0; }
-    .market-pro::before { content: '✓'; color: #34d399; font-weight: 800; }
+    .market-pro {
+      color: #e2e8f0;
+    }
+
+    .market-pro::before {
+      content: '✓';
+      color: #34d399;
+      font-weight: 800;
+    }
 
     /* ============================================================
        SLIDE PROPUESTA: 4 CARACTERISTICAS
@@ -644,9 +698,17 @@
       transform: translateY(0) scale(1);
     }
 
-    .feature-card.amber  { --c: 251, 191, 36; }
-    .feature-card.green  { --c: 52, 211, 153; }
-    .feature-card.red    { --c: 248, 113, 113; }
+    .feature-card.amber {
+      --c: 251, 191, 36;
+    }
+
+    .feature-card.green {
+      --c: 52, 211, 153;
+    }
+
+    .feature-card.red {
+      --c: 248, 113, 113;
+    }
 
     .feature-num {
       font-size: clamp(1rem, 1.3vw, 1.2rem);
@@ -686,11 +748,22 @@
       overflow: hidden;
     }
 
-    .slide-deep.amber  { --c: 251, 191, 36; }
-    .slide-deep.green  { --c: 52, 211, 153; }
-    .slide-deep.red    { --c: 248, 113, 113; }
+    .slide-deep.amber {
+      --c: 251, 191, 36;
+    }
 
-    .slide-deep .slide-content { height: 100%; gap: 2.8vh; }
+    .slide-deep.green {
+      --c: 52, 211, 153;
+    }
+
+    .slide-deep.red {
+      --c: 248, 113, 113;
+    }
+
+    .slide-deep .slide-content {
+      height: 100%;
+      gap: 2.8vh;
+    }
 
     .deep-head {
       display: flex;
@@ -735,7 +808,10 @@
     .deep-tile.shown,
     .deep-band.shown,
     .video-col.shown,
-    .circuit-stage.shown { opacity: 1; transform: translateY(0) scale(1); }
+    .circuit-stage.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
 
     .deep-tag {
       font-size: clamp(0.82rem, 1.05vw, 0.95rem);
@@ -764,7 +840,9 @@
       color: #e2e8f0;
     }
 
-    .deep-tile li::marker { color: rgb(var(--c)); }
+    .deep-tile li::marker {
+      color: rgb(var(--c));
+    }
 
     .deep-band {
       padding: 1.15rem 1.8rem;
@@ -780,7 +858,9 @@
       transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .deep-band strong { color: rgb(var(--c)); }
+    .deep-band strong {
+      color: rgb(var(--c));
+    }
 
     /* Columnas con encabezado arriba + tarjeta de video debajo (01 y 02) */
     .video-col {
@@ -848,7 +928,9 @@
       display: none;
     }
 
-    .video-frame.has-video video { display: block; }
+    .video-frame.has-video video {
+      display: block;
+    }
 
     .video-placeholder {
       padding: 1.4rem;
@@ -862,7 +944,9 @@
       height: 100%;
     }
 
-    .video-frame.has-video .video-placeholder { display: none; }
+    .video-frame.has-video .video-placeholder {
+      display: none;
+    }
 
     .video-play-icon {
       width: 54px;
@@ -913,7 +997,9 @@
       pointer-events: none;
     }
 
-    .video-frame.has-video:hover .video-zoom-hint { opacity: 1; }
+    .video-frame.has-video:hover .video-zoom-hint {
+      opacity: 1;
+    }
 
     /* Circuito integrador: video protagonista 16:9 centrado */
     .circuit-grid {
@@ -988,8 +1074,17 @@
       text-transform: uppercase;
     }
 
-    .sev.grave { color: #fecaca; background: rgba(239, 68, 68, 0.28); border: 1px solid rgba(248, 113, 113, 0.6); }
-    .sev.leve  { color: #fde68a; background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(251, 191, 36, 0.5); }
+    .sev.grave {
+      color: #fecaca;
+      background: rgba(239, 68, 68, 0.28);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+    }
+
+    .sev.leve {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+    }
 
     .deep-split {
       display: grid;
@@ -1019,7 +1114,10 @@
       transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .infra-shot.shown { opacity: 1; transform: translateY(0) scale(1); }
+    .infra-shot.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
 
     .infra-shot img {
       display: block;
@@ -1039,7 +1137,10 @@
       overflow: hidden;
     }
 
-    .slide-test .slide-content { height: 100%; gap: 3.5vh; }
+    .slide-test .slide-content {
+      height: 100%;
+      gap: 3.5vh;
+    }
 
     .test-body {
       flex: 1;
@@ -1100,7 +1201,10 @@
     }
 
     .test-stat.shown,
-    .test-fixes.shown { opacity: 1; transform: translateY(0) scale(1); }
+    .test-fixes.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
 
     .test-fixes-tag {
       flex-shrink: 0;
@@ -1129,7 +1233,11 @@
       color: #e2e8f0;
     }
 
-    .test-fixes-list span::before { content: '✓'; color: #34d399; font-weight: 800; }
+    .test-fixes-list span::before {
+      content: '✓';
+      color: #34d399;
+      font-weight: 800;
+    }
 
     .focus-sub {
       display: block;
@@ -1192,7 +1300,9 @@
       transition: opacity 0.7s ease;
     }
 
-    .pie-fix.shown { opacity: 1; }
+    .pie-fix.shown {
+      opacity: 1;
+    }
 
     .chal-pie text {
       fill: #fff;
@@ -1237,7 +1347,9 @@
       transition: background 0.7s ease;
     }
 
-    .chal-item:has(.chal-text.shown) .chal-num { background: #10b981; }
+    .chal-item:has(.chal-text.shown) .chal-num {
+      background: #10b981;
+    }
 
     .chal-problem {
       font-size: clamp(1.3rem, 2vw, 1.85rem);
@@ -1286,7 +1398,9 @@
       transition: opacity 0.6s ease;
     }
 
-    .chal-focus.shown { opacity: 1; }
+    .chal-focus.shown {
+      opacity: 1;
+    }
 
     .chal-focus-text {
       max-width: 70vw;
@@ -1300,7 +1414,9 @@
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .chal-focus.shown .chal-focus-text { transform: translateY(0); }
+    .chal-focus.shown .chal-focus-text {
+      transform: translateY(0);
+    }
 
     /* ============================================================
        SLIDE EL CODIGO
@@ -1352,7 +1468,10 @@
       overflow: hidden;
     }
 
-    .slide-ai .slide-content { height: 100%; gap: 3vh; }
+    .slide-ai .slide-content {
+      height: 100%;
+      gap: 3vh;
+    }
 
     .ai-body {
       position: relative;
@@ -1370,7 +1489,11 @@
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
-    .ai-prompt:not(.shown) { opacity: 0; transform: translate(-50%, -60%) scale(0.95); pointer-events: none; }
+    .ai-prompt:not(.shown) {
+      opacity: 0;
+      transform: translate(-50%, -60%) scale(0.95);
+      pointer-events: none;
+    }
 
     .ai-bubble {
       padding: 1.6rem 2.4rem;
@@ -1384,7 +1507,10 @@
       transition: opacity 0.5s ease, filter 0.5s ease;
     }
 
-    .slide-ai[data-current="1"] .ai-bubble { opacity: 0.45; filter: grayscale(1); }
+    .slide-ai[data-current="1"] .ai-bubble {
+      opacity: 0.45;
+      filter: grayscale(1);
+    }
 
     .ai-stamp {
       position: absolute;
@@ -1404,7 +1530,10 @@
       transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .ai-stamp.shown { opacity: 1; transform: rotate(-8deg) scale(1); }
+    .ai-stamp.shown {
+      opacity: 1;
+      transform: rotate(-8deg) scale(1);
+    }
 
     .ai-row {
       width: 100%;
@@ -1426,9 +1555,18 @@
       transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .ai-card.shown { opacity: 1; transform: translateY(0) scale(1); }
-    .ai-card.amber { --c: 251, 191, 36; }
-    .ai-card.green { --c: 52, 211, 153; }
+    .ai-card.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .ai-card.amber {
+      --c: 251, 191, 36;
+    }
+
+    .ai-card.green {
+      --c: 52, 211, 153;
+    }
 
     .ai-card-tag {
       font-size: clamp(1.7rem, 2.7vw, 2.5rem);
@@ -1456,7 +1594,10 @@
       color: #e2e8f0;
     }
 
-    .ai-card li::marker { color: rgb(var(--c)); font-weight: 800; }
+    .ai-card li::marker {
+      color: rgb(var(--c));
+      font-weight: 800;
+    }
 
     /* ============================================================
        SLIDE LIMITACIONES: LO QUE DEMOSTRAMOS VS. LO QUE NO
@@ -1468,7 +1609,10 @@
       overflow: hidden;
     }
 
-    .slide-lim .slide-content { height: 100%; gap: 3.5vh; }
+    .slide-lim .slide-content {
+      height: 100%;
+      gap: 3.5vh;
+    }
 
     .lim-body {
       flex: 1;
@@ -1491,8 +1635,14 @@
       transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .lim-panel.shown { opacity: 1; transform: translateY(0) scale(1); }
-    .lim-panel.amber { --c: 251, 191, 36; }
+    .lim-panel.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .lim-panel.amber {
+      --c: 251, 191, 36;
+    }
 
     .lim-tag {
       font-size: clamp(0.85rem, 1.1vw, 1rem);
@@ -1526,7 +1676,11 @@
       color: #e2e8f0;
     }
 
-    .lim-item::before { content: '✕'; color: rgb(var(--c)); font-weight: 800; }
+    .lim-item::before {
+      content: '✕';
+      color: rgb(var(--c));
+      font-weight: 800;
+    }
 
     /* ============================================================
        SLIDE TRABAJO FUTURO: HOJA DE RUTA EN 3 ETAPAS
@@ -1538,7 +1692,10 @@
       overflow: hidden;
     }
 
-    .slide-future .slide-content { height: 100%; gap: 3.5vh; }
+    .slide-future .slide-content {
+      height: 100%;
+      gap: 3.5vh;
+    }
 
     .future-track {
       flex: 1;
@@ -1558,8 +1715,13 @@
       gap: 2.4vh;
     }
 
-    .future-stage.amber { --c: 251, 191, 36; }
-    .future-stage.green { --c: 52, 211, 153; }
+    .future-stage.amber {
+      --c: 251, 191, 36;
+    }
+
+    .future-stage.green {
+      --c: 52, 211, 153;
+    }
 
     .future-stage:not(:first-child)::before {
       content: '';
@@ -1654,7 +1816,9 @@
       color: #e2e8f0;
     }
 
-    .future-card li::marker { color: rgb(var(--c)); }
+    .future-card li::marker {
+      color: rgb(var(--c));
+    }
 
     /* ============================================================
        SLIDE CONCLUSION: TITULO QUE SUBE + RECORRIDO DEL APRENDIZ
@@ -1684,7 +1848,9 @@
       gap: 2.4vw;
     }
 
-    .concl-body .market-pro { white-space: nowrap; }
+    .concl-body .market-pro {
+      white-space: nowrap;
+    }
 
     .concl-step {
       --c: 96, 165, 250;
@@ -1707,10 +1873,22 @@
       transition-delay: var(--d, 0ms);
     }
 
-    .concl-step.shown { opacity: 1; transform: translateY(0) scale(1); }
-    .concl-step.amber { --c: 251, 191, 36; }
-    .concl-step.green { --c: 52, 211, 153; }
-    .concl-step.red   { --c: 248, 113, 113; }
+    .concl-step.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .concl-step.amber {
+      --c: 251, 191, 36;
+    }
+
+    .concl-step.green {
+      --c: 52, 211, 153;
+    }
+
+    .concl-step.red {
+      --c: 248, 113, 113;
+    }
 
     .concl-step:not(:last-child)::after {
       content: '→';
@@ -1763,7 +1941,9 @@
       gap: 0.45rem;
     }
 
-    .diagram-frame:hover { transform: scale(1.012); }
+    .diagram-frame:hover {
+      transform: scale(1.012);
+    }
 
     .diagram-frame img {
       width: 100%;
@@ -1819,7 +1999,9 @@
       cursor: zoom-out;
     }
 
-    .lightbox.open { display: flex; }
+    .lightbox.open {
+      display: flex;
+    }
 
     .lightbox img {
       max-width: 94vw;
@@ -1841,8 +2023,13 @@
       cursor: default;
     }
 
-    .lightbox.mode-img img { display: block; }
-    .lightbox.mode-video video { display: block; }
+    .lightbox.mode-img img {
+      display: block;
+    }
+
+    .lightbox.mode-video video {
+      display: block;
+    }
 
     /* Botones, HUD y Modal Setup */
     button {
@@ -1858,9 +2045,18 @@
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    button:hover { opacity: 0.92; }
-    button:active { transform: scale(0.97); }
-    button.secondary { background: var(--surface-2); border: 1px solid var(--border); }
+    button:hover {
+      opacity: 0.92;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button.secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
 
     .hud-bar {
       position: fixed;
@@ -1874,11 +2070,18 @@
       transition: opacity 0.2s ease;
     }
 
-    .hud-bar:hover { opacity: 1; }
+    .hud-bar:hover {
+      opacity: 1;
+    }
 
-    :root:fullscreen .hud-bar { display: none; }
+    :root:fullscreen .hud-bar {
+      display: none;
+    }
+
     @media (display-mode: fullscreen) {
-      .hud-bar { display: none; }
+      .hud-bar {
+        display: none;
+      }
     }
 
     .hud-pill {
@@ -1908,7 +2111,9 @@
       padding: 1.5rem;
     }
 
-    .setup-modal.open { display: flex; }
+    .setup-modal.open {
+      display: flex;
+    }
 
     .setup-box {
       width: 100%;
@@ -1919,8 +2124,17 @@
       padding: 2rem;
     }
 
-    .setup-box h3 { font-size: 1.38rem; margin-bottom: 0.55rem; }
-    .setup-box p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1rem; }
+    .setup-box h3 {
+      font-size: 1.38rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .setup-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
 
     .setup-section {
       background: rgba(7, 11, 22, 0.65);
@@ -1946,8 +2160,13 @@
       color: var(--muted);
     }
 
-    .video-status-item.ok { color: #6ee7b7; }
-    .video-status-item.missing { color: #fcd34d; }
+    .video-status-item.ok {
+      color: #6ee7b7;
+    }
+
+    .video-status-item.missing {
+      color: #fcd34d;
+    }
 
     .remote-url {
       font-family: ui-monospace, Consolas, monospace;
@@ -1970,6 +2189,7 @@
     }
   </style>
 </head>
+
 <body>
   <div class="deck">
     <!-- ============================================================
@@ -2015,19 +2235,30 @@
       <div class="fear-quote q1" data-step="1" data-until="4">“Tengo miedo de chocar el auto.”</div>
       <div class="fear-quote q2" data-step="2" data-until="4">“Tengo miedo de chocar a otros.”</div>
 
-      <div class="fear-bubble left"  data-step="3" style="--x: 3vw;   --y: 20vh; --r: -4deg; --d: 0ms;">¿Y si se me apaga en la subida?</div>
-      <div class="fear-bubble right" data-step="3" style="--x: 3.5vw; --y: 22vh; --r: 3deg;  --d: 120ms;">¿Y si no freno a tiempo?</div>
-      <div class="fear-bubble left"  data-step="3" style="--x: 5vw;   --y: 35vh; --r: 3deg;  --d: 240ms;">¿Y si un peatón cruza sin mirar?</div>
-      <div class="fear-bubble right" data-step="3" style="--x: 6.5vw; --y: 37vh; --r: -3deg; --d: 360ms;">Me tocan bocina y me trabo</div>
-      <div class="fear-bubble left"  data-step="3" style="--x: 2.5vw; --y: 50vh; --r: -2deg; --d: 480ms;">Estacionar me paraliza</div>
-      <div class="fear-bubble right" data-step="3" style="--x: 2.5vw; --y: 52vh; --r: 4deg;  --d: 600ms;">¿Y si se me cruza una moto?</div>
-      <div class="fear-bubble left"  data-step="3" style="--x: 6vw;   --y: 65vh; --r: 4deg;  --d: 720ms;">¿Y si me paso un semáforo?</div>
-      <div class="fear-bubble right" data-step="3" style="--x: 5vw;   --y: 67vh; --r: -4deg; --d: 840ms;">Los colectivos me intimidan</div>
-      <div class="fear-bubble left"  data-step="3" style="--x: 3vw;   --y: 79vh; --r: -3deg; --d: 960ms;">¿Y si me meto de contramano?</div>
-      <div class="fear-bubble right" data-step="3" style="--x: 3.5vw; --y: 80vh; --r: 2deg;  --d: 1080ms;">¿Y si rayo el auto de mis viejos?</div>
+      <div class="fear-bubble left" data-step="3" style="--x: 3vw;   --y: 20vh; --r: -4deg; --d: 0ms;">¿Y si se me apaga
+        en la subida?</div>
+      <div class="fear-bubble right" data-step="3" style="--x: 3.5vw; --y: 22vh; --r: 3deg;  --d: 120ms;">¿Y si no freno
+        a tiempo?</div>
+      <div class="fear-bubble left" data-step="3" style="--x: 5vw;   --y: 35vh; --r: 3deg;  --d: 240ms;">¿Y si un peatón
+        cruza sin mirar?</div>
+      <div class="fear-bubble right" data-step="3" style="--x: 6.5vw; --y: 37vh; --r: -3deg; --d: 360ms;">Me tocan
+        bocina y me trabo</div>
+      <div class="fear-bubble left" data-step="3" style="--x: 2.5vw; --y: 50vh; --r: -2deg; --d: 480ms;">Estacionar me
+        paraliza</div>
+      <div class="fear-bubble right" data-step="3" style="--x: 2.5vw; --y: 52vh; --r: 4deg;  --d: 600ms;">¿Y si se me
+        cruza una moto?</div>
+      <div class="fear-bubble left" data-step="3" style="--x: 6vw;   --y: 65vh; --r: 4deg;  --d: 720ms;">¿Y si me paso
+        un semáforo?</div>
+      <div class="fear-bubble right" data-step="3" style="--x: 5vw;   --y: 67vh; --r: -4deg; --d: 840ms;">Los colectivos
+        me intimidan</div>
+      <div class="fear-bubble left" data-step="3" style="--x: 3vw;   --y: 79vh; --r: -3deg; --d: 960ms;">¿Y si me meto
+        de contramano?</div>
+      <div class="fear-bubble right" data-step="3" style="--x: 3.5vw; --y: 80vh; --r: 2deg;  --d: 1080ms;">¿Y si rayo el
+        auto de mis viejos?</div>
 
       <div class="hook-statement" data-step="4">
-        “La primera práctica al volante casi siempre ocurre directo en la calle, con tráfico real y sin margen para el error.”
+        “La primera práctica al volante casi siempre ocurre directo en la calle, con tráfico real y sin margen para el
+        error.”
       </div>
     </section>
 
@@ -2099,7 +2330,8 @@
           <div class="feature-card" data-step="1">
             <div class="feature-num">01</div>
             <div class="feature-icon">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round">
                 <circle cx="32" cy="32" r="24" />
                 <circle cx="32" cy="32" r="6" />
                 <path d="M9 28c8-3 15-4 23-4s15 1 23 4" />
@@ -2112,7 +2344,8 @@
           <div class="feature-card amber" data-step="2">
             <div class="feature-num">02</div>
             <div class="feature-icon">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round">
                 <rect x="21" y="5" width="22" height="46" rx="7" />
                 <circle cx="32" cy="16" r="4.5" />
                 <circle cx="32" cy="28" r="4.5" />
@@ -2126,7 +2359,8 @@
           <div class="feature-card green" data-step="3">
             <div class="feature-num">03</div>
             <div class="feature-icon">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round">
                 <circle cx="14" cy="50" r="5" />
                 <path d="M19 50h18a9 9 0 0 0 0-18H27a9 9 0 0 1 0-18h18" />
                 <path d="M47 6v16" />
@@ -2139,7 +2373,8 @@
           <div class="feature-card red" data-step="4">
             <div class="feature-num">04</div>
             <div class="feature-icon">
-              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round">
                 <rect x="13" y="10" width="38" height="48" rx="5" />
                 <path d="M24 10V6h16v4" />
                 <path d="M32 24v13" />
@@ -2276,7 +2511,8 @@
           </div>
 
           <div class="deep-band" data-step="3">
-            Pasos cortos · un panel que guía · el elemento a usar se <strong>resalta</strong> · cada paso se detecta solo
+            Pasos cortos · un panel que guía · el elemento a usar se <strong>resalta</strong> · cada paso se detecta
+            solo
           </div>
         </div>
       </div>
@@ -2302,7 +2538,8 @@
                 </video>
                 <div class="video-placeholder">
                   <div class="video-play-icon" style="width: 72px; height: 72px; font-size: 1.6rem;">▶</div>
-                  <div class="video-placeholder-title" style="font-size: 1.2rem;">Video · Recorrido del Circuito Integrador</div>
+                  <div class="video-placeholder-title" style="font-size: 1.2rem;">Video · Recorrido del Circuito
+                    Integrador</div>
                   <div class="video-file-chip">assets/videos/circuito-integrador.mp4</div>
                 </div>
                 <span class="video-zoom-hint">Clic para pantalla completa</span>
@@ -2340,7 +2577,8 @@
             </div>
 
             <figure class="infra-shot" data-step="2">
-              <img src="/assets/images/infracciones-recto.jpeg" alt="Pantalla de Resumen de faltas al terminar el circuito, con faltas graves y leves agrupadas por tipo" />
+              <img src="/assets/images/infracciones-recto.jpeg"
+                alt="Pantalla de Resumen de faltas al terminar el circuito, con faltas graves y leves agrupadas por tipo" />
             </figure>
           </div>
         </div>
@@ -2435,7 +2673,7 @@
       </div>
 
       <div class="chal-focus" data-step="7">
-        <div class="chal-focus-text">Y uno de los mayores obstáculos de un proyecto:</div>
+        <div class="chal-focus-text">Y desde el inicio, un plano clave para avanzar a este ritmo:</div>
       </div>
     </section>
 
@@ -2530,7 +2768,8 @@
       </div>
 
       <div class="chal-focus" data-step="3">
-        <div class="chal-focus-text">No reemplaza a la autoescuela: es un primer acercamiento previo a subirse al auto.</div>
+        <div class="chal-focus-text">No reemplaza a la autoescuela: es un primer acercamiento previo a subirse al auto.
+        </div>
       </div>
     </section>
 
@@ -2578,7 +2817,8 @@
       </div>
 
       <div class="chal-focus" data-step="4">
-        <div class="chal-focus-text">“Practicar sin riesgo no solo le sirve al que empieza: también al que ya maneja.”</div>
+        <div class="chal-focus-text">“Practicar sin riesgo no solo le sirve al que empieza: también al que ya maneja.”
+        </div>
       </div>
     </section>
 
@@ -2626,7 +2866,8 @@
     <section class="slide slide-end" data-slide="17" data-steps="1">
       <div class="cover-wrap">
         <div class="cover-logos">
-          <img class="logo-isotipo" src="/assets/Logo.jpeg" alt="Isotipo Mi Primer Volante" style="width: 96px; height: 96px;" />
+          <img class="logo-isotipo" src="/assets/Logo.jpeg" alt="Isotipo Mi Primer Volante"
+            style="width: 96px; height: 96px;" />
           <div class="ua-pill">
             <img src="/assets/logo_ua.png" alt="Universidad Austral — Facultad de Ingeniería" />
           </div>
@@ -2661,19 +2902,23 @@
           <div class="pillar-list">
             <div class="pillar">
               <strong>Motor y estándar abierto</strong>
-              <p>Unity 6 (URP 17.6) + OpenXR + XR Interaction Toolkit (Direct, Poke y Ray) compilado nativo para Meta Quest standalone (Android API 34).</p>
+              <p>Unity 6 (URP 17.6) + OpenXR + XR Interaction Toolkit (Direct, Poke y Ray) compilado nativo para Meta
+                Quest standalone (Android API 34).</p>
             </div>
             <div class="pillar">
               <strong>Desacoplamiento por ScriptableObjects y eventos</strong>
-              <p>Las 7 lecciones + circuito (43 pasos) y el catálogo de 7 infracciones están desacoplados del código y la UI.</p>
+              <p>Las 7 lecciones + circuito (43 pasos) y el catálogo de 7 infracciones están desacoplados del código y
+                la UI.</p>
             </div>
             <div class="pillar">
               <strong>Escenas aditivas y tráfico determinista</strong>
-              <p>Cada lección carga de forma aditiva sobre <code style="color:#bfdbfe">City_Master</code> (50 semáforos). Vehículos y peatones siguen <strong>Unity Splines</strong> predecibles.</p>
+              <p>Cada lección carga de forma aditiva sobre <code style="color:#bfdbfe">City_Master</code> (50
+                semáforos). Vehículos y peatones siguen <strong>Unity Splines</strong> predecibles.</p>
             </div>
             <div class="pillar">
               <strong>Física cinemática-híbrida y tracking de sesión</strong>
-              <p>Rigidbody con box collider (tope 60 km/h) para mapa llano + calibración de pose de cabeza persistente entre escenas.</p>
+              <p>Rigidbody con box collider (tope 60 km/h) para mapa llano + calibración de pose de cabeza persistente
+                entre escenas.</p>
             </div>
           </div>
         </div>
@@ -2693,25 +2938,30 @@
         <div class="extra-split">
           <div class="diagram-frame" data-zoom="/assets/cap3-F2-gantt.png" title="Clic para ampliar">
             <img src="/assets/cap3-F2-gantt.png" alt="Plan contra real por sprint" />
-            <span class="diagram-caption">Figura 1 · Cronograma planificado vs. real por sprint (clic para ampliar)</span>
+            <span class="diagram-caption">Figura 1 · Cronograma planificado vs. real por sprint (clic para
+              ampliar)</span>
           </div>
 
           <div class="pillar-list">
             <div class="pillar">
               <strong>Metodología Scrumban y esfuerzo cumplido</strong>
-              <p>4 sprints del 2 de septiembre al 25 de noviembre de 2026 (12 semanas reales vs. 11,5 planificadas), cumpliendo las <strong>345 horas</strong> estimadas.</p>
+              <p>4 sprints del 2 de septiembre al 25 de noviembre de 2026 (12 semanas reales vs. 11,5 planificadas),
+                cumpliendo las <strong>345 horas</strong> estimadas.</p>
             </div>
             <div class="pillar">
               <strong>Evidencia de ejecución en GitHub</strong>
-              <p><strong>56 / 60</strong> ítems cerrados en GitHub Projects · <strong>566 commits</strong> · <strong>54 PRs</strong> integrados · <strong>41 / 41</strong> tests NUnit en verde en CI.</p>
+              <p><strong>56 / 60</strong> ítems cerrados en GitHub Projects · <strong>566 commits</strong> · <strong>54
+                  PRs</strong> integrados · <strong>41 / 41</strong> tests NUnit en verde en CI.</p>
             </div>
             <div class="pillar">
               <strong>Cobertura de historias de usuario (Backlog V3)</strong>
-              <p><strong>34 / 44</strong> historias completas o con cambio de alcance justificado (<strong>77 %</strong>) y <strong>39 / 44</strong> con código activo (<strong>89 %</strong>).</p>
+              <p><strong>34 / 44</strong> historias completas o con cambio de alcance justificado (<strong>77
+                  %</strong>) y <strong>39 / 44</strong> con código activo (<strong>89 %</strong>).</p>
             </div>
             <div class="pillar">
               <strong>Objetivo de plataforma superado</strong>
-              <p>Evolucionamos de PCVR con cable a una build <strong>100 % standalone</strong> autónoma en Meta Quest sin PC ni periféricos externos.</p>
+              <p>Evolucionamos de PCVR con cable a una build <strong>100 % standalone</strong> autónoma en Meta Quest
+                sin PC ni periféricos externos.</p>
             </div>
           </div>
         </div>
@@ -2737,19 +2987,23 @@
           <div class="pillar-list">
             <div class="pillar">
               <strong>Propuesta SaaS para autoescuelas y flotas</strong>
-              <p>Abono mensual de <strong>USD 40–60 / visor</strong> (modelo base USD 50) + contratos anuales de flotas corporativas (USD 3.000/año), desplegado por MDM.</p>
+              <p>Abono mensual de <strong>USD 40–60 / visor</strong> (modelo base USD 50) + contratos anuales de flotas
+                corporativas (USD 3.000/año), desplegado por MDM.</p>
             </div>
             <div class="pillar">
               <strong>Escenario optimista (10 → 35 → 75 visores)</strong>
-              <p>Con <em>sweat equity</em> (USD 6.210 = 345 hs): <strong>VAN USD 58.540</strong> (15 %) · <strong>TIR 199,4 %</strong> · repago en <strong>~13,7 meses</strong>.</p>
+              <p>Con <em>sweat equity</em> (USD 6.210 = 345 hs): <strong>VAN USD 58.540</strong> (15 %) · <strong>TIR
+                  199,4 %</strong> · repago en <strong>~13,7 meses</strong>.</p>
             </div>
             <div class="pillar">
               <strong>Escenario pesimista (3 → 8 → 15 visores)</strong>
-              <p>Recupera nominalmente en <strong>2,79 años</strong> (TIR 7,7 %, VAN USD −1.221 con <em>sweat equity</em>; <strong>VAN USD 9.921</strong> sin monetizar horas iniciales).</p>
+              <p>Recupera nominalmente en <strong>2,79 años</strong> (TIR 7,7 %, VAN USD −1.221 con <em>sweat
+                  equity</em>; <strong>VAN USD 9.921</strong> sin monetizar horas iniciales).</p>
             </div>
             <div class="pillar">
               <strong>Próximos hitos comerciales</strong>
-              <p>Panel web de telemetría para instructores, reportes de faltas en PDF, modo kiosco, descargo legal al inicio y registro de marca.</p>
+              <p>Panel web de telemetría para instructores, reportes de faltas en PDF, modo kiosco, descargo legal al
+                inicio y registro de marca.</p>
             </div>
           </div>
         </div>
@@ -2767,7 +3021,8 @@
   <div class="hud-bar">
     <span id="slideCounter" class="hud-pill">1 / 18</span>
     <span id="videosPill" class="hud-pill">Videos: 0/7</span>
-    <button id="btnOpenSetup" class="hud-btn secondary" title="Control remoto y estado de videos (S)">Config (S)</button>
+    <button id="btnOpenSetup" class="hud-btn secondary" title="Control remoto y estado de videos (S)">Config
+      (S)</button>
     <button id="btnFullscreen" class="hud-btn secondary" title="Pantalla completa (F)">Pantalla completa</button>
   </div>
 
@@ -2775,7 +3030,8 @@
   <div id="setupModal" class="setup-modal">
     <div class="setup-box">
       <h3>Control Remoto y Estado de Videos</h3>
-      <p>Los videos se cargan automáticamente desde <code>assets/videos/</code> y arrancan cuando aparece su paso. Hacé clic sobre cualquier video cargado para ampliarlo.</p>
+      <p>Los videos se cargan automáticamente desde <code>assets/videos/</code> y arrancan cuando aparece su paso. Hacé
+        clic sobre cualquier video cargado para ampliarlo.</p>
 
       <div class="setup-section">
         <strong>1. Videos de las diapositivas 01, 02 y 03</strong>
@@ -2851,7 +3107,7 @@
         lightboxVideo.muted = false;
         lightboxVideo.play().catch(() => {
           lightboxVideo.muted = true;
-          lightboxVideo.play().catch(() => {});
+          lightboxVideo.play().catch(() => { });
         });
       });
     });
@@ -2865,11 +3121,11 @@
           const stepParent = video.closest('[data-step]');
           const visible = isActive && (!stepParent || stepParent.classList.contains('shown'));
           if (visible) {
-            if (video.paused) video.play().catch(() => {});
+            if (video.paused) video.play().catch(() => { });
           } else {
             if (!video.paused) video.pause();
             if (!isActive) {
-              try { video.currentTime = 0; } catch {}
+              try { video.currentTime = 0; } catch { }
             }
           }
         });
@@ -2927,7 +3183,7 @@
         const data = JSON.parse(e.data);
         if (typeof data.slide === 'number') renderSlide(data.slide, data.step || 0);
       };
-    } catch {}
+    } catch { }
 
     // Cargar URL del control remoto
     fetch('/info')
@@ -2952,8 +3208,8 @@
     }
 
     function toggleFullscreen() {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
-      else document.exitFullscreen().catch(() => {});
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => { });
+      else document.exitFullscreen().catch(() => { });
     }
 
     function closeLightbox() {
@@ -3009,4 +3265,5 @@
     renderSlide(0, 0);
   </script>
 </body>
+
 </html>
