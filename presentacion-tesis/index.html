@@ -840,8 +840,9 @@
 
     .video-frame.hero {
       aspect-ratio: 16 / 9;
-      height: 100%;
-      min-height: 46vh;
+      width: min(100%, calc(68vh * 16 / 9));
+      height: auto;
+      margin: 0 auto;
     }
 
     .video-frame.has-video {
@@ -928,12 +929,12 @@
 
     .video-frame.has-video:hover .video-zoom-hint { opacity: 1; }
 
-    /* Circuito integrador: video protagonista + columna derecha de 3 bloques */
+    /* Circuito integrador: video protagonista 16:9 centrado */
     .circuit-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 1.8vw;
-      align-items: stretch;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
     }
 
     .circuit-stage {
@@ -942,6 +943,8 @@
       transition: opacity 0.55s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
+      align-items: center;
+      width: 100%;
     }
 
     .circuit-side {
@@ -2060,17 +2063,14 @@
           <div class="crash-card" data-step="1">
             <div class="crash-card-num">4.060</div>
             <div class="crash-card-label">víctimas fatales en 2025</div>
-            <div class="crash-card-sub">3.255 siniestros · +11 por día (ANSV)</div>
           </div>
           <div class="crash-card red" data-step="2">
             <div class="crash-card-num">43%</div>
             <div class="crash-card-label">tenía entre 15 y 34 años</div>
-            <div class="crash-card-sub">La franja en la que se empieza a manejar</div>
           </div>
           <div class="crash-card amber" data-step="3">
             <div class="crash-card-num">0 hs</div>
             <div class="crash-card-label">de práctica exigida por ley</div>
-            <div class="crash-card-sub">Ley Nacional de Tránsito 24.449, art. 14</div>
           </div>
         </div>
       </div>
@@ -2187,9 +2187,7 @@
           <div class="deep-row">
             <div class="video-col" data-step="1">
               <div class="video-col-head">
-                <div class="deep-tag">Lección 1</div>
-                <h3>El volante y los espejos</h3>
-                <p class="video-col-sub">Postura en el asiento, giro bi-manual de 450° y regulación de espejos.</p>
+                <h3>El volante</h3>
               </div>
               <div class="video-frame" data-video-name="habitaculo-volante.mp4">
                 <video class="clip-video" muted loop playsinline preload="metadata">
@@ -2207,9 +2205,7 @@
 
             <div class="video-col" data-step="2">
               <div class="video-col-head">
-                <div class="deep-tag">Lección 2</div>
-                <h3>La palanca y arranque</h3>
-                <p class="video-col-sub">Freno de pie, botón de encendido, freno de mano y selector P-R-N-D.</p>
+                <h3>La palanca</h3>
               </div>
               <div class="video-frame" data-video-name="habitaculo-palanca.mp4">
                 <video class="clip-video" muted loop playsinline preload="metadata">
@@ -2227,9 +2223,7 @@
 
             <div class="video-col" data-step="3">
               <div class="video-col-head">
-                <div class="deep-tag">Lección 3</div>
-                <h3>El guiño y las luces</h3>
-                <p class="video-col-sub">Guiños direccionales, balizas y perilla de posición, bajas y altas.</p>
+                <h3>El guiño</h3>
               </div>
               <div class="video-frame" data-video-name="habitaculo-luces.mp4">
                 <video class="clip-video" muted loop playsinline preload="metadata">
@@ -2254,9 +2248,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 7: 02 LAS LECCIONES — 3 COLUMNAS CON VIDEOS (5 PASOS)
+         DIAPO 7: 02 LAS LECCIONES — 2 COLUMNAS CON VIDEOS (4 PASOS)
          ============================================================ -->
-    <section class="slide slide-deep amber" data-slide="7" data-steps="5">
+    <section class="slide slide-deep amber" data-slide="7" data-steps="4">
       <div class="slide-content">
         <div class="deep-head">
           <span class="deep-num">02</span>
@@ -2264,52 +2258,10 @@
         </div>
 
         <div class="deep-body">
-          <div class="deep-row">
+          <div class="deep-row" style="--cols: 2;">
             <div class="video-col" data-step="1">
               <div class="video-col-head">
-                <div class="deep-tag">Lecciones 4 y 5</div>
-                <h3>Dinámica y slalom</h3>
-                <p class="video-col-sub">Acelerar, frenar progresivo, reversa y zigzag por corredor de conos.</p>
-              </div>
-              <div class="video-frame" data-video-name="lecciones-slalom.mp4">
-                <video class="clip-video" muted loop playsinline preload="metadata">
-                  <source src="/assets/videos/lecciones-slalom.mp4" type="video/mp4" />
-                  <source src="/assets/videos/lecciones-slalom.webm" type="video/webm" />
-                </video>
-                <div class="video-placeholder">
-                  <div class="video-play-icon">▶</div>
-                  <div class="video-placeholder-title">Video · Dinámica y slalom</div>
-                  <div class="video-file-chip">assets/videos/lecciones-slalom.mp4</div>
-                </div>
-                <span class="video-zoom-hint">Clic para ampliar</span>
-              </div>
-            </div>
-
-            <div class="video-col" data-step="2">
-              <div class="video-col-head">
-                <div class="deep-tag">Lección 6</div>
-                <h3>Giros e intersecciones</h3>
-                <p class="video-col-sub">Guiño a 20 m, respeto de semáforo en rojo y giro sin invadir carril.</p>
-              </div>
-              <div class="video-frame" data-video-name="lecciones-giros.mp4">
-                <video class="clip-video" muted loop playsinline preload="metadata">
-                  <source src="/assets/videos/lecciones-giros.mp4" type="video/mp4" />
-                  <source src="/assets/videos/lecciones-giros.webm" type="video/webm" />
-                </video>
-                <div class="video-placeholder">
-                  <div class="video-play-icon">▶</div>
-                  <div class="video-placeholder-title">Video · Giros e intersecciones</div>
-                  <div class="video-file-chip">assets/videos/lecciones-giros.mp4</div>
-                </div>
-                <span class="video-zoom-hint">Clic para ampliar</span>
-              </div>
-            </div>
-
-            <div class="video-col" data-step="3">
-              <div class="video-col-head">
-                <div class="deep-tag">Lección 7</div>
                 <h3>Estacionamiento</h3>
-                <p class="video-col-sub">Las tres maniobras clave: 45°, 90° de culata y en paralelo, sin riesgo.</p>
               </div>
               <div class="video-frame" data-video-name="lecciones-estacionamiento.mp4">
                 <video class="clip-video" muted loop playsinline preload="metadata">
@@ -2324,9 +2276,27 @@
                 <span class="video-zoom-hint">Clic para ampliar</span>
               </div>
             </div>
+
+            <div class="video-col" data-step="2">
+              <div class="video-col-head">
+                <h3>Slalom</h3>
+              </div>
+              <div class="video-frame" data-video-name="lecciones-slalom.mp4">
+                <video class="clip-video" muted loop playsinline preload="metadata">
+                  <source src="/assets/videos/lecciones-slalom.mp4" type="video/mp4" />
+                  <source src="/assets/videos/lecciones-slalom.webm" type="video/webm" />
+                </video>
+                <div class="video-placeholder">
+                  <div class="video-play-icon">▶</div>
+                  <div class="video-placeholder-title">Video · Slalom</div>
+                  <div class="video-file-chip">assets/videos/lecciones-slalom.mp4</div>
+                </div>
+                <span class="video-zoom-hint">Clic para ampliar</span>
+              </div>
+            </div>
           </div>
 
-          <div class="deep-band" data-step="4">
+          <div class="deep-band" data-step="3">
             Pasos cortos · un panel que guía · el elemento a usar se <strong>resalta</strong> · cada paso se detecta solo
           </div>
         </div>
@@ -2336,7 +2306,7 @@
     <!-- ============================================================
          DIAPO 8: 03 CIRCUITO INTEGRADOR — VIDEO PROTAGONISTA (5 PASOS)
          ============================================================ -->
-    <section class="slide slide-deep green" data-slide="8" data-steps="5">
+    <section class="slide slide-deep green" data-slide="8" data-steps="2">
       <div class="slide-content">
         <div class="deep-head">
           <span class="deep-num">03</span>
@@ -2359,28 +2329,6 @@
                 <span class="video-zoom-hint">Clic para pantalla completa</span>
               </div>
             </div>
-
-            <div class="circuit-side">
-              <div class="deep-tile" data-step="1">
-                <div class="deep-tag">Sin paso a paso</div>
-                <h3>Recorrido guiado por GPS</h3>
-                <p>Pantalla en la consola central hasta estacionar en el destino.</p>
-              </div>
-              <div class="deep-tile" data-step="2">
-                <div class="deep-tag">Todo junto</div>
-                <h3>Normas integradas</h3>
-                <p>Semáforos, guiño en cada giro, luces bajas, velocidad máxima y carril.</p>
-              </div>
-              <div class="deep-tile" data-step="3">
-                <div class="deep-tag">Ciudad viva</div>
-                <h3>Una calle con otros</h3>
-                <p>Autos que circulan y frenan, peatones que cruzan y sonido ambiente por zona.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="deep-band" data-step="4">
-            En el recorrido, un <strong>peatón cruza</strong> la calle: hay que reaccionar a tiempo.
           </div>
         </div>
       </div>
@@ -2450,7 +2398,7 @@
         <div class="test-body">
           <div class="test-stats">
             <div class="test-stat" data-step="1">
-              <div class="test-stat-num">16</div>
+              <div class="test-stat-num">19</div>
               <div class="test-stat-label">personas probaron el simulador</div>
             </div>
             <div class="test-stat" data-step="1" style="--d: 120ms;">
@@ -2464,11 +2412,11 @@
           </div>
 
           <div class="test-fixes" data-step="2">
-            <div class="test-fixes-tag">Dónde se trababan<br />→ qué ajustamos</div>
+            <div class="test-fixes-tag">Qué ajustamos</div>
             <div class="test-fixes-list">
               <span>Interacción con el habitáculo</span>
               <span>Lección de slalom y refuerzo</span>
-              <span>Pasos más claros (10/17 a código)</span>
+              <span>Pasos más claros</span>
             </div>
           </div>
         </div>
@@ -2477,7 +2425,6 @@
       <div class="chal-focus" data-step="3">
         <div class="chal-focus-text">
           Practicar sin el miedo de romper el auto de su padre.
-          <span class="focus-sub">Lo que más destacó un participante adolescente (16 años)</span>
         </div>
       </div>
     </section>
@@ -2617,14 +2564,14 @@
               <div class="lim-item">Que enseñe a manejar: no medimos el manejo real posterior</div>
               <div class="lim-item">Reglas sin revisión de un instructor ni de una autoridad de tránsito</div>
               <div class="lim-item">Siete tipos de infracciones, no toda la ley</div>
-              <div class="lim-item">Un gatillo no es un pedal, y los botones de los mandos se confunden</div>
+              <div class="lim-item">Un gatillo no es un pedal</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="chal-focus" data-step="3">
-        <div class="chal-focus-text">No reemplaza a la autoescuela: es un primer acercamiento, previo a subirse al auto.</div>
+        <div class="chal-focus-text">No reemplaza a la autoescuela: es un primer acercamiento previo a subirse al auto.</div>
       </div>
     </section>
 
@@ -2640,10 +2587,9 @@
             <div class="future-node">1</div>
             <div class="future-card">
               <div class="future-tag">Validar</div>
-              <div class="future-sub">Medir lo que hoy no podemos afirmar</div>
               <ul>
-                <li>Instructores que revisen las reglas</li>
-                <li>Comparar a quienes practicaron con quienes no</li>
+                <li>Revisión con instructores</li>
+                <li>Pruebas en manejo real</li>
               </ul>
             </div>
           </div>
@@ -2651,11 +2597,10 @@
             <div class="future-node">2</div>
             <div class="future-card">
               <div class="future-tag">Ampliar</div>
-              <div class="future-sub">Más simulador, mismo visor</div>
               <ul>
-                <li>Más lecciones, circuitos y señales</li>
-                <li>Guardar el progreso entre sesiones</li>
-                <li>Pedalera como accesorio opcional</li>
+                <li>Más lecciones y circuitos</li>
+                <li>Progreso guardado</li>
+                <li>Pedalera opcional</li>
               </ul>
             </div>
           </div>
@@ -2663,11 +2608,10 @@
             <div class="future-node">3</div>
             <div class="future-card">
               <div class="future-tag">Llegar a más</div>
-              <div class="future-sub">Del aprendiz a quien ya maneja</div>
               <ul>
-                <li>Tiendas digitales: Meta y Steam</li>
-                <li>Autoescuelas: llegar a la primera clase conociendo el auto</li>
-                <li>Empresas: capacitar y revalidar licencias</li>
+                <li>Tiendas (Meta y Steam)</li>
+                <li>Autoescuelas</li>
+                <li>Capacitación a empresas</li>
               </ul>
             </div>
           </div>
@@ -2713,7 +2657,7 @@
       </div>
 
       <div class="chal-focus" data-step="3">
-        <div class="chal-focus-text">Ojalá que, para muchos más, el primer volante sea este.</div>
+        <div class="chal-focus-text">Esperamos que, para muchos más, este sea su Primer Volante.</div>
       </div>
     </section>
 

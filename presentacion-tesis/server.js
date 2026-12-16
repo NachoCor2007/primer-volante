@@ -38,8 +38,8 @@ const SLIDE_STEPS = [
   4, // 4: Otros simuladores
   5, // 5: Que nos planteamos hacer
   5, // 6: 01 Habitaculo (3 videos + banda)
-  5, // 7: 02 Lecciones (3 videos + banda)
-  5, // 8: 03 Circuito integrador (video + 3 cards + banda)
+  4, // 7: 02 Lecciones (2 videos + banda)
+  2, // 8: 03 Circuito integrador (solo video)
   5, // 9: 04 Infracciones
   4, // 10: User testing (titulo + stats + fixes + cita)
   8, // 11: Desafios
@@ -98,17 +98,13 @@ const SPEAKER_CUES = [
   ],
   [
     '02 · Las lecciones: con el habitáculo conocido, las siguientes 4 lecciones ponen el auto en movimiento.',
-    'Dinámica y slalom (Lecciones 4 y 5): acelerar, frenar, reversa y zigzag por un corredor de obstáculos.',
-    'Giros e intersecciones (Lección 6): guiño con anticipación, semáforo en rojo y giro respetando el carril.',
-    'Estacionamiento (Lección 7): 45°, 90° de culata y en paralelo — la maniobra más difícil en la vida real, repetible sin riesgo.',
+    'Estacionamiento: 45°, 90° de culata y en paralelo — la maniobra más difícil en la vida real, repetible sin riesgo.',
+    'Slalom: acelerar, frenar, reversa y zigzag por un corredor de obstáculos para practicar el movimiento del vehículo.',
     'Cada lección en pasos cortos: un panel guía, resalta el elemento a usar y el sistema detecta solo cuándo se completó.'
   ],
   [
     '03 · Circuito integrador: las lecciones enseñan cada habilidad por separado; en la calle hay que aplicarlas todas juntas.',
-    'Un recorrido por la ciudad guiado por el GPS del tablero. Ya no hay paso a paso.',
-    'Respetar semáforos, señalizar cada giro, mantener luces bajas, velocidad máxima y circular por su carril.',
-    'Ciudad viva: otros autos que circulan y frenan, peatones que cruzan y sonido ambiente que cambia según la zona.',
-    'En el recorrido un peatón cruza la calle: hay que reaccionar a tiempo.'
+    'Recorrido por la ciudad guiado por GPS: semáforos, guiño, luces bajas, velocidad máxima, otros autos, peatones y sonido ambiente por zona.'
   ],
   [
     '04 · Registro de infracciones: ante este grado de libertad, integramos un sistema que avisa cuando se incumple una regla.',
@@ -119,7 +115,7 @@ const SPEAKER_CUES = [
   ],
   [
     'User testing: nada de esto lo diseñamos solos.',
-    '16 personas de 16 a 27 años: algunos manejaban, otros nunca, y el 81 % (13 de 16) nunca se había puesto un visor VR. Cero incidentes de cinetosis. Probado en Quest 3S y Quest 2.',
+    '19 personas de 16 a 27 años: algunos manejaban, otros nunca, y la mayoría nunca se había puesto un visor VR. Cero incidentes de cinetosis. Probado en Quest 3S y Quest 2.',
     'En las versiones tempranas se trabaron bastante: trabajamos la interacción con el interior del auto, sumamos la lección de slalom y aclaramos los pasos (10/17 hallazgos llevados a código).',
     'Un adolescente de 16 años nos dijo que le gustó porque podía practicar sin usar el auto de su padre, con el miedo de romperlo. Es el miedo del principio, dicho por alguien que está por empezar a manejar.'
   ],
@@ -163,7 +159,7 @@ const SPEAKER_CUES = [
     'Empezamos con una pregunta: a qué edad sacaron la licencia. Para muchos se demora por miedo, y no es un miedo infundado.',
     'Mi Primer Volante es nuestra respuesta: conoce el auto, practica cada habilidad en lecciones cortas, la aplica en la ciudad y se equivoca donde no cuesta nada.',
     'Solo un visor VR, reglas de la ley de tránsito argentina. No reemplaza a la autoescuela, pero la primera práctica puede ser en un entorno seguro.',
-    'Un adolescente nos dijo que podía practicar sin miedo a romper el auto de su padre. Ojalá que, para muchos más, el primer volante sea este. Muchas gracias.'
+    'Un adolescente nos dijo que podía practicar sin miedo a romper el auto de su padre. Esperamos que, para muchos más, este sea su Primer Volante. Muchas gracias.'
   ],
   'Cierre: alumnos, director y profesora. Espacio de preguntas. Extras: tecla A (Arquitectura), P (Plan de Trabajo), N (Modelo de Negocio) o desde el control remoto.',
   'Anexo técnico: Unity 6 + OpenXR standalone, ScriptableObjects, Splines y física cinemática-híbrida.',
