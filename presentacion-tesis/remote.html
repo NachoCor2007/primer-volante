@@ -19,7 +19,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      height: 100%;
+      min-height: 100%;
       background: var(--bg);
       color: var(--text);
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -29,7 +29,7 @@
     .app {
       display: flex;
       flex-direction: column;
-      height: 100dvh;
+      min-height: 100dvh;
       padding: 14px;
       gap: 11px;
     }
@@ -50,7 +50,7 @@
     }
 
     .current-title {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
       line-height: 1.25;
     }
@@ -69,7 +69,7 @@
 
     .btn-next {
       flex: 1;
-      min-height: 110px;
+      min-height: 108px;
       border: none;
       border-radius: 20px;
       background: linear-gradient(160deg, #2563eb, #1d4ed8);
@@ -89,7 +89,7 @@
     .btn-next:active { transform: scale(0.98); opacity: 0.92; }
 
     .btn-next span.hint {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 500;
       opacity: 0.88;
       padding: 0 10px;
@@ -97,12 +97,12 @@
     }
 
     .btn-prev {
-      height: 62px;
+      height: 58px;
       border: 1px solid var(--border);
       border-radius: 16px;
       background: var(--surface);
       color: var(--text);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -121,28 +121,31 @@
 
     .quick-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
     }
 
     .quick-row.extras {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .quick-btn {
-      height: 46px;
+      height: 42px;
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: 10px;
       background: var(--surface);
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       padding: 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .quick-btn.extra {
-      border-color: rgba(245, 158, 11, 0.3);
+      border-color: rgba(245, 158, 11, 0.35);
       color: #fcd34d;
     }
 
@@ -157,7 +160,7 @@
   <div class="app">
     <div class="header">
       <div id="connStatus" class="status">Conectando...</div>
-      <div id="currentTitle" class="current-title">1. Apertura</div>
+      <div id="currentTitle" class="current-title">1. Portada</div>
       <div id="speakerCue" class="speaker-cue">Cargando guía del presentador...</div>
     </div>
 
@@ -170,29 +173,31 @@
 
     <div class="quick-label">Presentación principal</div>
     <div class="quick-row">
-      <button class="quick-btn" data-goto="0">1 · Apertura</button>
-      <button class="quick-btn" data-goto="1">2 · Miedo</button>
-      <button class="quick-btn" data-goto="2">3 · Siniestralidad</button>
-      <button class="quick-btn" data-goto="3">4 · Propuesta</button>
+      <button class="quick-btn" data-goto="0">1 · Portada</button>
+      <button class="quick-btn" data-goto="1">2 · Apertura</button>
+      <button class="quick-btn" data-goto="2">3 · Miedo</button>
+      <button class="quick-btn" data-goto="3">4 · Siniestros</button>
       <button class="quick-btn" data-goto="4">5 · Mercado</button>
-      <button class="quick-btn" data-goto="5">6 · Habitáculo</button>
-      <button class="quick-btn" data-goto="6">7 · Lecciones</button>
-      <button class="quick-btn" data-goto="7">8 · Circuito</button>
-      <button class="quick-btn" data-goto="8">9 · Infracciones</button>
-      <button class="quick-btn" data-goto="9">10 · Testing</button>
-      <button class="quick-btn" data-goto="10">11 · Limitaciones</button>
+      <button class="quick-btn" data-goto="5">6 · Propuesta</button>
+      <button class="quick-btn" data-goto="6">7 · Habitáculo</button>
+      <button class="quick-btn" data-goto="7">8 · Lecciones</button>
+      <button class="quick-btn" data-goto="8">9 · Circuito</button>
+      <button class="quick-btn" data-goto="9">10 · Faltas</button>
+      <button class="quick-btn" data-goto="10">11 · Testing</button>
       <button class="quick-btn" data-goto="11">12 · Desafíos</button>
       <button class="quick-btn" data-goto="12">13 · Código</button>
       <button class="quick-btn" data-goto="13">14 · IA</button>
-      <button class="quick-btn" data-goto="14">15 · Futuro</button>
-      <button class="quick-btn" data-goto="15">16 · Conclusión</button>
-      <button class="quick-btn" data-goto="16">17 · Gracias</button>
+      <button class="quick-btn" data-goto="14">15 · Límites</button>
+      <button class="quick-btn" data-goto="15">16 · Futuro</button>
+      <button class="quick-btn" data-goto="16">17 · Conclusión</button>
+      <button class="quick-btn" data-goto="17">18 · Gracias</button>
     </div>
 
     <div class="quick-label">Extras (Preguntas del jurado)</div>
     <div class="quick-row extras">
-      <button class="quick-btn extra" data-goto="17">18 · Arquitectura</button>
-      <button class="quick-btn extra" data-goto="18">19 · Plan de Trabajo</button>
+      <button class="quick-btn extra" data-goto="18">A · Arquitectura</button>
+      <button class="quick-btn extra" data-goto="19">P · Plan</button>
+      <button class="quick-btn extra" data-goto="20">N · Negocio</button>
     </div>
   </div>
 
