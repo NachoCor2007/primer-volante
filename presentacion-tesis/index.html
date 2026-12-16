@@ -6,7 +6,7 @@
   <title>Mi Primer Volante — Defensa de Trabajo de Grado</title>
   <style>
     :root {
-      --bg: #070b16;
+      --bg: #1c263b;
       --surface: #11182b;
       --surface-2: #19233d;
       --accent: #3b82f6;
@@ -143,18 +143,12 @@
        PORTADA Y CIERRE
        ============================================================ */
     .slide-cover {
-      background:
-        radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.2), transparent 55%),
-        radial-gradient(circle at 85% 82%, rgba(16, 185, 129, 0.14), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       text-align: center;
     }
 
     .slide-end {
-      background:
-        radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.2), transparent 55%),
-        radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.14), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       text-align: center;
     }
 
@@ -217,10 +211,7 @@
        SLIDES APERTURA & EL MIEDO (POR PASOS)
        ============================================================ */
     .slide-hook {
-      background:
-        radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.12), transparent 55%),
-        radial-gradient(circle at 15% 85%, rgba(59, 130, 246, 0.12), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       overflow: hidden;
     }
 
@@ -242,7 +233,7 @@
       white-space: nowrap;
       padding: 1.1rem 1.7rem;
       border-radius: 22px;
-      background: linear-gradient(160deg, rgba(245, 158, 11, 0.16), rgba(17, 24, 43, 0.95));
+      background: color-mix(in srgb, rgb(245, 158, 11) 18%, var(--surface));
       border: 1px solid rgba(245, 158, 11, 0.45);
       font-size: clamp(1.3rem, 2.1vw, 2rem);
       font-weight: 700;
@@ -329,7 +320,7 @@
       width: min(58vw, 980px);
       padding: 2rem 2.4rem;
       border-radius: 24px;
-      background: linear-gradient(160deg, rgba(245, 158, 11, 0.14), rgba(17, 24, 43, 0.96));
+      background: color-mix(in srgb, rgb(245, 158, 11) 18%, var(--surface));
       border: 1px solid rgba(245, 158, 11, 0.45);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
       font-size: clamp(1.6rem, 2.8vw, 2.6rem);
@@ -359,7 +350,7 @@
       width: min(26vw, 420px);
       padding: 2.2rem 2rem;
       border-radius: 24px;
-      background: linear-gradient(160deg, rgba(59, 130, 246, 0.16), rgba(17, 24, 43, 0.96));
+      background: color-mix(in srgb, rgb(59, 130, 246) 18%, var(--surface));
       border: 1px solid rgba(96, 165, 250, 0.4);
       text-align: center;
       opacity: 0;
@@ -388,7 +379,7 @@
     }
 
     .hook-stat.red {
-      background: linear-gradient(160deg, rgba(248, 113, 113, 0.16), rgba(17, 24, 43, 0.96));
+      background: color-mix(in srgb, rgb(248, 113, 113) 18%, var(--surface));
       border-color: rgba(248, 113, 113, 0.42);
     }
 
@@ -413,7 +404,7 @@
     .hook-stat.hook-stat-focus {
       width: min(34vw, 560px);
       padding: 2.8rem 2.4rem;
-      background: linear-gradient(160deg, rgba(245, 158, 11, 0.2), rgba(17, 24, 43, 0.97));
+      background: color-mix(in srgb, rgb(245, 158, 11) 20%, var(--surface));
       border-color: rgba(245, 158, 11, 0.55);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
       transition-delay: 0.1s;
@@ -433,10 +424,7 @@
        SLIDE SINIESTRALIDAD
        ============================================================ */
     .slide-stats {
-      background:
-        radial-gradient(circle at 85% 15%, rgba(248, 113, 113, 0.12), transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(59, 130, 246, 0.12), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       justify-content: flex-start;
       padding-top: 7vh;
     }
@@ -465,7 +453,7 @@
       gap: 1.1rem;
       padding: 2rem;
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 70%);
+      background: color-mix(in srgb, rgb(var(--c)) 18%, var(--surface));
       border: 1px solid rgba(var(--c), 0.42);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
       text-align: center;
@@ -508,10 +496,7 @@
        SLIDE OTROS SIMULADORES
        ============================================================ */
     .slide-market {
-      background:
-        radial-gradient(circle at 15% 20%, rgba(148, 163, 184, 0.10), transparent 45%),
-        radial-gradient(circle at 50% 95%, rgba(52, 211, 153, 0.14), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       justify-content: flex-start;
       padding-top: 7vh;
     }
@@ -534,7 +519,7 @@
       gap: 3vh;
       padding: 3rem 2.6rem;
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(148, 163, 184, 0.10), rgba(17, 24, 43, 0.96) 70%);
+      background: color-mix(in srgb, rgb(148, 163, 184) 12%, var(--surface));
       border: 1px solid rgba(148, 163, 184, 0.28);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
       opacity: 0;
@@ -591,7 +576,7 @@
       margin-bottom: auto;
       padding: 2.2rem 2.4rem;
       border-radius: 24px;
-      background: linear-gradient(160deg, rgba(52, 211, 153, 0.18), rgba(17, 24, 43, 0.96));
+      background: color-mix(in srgb, rgb(52, 211, 153) 18%, var(--surface));
       border: 1px solid rgba(52, 211, 153, 0.5);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
       opacity: 0;
@@ -612,10 +597,7 @@
        SLIDE PROPUESTA: 4 CARACTERISTICAS
        ============================================================ */
     .slide-plan {
-      background:
-        radial-gradient(circle at 15% 18%, rgba(59, 130, 246, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.12), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       justify-content: flex-start;
       padding-top: 7vh;
     }
@@ -642,7 +624,7 @@
       justify-content: space-between;
       padding: 2.4rem 1.8rem 2.2rem;
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 62%);
+      background: color-mix(in srgb, rgb(var(--c)) 18%, var(--surface));
       border: 1px solid rgba(var(--c), 0.42);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
       opacity: 0;
@@ -691,10 +673,7 @@
        ============================================================ */
     .slide-deep {
       --c: 96, 165, 250;
-      background:
-        radial-gradient(circle at 12% 15%, rgba(var(--c), 0.14), transparent 45%),
-        radial-gradient(circle at 88% 88%, rgba(var(--c), 0.08), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       justify-content: flex-start;
       padding-top: 6.5vh;
       overflow: hidden;
@@ -738,7 +717,7 @@
     .deep-tile {
       padding: 1.85rem 1.7rem;
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 62%);
+      background: color-mix(in srgb, rgb(var(--c)) 18%, var(--surface));
       border: 1px solid rgba(var(--c), 0.42);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
       opacity: 0;
@@ -830,7 +809,7 @@
       aspect-ratio: 16 / 10;
       border-radius: 22px;
       overflow: hidden;
-      background: linear-gradient(160deg, rgba(var(--c), 0.16), rgba(11, 17, 32, 0.98) 65%);
+      background: color-mix(in srgb, rgb(var(--c)) 16%, #0b1120);
       border: 1.5px solid rgba(var(--c), 0.45);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
       display: flex;
@@ -1047,10 +1026,7 @@
        ============================================================ */
     .slide-test {
       --c: 34, 211, 238;
-      background:
-        radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.13), transparent 45%),
-        radial-gradient(circle at 12% 88%, rgba(59, 130, 246, 0.12), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       justify-content: flex-start;
       padding-top: 7vh;
       overflow: hidden;
@@ -1077,7 +1053,7 @@
       padding: 2.6rem 1.8rem;
       border-radius: 24px;
       text-align: center;
-      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 70%);
+      background: color-mix(in srgb, rgb(var(--c)) 18%, var(--surface));
       border: 1px solid rgba(var(--c), 0.42);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
       opacity: 0;
@@ -1161,10 +1137,7 @@
        SLIDE DESAFIOS: TORTA ROJA -> VERDE
        ============================================================ */
     .slide-chal {
-      background:
-        radial-gradient(circle at 25% 60%, rgba(248, 113, 113, 0.12), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(52, 211, 153, 0.10), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       justify-content: flex-start;
       padding-top: 7vh;
       overflow: hidden;
@@ -1340,7 +1313,7 @@
       padding: 3.2rem 2.2rem;
       text-align: center;
       border-radius: 22px;
-      background: linear-gradient(160deg, rgba(167, 139, 250, 0.14), rgba(17, 24, 43, 0.96));
+      background: color-mix(in srgb, rgb(167, 139, 250) 18%, var(--surface));
       border: 1px solid rgba(167, 139, 250, 0.4);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
       opacity: 0;
@@ -1363,10 +1336,7 @@
        SLIDE DESARROLLO ASISTIDO POR IA
        ============================================================ */
     .slide-ia {
-      background:
-        radial-gradient(circle at 18% 20%, rgba(139, 92, 246, 0.18), transparent 48%),
-        radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.15), transparent 45%),
-        var(--bg);
+      background: var(--bg);
     }
 
     .slide-ai {
@@ -1441,7 +1411,7 @@
       --c: 167, 139, 250;
       padding: 2.2rem 2rem;
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 62%);
+      background: color-mix(in srgb, rgb(var(--c)) 18%, var(--surface));
       border: 1px solid rgba(var(--c), 0.42);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
       opacity: 0;
@@ -1485,10 +1455,7 @@
        SLIDE LIMITACIONES: LO QUE DEMOSTRAMOS VS. LO QUE NO
        ============================================================ */
     .slide-lim {
-      background:
-        radial-gradient(circle at 12% 30%, rgba(52, 211, 153, 0.10), transparent 45%),
-        radial-gradient(circle at 88% 75%, rgba(251, 191, 36, 0.12), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       justify-content: flex-start;
       padding-top: 7vh;
       overflow: hidden;
@@ -1509,7 +1476,7 @@
       --c: 52, 211, 153;
       padding: 2.6rem 2.4rem;
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 62%);
+      background: color-mix(in srgb, rgb(var(--c)) 18%, var(--surface));
       border: 1px solid rgba(var(--c), 0.42);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
       opacity: 0;
@@ -1558,10 +1525,7 @@
        SLIDE TRABAJO FUTURO: HOJA DE RUTA EN 3 ETAPAS
        ============================================================ */
     .slide-future {
-      background:
-        radial-gradient(circle at 12% 18%, rgba(96, 165, 250, 0.13), transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(52, 211, 153, 0.12), transparent 45%),
-        var(--bg);
+      background: var(--bg);
       justify-content: flex-start;
       padding-top: 7vh;
       overflow: hidden;
@@ -1630,7 +1594,7 @@
       flex: 1;
       padding: 2.2rem 2rem;
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 62%);
+      background: color-mix(in srgb, rgb(var(--c)) 18%, var(--surface));
       border: 1px solid rgba(var(--c), 0.42);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
       opacity: 0;
@@ -1724,7 +1688,7 @@
       padding: 2.2rem 1.4rem 2.6rem;
       text-align: center;
       border-radius: 22px;
-      background: linear-gradient(180deg, rgba(var(--c), 0.16), rgba(17, 24, 43, 0.96) 70%);
+      background: color-mix(in srgb, rgb(var(--c)) 18%, var(--surface));
       border: 1px solid rgba(var(--c), 0.42);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
       font-size: clamp(1.3rem, 2vw, 1.85rem);
@@ -1768,9 +1732,7 @@
        SLIDES EXTRAS (ARQUITECTURA, PLAN DE TRABAJO, NEGOCIO)
        ============================================================ */
     .slide-extra {
-      background:
-        radial-gradient(circle at 88% 15%, rgba(59, 130, 246, 0.15), transparent 45%),
-        var(--bg);
+      background: var(--bg);
     }
 
     .extra-split {
