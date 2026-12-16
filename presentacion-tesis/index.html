@@ -1927,6 +1927,183 @@
       align-items: center;
     }
 
+    /* Diagrama de arquitectura (diapo 18) */
+    .arch-svg {
+      width: 100%;
+      height: auto;
+      max-height: 66vh;
+      display: block;
+      overflow: visible;
+    }
+
+    .arch-box {
+      fill: color-mix(in srgb, rgb(var(--c)) 12%, var(--surface));
+      stroke: rgba(var(--c), 0.55);
+      stroke-width: 1.5;
+    }
+
+    .arch-title {
+      fill: rgb(var(--c));
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .arch-chip rect {
+      fill: rgba(255, 255, 255, 0.045);
+      stroke: rgba(var(--c), 0.28);
+      stroke-width: 1;
+    }
+
+    .arch-chip text {
+      fill: #e2e8f0;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .arch-edge {
+      fill: none;
+      stroke: #94a3b8;
+      stroke-width: 2;
+      stroke-linejoin: round;
+    }
+
+    .arch-arrowhead {
+      fill: #94a3b8;
+    }
+
+    .arch-label {
+      fill: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-style: italic;
+      dominant-baseline: central;
+      paint-order: stroke;
+      stroke: var(--bg);
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+
+    /* Cronograma plan vs. real (diapo 19) */
+    .plan-svg {
+      width: 100%;
+      height: auto;
+      max-height: 66vh;
+      display: block;
+      overflow: visible;
+    }
+
+    .pl-grid {
+      stroke: rgba(148, 163, 184, 0.14);
+      stroke-width: 1;
+    }
+
+    .pl-sep {
+      stroke: rgba(148, 163, 184, 0.28);
+      stroke-width: 1;
+      stroke-dasharray: 4 6;
+    }
+
+    .pl-axis,
+    .pl-week {
+      fill: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-anchor: middle;
+      dominant-baseline: hanging;
+    }
+
+    .pl-week {
+      fill: rgba(148, 163, 184, 0.7);
+      font-size: 12px;
+      dominant-baseline: central;
+    }
+
+    .pl-row {
+      fill: var(--text);
+      font-size: 17px;
+      font-weight: 800;
+      dominant-baseline: central;
+    }
+
+    .pl-total {
+      fill: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-anchor: end;
+      dominant-baseline: central;
+    }
+
+    .pl-total-big {
+      fill: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .pl-bar rect {
+      fill: color-mix(in srgb, rgb(var(--c)) 32%, var(--surface));
+      stroke: rgb(var(--c));
+      stroke-width: 1.5;
+    }
+
+    .pl-bar.plan rect {
+      fill: color-mix(in srgb, rgb(var(--c)) 10%, var(--surface));
+      stroke: rgba(var(--c), 0.75);
+      stroke-dasharray: 6 4;
+    }
+
+    .pl-bar text {
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .pl-bar-t {
+      fill: var(--text);
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .pl-bar-s {
+      fill: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .pl-bar.real .pl-bar-s {
+      fill: rgb(var(--c));
+      font-weight: 700;
+    }
+
+    .pl-lane {
+      stroke: rgba(148, 163, 184, 0.35);
+      stroke-width: 1.5;
+    }
+
+    .pl-diamond {
+      fill: #22d3ee;
+      stroke: var(--bg);
+      stroke-width: 2;
+    }
+
+    .pl-session {
+      fill: #f87171;
+      stroke: var(--bg);
+      stroke-width: 2;
+    }
+
+    .pl-mark {
+      fill: #e2e8f0;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+
     .diagram-frame {
       background: #f8fafc;
       border-radius: 18px;
@@ -2893,35 +3070,80 @@
           <h2>Arquitectura modular para VR standalone</h2>
         </div>
 
-        <div class="extra-split">
-          <div class="diagram-frame" data-zoom="/assets/cap3-F3-arquitectura.png" title="Clic para ampliar">
-            <img src="/assets/cap3-F3-arquitectura.png" alt="Arquitectura de Mi Primer Volante por módulos" />
-            <span class="diagram-caption">Figura 2 · Arquitectura por módulos (clic para ampliar)</span>
-          </div>
-
-          <div class="pillar-list">
-            <div class="pillar">
-              <strong>Motor y estándar abierto</strong>
-              <p>Unity 6 (URP 17.6) + OpenXR + XR Interaction Toolkit (Direct, Poke y Ray) compilado nativo para Meta
-                Quest standalone (Android API 34).</p>
-            </div>
-            <div class="pillar">
-              <strong>Desacoplamiento por ScriptableObjects y eventos</strong>
-              <p>Las 7 lecciones + circuito (43 pasos) y el catálogo de 7 infracciones están desacoplados del código y
-                la UI.</p>
-            </div>
-            <div class="pillar">
-              <strong>Escenas aditivas y tráfico determinista</strong>
-              <p>Cada lección carga de forma aditiva sobre <code style="color:#bfdbfe">City_Master</code> (50
-                semáforos). Vehículos y peatones siguen <strong>Unity Splines</strong> predecibles.</p>
-            </div>
-            <div class="pillar">
-              <strong>Física cinemática-híbrida y tracking de sesión</strong>
-              <p>Rigidbody con box collider (tope 60 km/h) para mapa llano + calibración de pose de cabeza persistente
-                entre escenas.</p>
-            </div>
-          </div>
-        </div>
+        <svg class="arch-svg" viewBox="-4 -4 1368 610" role="img" aria-label="Arquitectura de Mi Primer Volante: módulos y conexiones">
+          <defs>
+            <marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="arch-arrowhead" />
+            </marker>
+          </defs>
+            <g class="arch-mod" style="--c: 167, 139, 250;">
+              <rect class="arch-box" x="0" y="194" width="210" height="232" rx="16" />
+              <text class="arch-title" x="105" y="216">PLATAFORMA</text>
+              <g class="arch-chip"><rect x="14" y="234" width="182" height="54" rx="9" /><text x="105" y="261"><tspan x="105" dy="-0.62em">Meta Quest</tspan><tspan x="105" dy="1.24em">build Android standalone</tspan></text></g>
+              <g class="arch-chip"><rect x="14" y="296" width="182" height="54" rx="9" /><text x="105" y="323"><tspan x="105" dy="-0.62em">OpenXR +</tspan><tspan x="105" dy="1.24em">XR Interaction Toolkit</tspan></text></g>
+              <g class="arch-chip"><rect x="14" y="358" width="182" height="54" rx="9" /><text x="105" y="385"><tspan x="105" dy="-0.62em">Monitor de</tspan><tspan x="105" dy="1.24em">hardware VR</tspan></text></g>
+            </g>
+            <g class="arch-mod" style="--c: 96, 165, 250;">
+              <rect class="arch-box" x="300" y="0" width="340" height="230" rx="16" />
+              <text class="arch-title" x="470" y="22">CABINA Y VEHÍCULO</text>
+              <g class="arch-chip"><rect x="314" y="40" width="312" height="38" rx="9" /><text x="470" y="59">Volante, palanca, guiños y luces</text></g>
+              <g class="arch-chip"><rect x="314" y="86" width="312" height="38" rx="9" /><text x="470" y="105">Controlador del vehículo · tope 60 km/h</text></g>
+              <g class="arch-chip"><rect x="314" y="132" width="312" height="38" rx="9" /><text x="470" y="151">Motor: RPM y audio</text></g>
+              <g class="arch-chip"><rect x="314" y="178" width="312" height="38" rx="9" /><text x="470" y="197">Asiento y pose de cabeza</text></g>
+            </g>
+            <g class="arch-mod" style="--c: 248, 113, 113;">
+              <rect class="arch-box" x="300" y="270" width="340" height="108" rx="16" />
+              <text class="arch-title" x="470" y="292">DATOS</text>
+              <g class="arch-chip"><rect x="314" y="310" width="151" height="54" rx="9" /><text x="389.5" y="337"><tspan x="389.5" dy="-0.62em">Lecciones y pasos</tspan><tspan x="389.5" dy="1.24em">ScriptableObject</tspan></text></g>
+              <g class="arch-chip"><rect x="475" y="310" width="151" height="54" rx="9" /><text x="550.5" y="337"><tspan x="550.5" dy="-0.62em">Calibración</tspan><tspan x="550.5" dy="1.24em">PlayerPrefs</tspan></text></g>
+            </g>
+            <g class="arch-mod" style="--c: 251, 191, 36;">
+              <rect class="arch-box" x="300" y="414" width="340" height="184" rx="16" />
+              <text class="arch-title" x="470" y="436">MENÚ, LECCIONES Y PAUSA</text>
+              <g class="arch-chip"><rect x="314" y="454" width="312" height="38" rx="9" /><text x="470" y="473">Menú principal con rayo</text></g>
+              <g class="arch-chip"><rect x="314" y="500" width="312" height="38" rx="9" /><text x="470" y="519">Gestor de lecciones + HUD de pasos</text></g>
+              <g class="arch-chip"><rect x="314" y="546" width="312" height="38" rx="9" /><text x="470" y="565">Pausa y bloqueo de cabina</text></g>
+            </g>
+            <g class="arch-mod" style="--c: 34, 211, 238;">
+              <rect class="arch-box" x="730" y="0" width="330" height="184" rx="16" />
+              <text class="arch-title" x="895" y="22">TABLERO, GPS Y ESPEJOS</text>
+              <g class="arch-chip"><rect x="744" y="40" width="302" height="38" rx="9" /><text x="895" y="59">Velocímetro y testigos</text></g>
+              <g class="arch-chip"><rect x="744" y="86" width="302" height="38" rx="9" /><text x="895" y="105">GPS: cámara cenital y ruta</text></g>
+              <g class="arch-chip"><rect x="744" y="132" width="302" height="38" rx="9" /><text x="895" y="151">Espejos con cámaras</text></g>
+            </g>
+            <g class="arch-mod" style="--c: 52, 211, 153;">
+              <rect class="arch-box" x="730" y="300" width="330" height="200" rx="16" />
+              <text class="arch-title" x="895" y="322">EVALUACIÓN</text>
+              <g class="arch-chip"><rect x="744" y="340" width="302" height="54" rx="9" /><text x="895" y="367"><tspan x="895" dy="-0.62em">Detectores: semáforo, velocidad,</tspan><tspan x="895" dy="1.24em">contramano, choques, giro, luces bajas</tspan></text></g>
+              <g class="arch-chip"><rect x="744" y="402" width="302" height="38" rx="9" /><text x="895" y="421">Gestor de infracciones + catálogo</text></g>
+              <g class="arch-chip"><rect x="744" y="448" width="302" height="38" rx="9" /><text x="895" y="467">Resumen de faltas</text></g>
+            </g>
+            <g class="arch-mod" style="--c: 148, 163, 184;">
+              <rect class="arch-box" x="1150" y="292" width="210" height="216" rx="16" />
+              <text class="arch-title" x="1255" y="314">ENTORNO</text>
+              <g class="arch-chip"><rect x="1164" y="332" width="182" height="38" rx="9" /><text x="1255" y="351">Semáforos y señales</text></g>
+              <g class="arch-chip"><rect x="1164" y="378" width="182" height="54" rx="9" /><text x="1255" y="405"><tspan x="1255" dy="-0.62em">NPC y peatones</tspan><tspan x="1255" dy="1.24em">sobre splines</tspan></text></g>
+              <g class="arch-chip"><rect x="1164" y="440" width="182" height="54" rx="9" /><text x="1255" y="467"><tspan x="1255" dy="-0.62em">Audio ambiente</tspan><tspan x="1255" dy="1.24em">por zonas</tspan></text></g>
+            </g>
+            <polyline class="arch-edge" points="210,240 255,240 255,115 300,115" marker-end="url(#arch-arrow)" />
+            <polyline class="arch-edge" points="210,380 255,380 255,500 300,500" marker-end="url(#arch-arrow)" />
+            <polyline class="arch-edge" points="640,90 730,90" marker-end="url(#arch-arrow)" />
+            <polyline class="arch-edge" points="640,200 685,200 685,340 730,340" marker-end="url(#arch-arrow)" />
+            <polyline class="arch-edge" points="640,470 730,470" marker-end="url(#arch-arrow)" />
+            <polyline class="arch-edge" points="470,230 470,270" marker-end="url(#arch-arrow)" />
+            <polyline class="arch-edge" points="470,414 470,378" marker-end="url(#arch-arrow)" />
+            <polyline class="arch-edge" points="895,300 895,184" marker-end="url(#arch-arrow)" />
+            <polyline class="arch-edge" points="1150,400 1060,400" marker-end="url(#arch-arrow)" />
+            <text class="arch-label" x="255" y="172" text-anchor="middle">input XR</text>
+            <text class="arch-label" x="255" y="436" text-anchor="middle"><tspan x="255" dy="-0.6em">estado</tspan><tspan x="255" dy="1.2em">del visor</tspan></text>
+            <text class="arch-label" x="685" y="62" text-anchor="middle"><tspan x="685" dy="-0.6em">velocidad</tspan><tspan x="685" dy="1.2em">y luces</tspan></text>
+            <text class="arch-label" x="685" y="266" text-anchor="middle"><tspan x="685" dy="-0.6em">estado</tspan><tspan x="685" dy="1.2em">del auto</tspan></text>
+            <text class="arch-label" x="685" y="442" text-anchor="middle"><tspan x="685" dy="-0.6em">fin de</tspan><tspan x="685" dy="1.2em">circuito</tspan></text>
+            <text class="arch-label" x="482" y="250" text-anchor="start">calibración</text>
+            <text class="arch-label" x="482" y="396" text-anchor="start">lee los pasos</text>
+            <text class="arch-label" x="907" y="242" text-anchor="start">alertas y testigos</text>
+            <text class="arch-label" x="1105" y="372" text-anchor="middle"><tspan x="1105" dy="-0.6em">estado del</tspan><tspan x="1105" dy="1.2em">tránsito</tspan></text>
+        </svg>
       </div>
     </section>
 
@@ -2935,36 +3157,104 @@
           <h2>Planificado vs. Real: 4 Sprints en 12 semanas</h2>
         </div>
 
-        <div class="extra-split">
-          <div class="diagram-frame" data-zoom="/assets/cap3-F2-gantt.png" title="Clic para ampliar">
-            <img src="/assets/cap3-F2-gantt.png" alt="Plan contra real por sprint" />
-            <span class="diagram-caption">Figura 1 · Cronograma planificado vs. real por sprint (clic para
-              ampliar)</span>
-          </div>
-
-          <div class="pillar-list">
-            <div class="pillar">
-              <strong>Metodología Scrumban y esfuerzo cumplido</strong>
-              <p>4 sprints del 2 de septiembre al 25 de noviembre de 2026 (12 semanas reales vs. 11,5 planificadas),
-                cumpliendo las <strong>345 horas</strong> estimadas.</p>
-            </div>
-            <div class="pillar">
-              <strong>Evidencia de ejecución en GitHub</strong>
-              <p><strong>56 / 60</strong> ítems cerrados en GitHub Projects · <strong>566 commits</strong> · <strong>54
-                  PRs</strong> integrados · <strong>41 / 41</strong> tests NUnit en verde en CI.</p>
-            </div>
-            <div class="pillar">
-              <strong>Cobertura de historias de usuario (Backlog V3)</strong>
-              <p><strong>34 / 44</strong> historias completas o con cambio de alcance justificado (<strong>77
-                  %</strong>) y <strong>39 / 44</strong> con código activo (<strong>89 %</strong>).</p>
-            </div>
-            <div class="pillar">
-              <strong>Objetivo de plataforma superado</strong>
-              <p>Evolucionamos de PCVR con cable a una build <strong>100 % standalone</strong> autónoma en Meta Quest
-                sin PC ni periféricos externos.</p>
-            </div>
-          </div>
-        </div>
+        <svg class="plan-svg" viewBox="0 0 1360 470" role="img" aria-label="Cronograma planificado contra real por sprint, con hitos y pruebas con usuarios">
+          <line class="pl-grid" x1="193.5" y1="34" x2="193.5" y2="388" />
+          <text class="pl-axis" x="193.5" y="406">02/09</text>
+          <text class="pl-week" x="234.6" y="22">S1</text>
+          <line class="pl-grid" x1="275.7" y1="34" x2="275.7" y2="388" />
+          <text class="pl-axis" x="275.7" y="406">09/09</text>
+          <text class="pl-week" x="316.8" y="22">S2</text>
+          <line class="pl-grid" x1="357.9" y1="34" x2="357.9" y2="388" />
+          <text class="pl-axis" x="357.9" y="406">16/09</text>
+          <text class="pl-week" x="399" y="22">S3</text>
+          <line class="pl-grid" x1="440.1" y1="34" x2="440.1" y2="388" />
+          <text class="pl-axis" x="440.1" y="406">23/09</text>
+          <text class="pl-week" x="481.2" y="22">S4</text>
+          <line class="pl-grid" x1="522.2" y1="34" x2="522.2" y2="388" />
+          <text class="pl-axis" x="522.2" y="406">30/09</text>
+          <text class="pl-week" x="563.3" y="22">S5</text>
+          <line class="pl-grid" x1="604.4" y1="34" x2="604.4" y2="388" />
+          <text class="pl-axis" x="604.4" y="406">07/10</text>
+          <text class="pl-week" x="645.5" y="22">S6</text>
+          <line class="pl-grid" x1="686.6" y1="34" x2="686.6" y2="388" />
+          <text class="pl-axis" x="686.6" y="406">14/10</text>
+          <text class="pl-week" x="727.7" y="22">S7</text>
+          <line class="pl-grid" x1="768.8" y1="34" x2="768.8" y2="388" />
+          <text class="pl-axis" x="768.8" y="406">21/10</text>
+          <text class="pl-week" x="809.9" y="22">S8</text>
+          <line class="pl-grid" x1="851" y1="34" x2="851" y2="388" />
+          <text class="pl-axis" x="851" y="406">28/10</text>
+          <text class="pl-week" x="892.1" y="22">S9</text>
+          <line class="pl-grid" x1="933.2" y1="34" x2="933.2" y2="388" />
+          <text class="pl-axis" x="933.2" y="406">04/11</text>
+          <text class="pl-week" x="974.3" y="22">S10</text>
+          <line class="pl-grid" x1="1015.4" y1="34" x2="1015.4" y2="388" />
+          <text class="pl-axis" x="1015.4" y="406">11/11</text>
+          <text class="pl-week" x="1056.5" y="22">S11</text>
+          <line class="pl-grid" x1="1097.6" y1="34" x2="1097.6" y2="388" />
+          <text class="pl-axis" x="1097.6" y="406">18/11</text>
+          <text class="pl-week" x="1138.7" y="22">S12</text>
+          <line class="pl-grid" x1="1179.8" y1="34" x2="1179.8" y2="388" />
+          <text class="pl-axis" x="1179.8" y="406">25/11</text>
+          <line class="pl-sep" x1="0" y1="216" x2="1360" y2="216" />
+          <text class="pl-row" x="0" y="84">Planificado</text>
+          <text class="pl-total" x="1360" y="84"><tspan x="1360" dy="-0.6em" class="pl-total-big">11,5 semanas</tspan><tspan x="1360" dy="1.3em">345 h estimadas</tspan></text>
+          <text class="pl-row" x="0" y="164">Real</text>
+          <text class="pl-total" x="1360" y="164"><tspan x="1360" dy="-0.6em" class="pl-total-big">12 semanas</tspan><tspan x="1360" dy="1.3em">2/9 al 25/11</tspan></text>
+          <text class="pl-row" x="0" y="267">Hitos</text>
+          <text class="pl-row" x="0" y="352"><tspan x="0" dy="-0.6em">Pruebas con</tspan><tspan x="0" dy="1.2em">usuarios</tspan></text>
+          <text class="pl-total" x="1360" y="352"><tspan x="1360" dy="-0.6em" class="pl-total-big">16 participantes</tspan><tspan x="1360" dy="1.3em">3 fases</tspan></text>
+          <g class="pl-bar plan" style="--c: 96, 165, 250;">
+            <rect x="195.5" y="52" width="242.60000000000002" height="64" rx="10" />
+            <text x="316.8" y="84"><tspan x="316.8" dy="-0.62em" class="pl-bar-t">Sprint 1 · S1–S3</tspan><tspan x="316.8" dy="1.3em" class="pl-bar-s">Física base y controles VR</tspan></text>
+          </g>
+          <g class="pl-bar real" style="--c: 96, 165, 250;">
+            <rect x="195.5" y="132" width="242.60000000000002" height="64" rx="10" />
+            <text x="316.8" y="164" class="pl-bar-t">Sprint 1</text>
+          </g>
+          <g class="pl-bar plan" style="--c: 167, 139, 250;">
+            <rect x="442.1" y="52" width="242.5" height="64" rx="10" />
+            <text x="563.35" y="84"><tspan x="563.35" dy="-0.62em" class="pl-bar-t">Sprint 2 · S4–S6</tspan><tspan x="563.35" dy="1.3em" class="pl-bar-s">Entorno, NPC y 1.ª lección</tspan></text>
+          </g>
+          <g class="pl-bar real" style="--c: 167, 139, 250;">
+            <rect x="442.1" y="132" width="242.5" height="64" rx="10" />
+            <text x="563.35" y="164" class="pl-bar-t">Sprint 2</text>
+          </g>
+          <g class="pl-bar plan" style="--c: 251, 191, 36;">
+            <rect x="688.6" y="52" width="242.60000000000002" height="64" rx="10" />
+            <text x="809.9000000000001" y="84"><tspan x="809.9000000000001" dy="-0.62em" class="pl-bar-t">Sprint 3 · S7–S9</tspan><tspan x="809.9000000000001" dy="1.3em" class="pl-bar-s">Evaluación, GPS, lecciones 2–6</tspan></text>
+          </g>
+          <g class="pl-bar real" style="--c: 251, 191, 36;">
+            <rect x="688.6" y="132" width="242.60000000000002" height="64" rx="10" />
+            <text x="809.9000000000001" y="164" class="pl-bar-t">Sprint 3</text>
+          </g>
+          <g class="pl-bar plan" style="--c: 52, 211, 153;">
+            <rect x="935.2" y="52" width="195.5999999999999" height="64" rx="10" />
+            <text x="1033" y="84"><tspan x="1033" dy="-0.62em" class="pl-bar-t">Sprint 4 · S10–S11,5</tspan><tspan x="1033" dy="1.3em" class="pl-bar-s">Lección 7, circuito y cierre</tspan></text>
+          </g>
+          <g class="pl-bar real" style="--c: 52, 211, 153;">
+            <rect x="935.2" y="132" width="242.5999999999999" height="64" rx="10" />
+            <text x="1056.5" y="164" class="pl-bar-t">Sprint 4</text>
+          </g>
+          <line class="pl-lane" x1="170" y1="267" x2="1215" y2="267" />
+          <rect class="pl-diamond" x="255.89999999999998" y="259" width="16" height="16" transform="rotate(45 263.9 267)" />
+          <text class="pl-mark" x="263.9" y="246">Primer vehículo conducible</text>
+          <rect class="pl-diamond" x="655.1" y="259" width="16" height="16" transform="rotate(45 663.1 267)" />
+          <text class="pl-mark" x="663.1" y="246">Primer prototipo de lección</text>
+          <rect class="pl-diamond" x="831.3" y="259" width="16" height="16" transform="rotate(45 839.3 267)" />
+          <text class="pl-mark" x="839.3" y="288">CI en cada pull request</text>
+          <rect class="pl-diamond" x="925.2" y="259" width="16" height="16" transform="rotate(45 933.2 267)" />
+          <text class="pl-mark" x="933.2" y="246">Build Android standalone</text>
+          <line class="pl-lane" x1="170" y1="344" x2="1215" y2="344" />
+          <rect class="pl-session" x="797" y="337" width="14" height="14" rx="7" />
+          <text class="pl-mark" x="804" y="366">24/10</text>
+          <rect class="pl-session" x="937.9" y="337" width="25.800000000000068" height="14" rx="7" />
+          <text class="pl-mark" x="950.8" y="366">5–6/11</text>
+          <rect class="pl-session" x="1031.9" y="337" width="14" height="14" rx="7" />
+          <text class="pl-mark" x="1038.9" y="366">13/11</text>
+          <rect class="pl-session" x="1125.8" y="337" width="14" height="14" rx="7" />
+          <text class="pl-mark" x="1132.8" y="366">21/11</text>
+        </svg>
       </div>
     </section>
 
