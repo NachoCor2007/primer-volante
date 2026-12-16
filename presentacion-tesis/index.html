@@ -160,6 +160,13 @@
       max-width: 1020px;
     }
 
+    .cover-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8rem;
+    }
+
     .ua-pill {
       background: rgba(248, 250, 252, 0.96);
       padding: 0.55rem 1.35rem;
@@ -233,8 +240,8 @@
       white-space: nowrap;
       padding: 1.1rem 1.7rem;
       border-radius: 22px;
-      background: color-mix(in srgb, rgb(245, 158, 11) 18%, var(--surface));
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.2), rgba(17, 24, 43, 0.97));
+      border: 1px solid rgba(245, 158, 11, 0.55);
       font-size: clamp(1.3rem, 2.1vw, 2rem);
       font-weight: 700;
       line-height: 1.25;
@@ -256,8 +263,8 @@
       width: 20px;
       height: 20px;
       background: #1a1f2c;
-      border-right: 1px solid rgba(245, 158, 11, 0.45);
-      border-bottom: 1px solid rgba(245, 158, 11, 0.45);
+      border-right: 1px solid rgba(245, 158, 11, 0.55);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.55);
       transform: rotate(45deg);
     }
 
@@ -320,8 +327,8 @@
       width: min(58vw, 980px);
       padding: 2rem 2.4rem;
       border-radius: 24px;
-      background: color-mix(in srgb, rgb(245, 158, 11) 18%, var(--surface));
-      border: 1px solid rgba(245, 158, 11, 0.45);
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.2), rgba(17, 24, 43, 0.97));
+      border: 1px solid rgba(245, 158, 11, 0.55);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
       font-size: clamp(1.6rem, 2.8vw, 2.6rem);
       font-weight: 800;
@@ -519,8 +526,8 @@
       gap: 3vh;
       padding: 3rem 2.6rem;
       border-radius: 24px;
-      background: color-mix(in srgb, rgb(148, 163, 184) 12%, var(--surface));
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: color-mix(in srgb, rgb(248, 113, 113) 16%, var(--surface));
+      border: 1px solid rgba(248, 113, 113, 0.42);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
       opacity: 0;
       transform: translateY(36px) scale(0.97);
@@ -564,7 +571,7 @@
       font-weight: 700;
     }
 
-    .market-con { color: #fca5a5; }
+    .market-con { color: var(--text); }
     .market-con::before { content: '✕'; color: #f87171; font-weight: 800; }
 
     .market-ours {
@@ -2618,10 +2625,12 @@
          ============================================================ -->
     <section class="slide slide-end" data-slide="17" data-steps="1">
       <div class="cover-wrap">
-        <div class="ua-pill">
-          <img src="/assets/logo_ua.png" alt="Universidad Austral — Facultad de Ingeniería" />
+        <div class="cover-logos">
+          <img class="logo-isotipo" src="/assets/Logo.jpeg" alt="Isotipo Mi Primer Volante" style="width: 96px; height: 96px;" />
+          <div class="ua-pill">
+            <img src="/assets/logo_ua.png" alt="Universidad Austral — Facultad de Ingeniería" />
+          </div>
         </div>
-        <img class="logo-isotipo" src="/assets/Logo.jpeg" alt="Isotipo Mi Primer Volante" style="width: 96px; height: 96px;" />
         <div class="eyebrow green">Mi Primer Volante · Trabajo de Grado 2026</div>
         <h1>¡Muchas gracias!</h1>
         <p class="subtitle">¿Preguntas?</p>
