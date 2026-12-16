@@ -3,6 +3,7 @@ documents/
 *.docx
 hu_extracted.txt
 mejoras pendientes.txt
+*/videos/
 
 # Unity generated folders
 [Lld]ibrary/
