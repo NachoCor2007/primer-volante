@@ -1662,37 +1662,6 @@
       gap: 1.6vw;
     }
 
-    /* Barra de progreso: un segmento por diapositiva principal */
-    .progress-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      display: flex;
-      gap: 4px;
-      z-index: 18;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-
-    .progress-bar.hidden { opacity: 0; }
-
-    .progress-seg {
-      flex: 1;
-      height: 6px;
-      border-radius: 3px 3px 0 0;
-      background: rgba(148, 163, 184, 0.22);
-      transition: background 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .progress-seg.lit {
-      background: var(--accent-soft);
-    }
-
-    .progress-seg.current {
-      background: #93c5fd;
-      box-shadow: 0 0 12px rgba(96, 165, 250, 0.75);
-    }
 
     /* Botones, HUD y Modal Setup */
     button {
@@ -2347,162 +2316,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 4: MOTIVO (ANECDOTA + CITAS QUE REPRESENTAN)
-         ============================================================ -->
-    <section class="slide slide-motivo" data-slide="12">
-      <div class="slide-content">
-        <div>
-          <h2>Aprender a manejar sin exponerse el primer día</h2>
-        </div>
-
-        <div class="motivo-grid">
-          <div class="anecdote-card">
-            <div>
-              <div class="card-tag amber" style="margin-bottom: 0.9rem;">El punto de partida</div>
-              <p class="quote-big">
-                “La primera práctica al volante casi siempre ocurre directo en la calle, con tráfico real y sin margen para el error.”
-              </p>
-            </div>
-            <ul class="anecdote-points">
-              <li>Estrés, miedo y ansiedad en las primeras maniobras frente a terceros.</li>
-              <li>Riesgo físico y patrimonial innecesario mientras se automatizan reflejos básicos.</li>
-              <li>El objetivo: crear un puente seguro y accesible previo al automóvil real.</li>
-            </ul>
-          </div>
-
-          <div class="stats-stack">
-            <div class="stat-row">
-              <div class="stat-card">
-                <div class="stat-number amber">43 %</div>
-                <div class="stat-label">de las víctimas fatales viales tienen entre 15 y 34 años</div>
-                <div class="stat-source">ANSV (2026) · 4.060 víctimas fatales en Argentina (2025)</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-number">0 hs</div>
-                <div class="stat-label">de práctica mínima obligatoria antes de rendir licencia clase B</div>
-                <div class="stat-source">Ley Nacional de Tránsito 24.449, art. 14</div>
-              </div>
-            </div>
-
-            <div class="gap-card">
-              <h3>La brecha que resolvemos</h3>
-              <p>
-                Las cabinas profesionales cuestan miles de dólares y son fijas; los simuladores de PC usan normativas extranjeras y exigen periféricos.
-                <strong>Mi Primer Volante</strong> corre 100 % autónomo en <strong>Meta Quest (USD 299–499)</strong> con lecciones guiadas y reglas viales argentinas.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         DIAPO 6: DEMO LIVE (VR FULLSCREEN)
-         ============================================================ -->
-    <section class="slide slide-demo" data-slide="13">
-      <video id="vrVideo" autoplay playsinline muted></video>
-      <div id="liveBadge" class="live-badge">
-        <span class="live-dot"></span>
-        <span>EN VIVO · META QUEST 3S</span>
-      </div>
-
-      <div id="demoPlaceholder" class="demo-placeholder">
-        <h2>Mi Primer Volante en tiempo real</h2>
-        <p class="lead" style="margin: 0 auto;">
-          Conectá el casting del casco antes de empezar (tecla <b>S</b>) o hacelo ahora con un clic.
-        </p>
-
-        <div class="demo-plan">
-          <div class="demo-step-card">
-            <strong>Parte 1 · Lección 1</strong>
-            <h4>Calibración del habitáculo</h4>
-            <p>Postura del conductor persistente, volante bi-manual de 450°, espejos laterales con joystick y retrovisor central.</p>
-          </div>
-          <div class="demo-step-card">
-            <strong>Parte 2 · Circuito Urbano Integrador</strong>
-            <h4>Tráfico, GPS e infracciones</h4>
-            <p>Recorrido con tráfico y peatones sobre splines, alertas en tablero + GPS en vivo (7 infracciones) y resumen final.</p>
-          </div>
-        </div>
-
-        <div class="demo-actions">
-          <button id="btnCaptureTab" class="green">Capturar pestaña / ventana (Sin OBS)</button>
-          <button id="btnCaptureCam" class="secondary">Usar Cámara Virtual (OBS)</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         DIAPO 7: USER TESTING
-         ============================================================ -->
-    <section class="slide slide-testing" data-slide="14">
-      <div class="slide-content">
-        <div>
-          <h2>Validación iterativa en Meta Quest standalone</h2>
-        </div>
-
-        <div class="kpi-strip">
-          <div class="kpi-tile">
-            <div class="kpi-val blue">16</div>
-            <div class="kpi-desc">participantes (16 a 27 años) en 3 fases progresivas</div>
-          </div>
-          <div class="kpi-tile">
-            <div class="kpi-val">81 %</div>
-            <div class="kpi-desc">13 de 16 sin experiencia previa en Realidad Virtual</div>
-          </div>
-          <div class="kpi-tile">
-            <div class="kpi-val">0</div>
-            <div class="kpi-desc">incidentes de cinetosis ni bloqueos técnicos graves</div>
-          </div>
-          <div class="kpi-tile">
-            <div class="kpi-val amber">10 / 17</div>
-            <div class="kpi-desc">hallazgos convertidos en mejoras directas de código (9 PRs)</div>
-          </div>
-        </div>
-
-        <div class="testing-lower">
-          <div class="spotlight-card">
-            <div class="eyebrow green">El momento que validó el motivo</div>
-            <h3>Un participante de 16 años (sin experiencia al volante)</h3>
-            <p>
-              Al probar el simulador, expresó de manera espontánea exactamente la motivación que dio origen a esta tesis:
-              el valor de <strong>familiarizarse con el auto y cometer los primeros errores en un entorno seguro</strong> antes de salir por primera vez a la calle.
-            </p>
-            <p style="font-size: 0.92rem; color: var(--muted);">
-              Pruebas ejecutadas en Meta Quest 3S y verificadas también en Meta Quest 2 (portabilidad sin cambios por dispositivo).
-            </p>
-          </div>
-
-          <div class="fixes-grid">
-            <div class="fix-item">
-              <span class="badge-h">H2 + H16 · PR #103</span>
-              <strong>Volante 450° + Lección 7</strong>
-              <p>Ampliamos el giro a 450° por lado y creamos la lección de slalom entre conos.</p>
-            </div>
-            <div class="fix-item">
-              <span class="badge-h">H5 · PR #101</span>
-              <strong>Perilla de luces ergonómica</strong>
-              <p>Rediseñada con giro de muñeca, íconos claros y colisionador ampliado.</p>
-            </div>
-            <div class="fix-item">
-              <span class="badge-h">H6 + H8 · PR #85, #92, #100</span>
-              <strong>Espejos y HUD minimizable</strong>
-              <p>Regulación de espejos con joystick y consignas ocultables con botón A.</p>
-            </div>
-            <div class="fix-item">
-              <span class="badge-h">H13 · PR #97</span>
-              <strong>Altura persistente por sesión</strong>
-              <p>Calibración inclusiva para usuarios de distinta estatura desacoplada de cada escena.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
          DIAPO 8: CIERRE / MUCHAS GRACIAS
          ============================================================ -->
-    <section class="slide slide-end" data-slide="15">
+    <section class="slide slide-end" data-slide="12">
       <div class="cover-wrap">
         <img class="logo-isotipo" src="/assets/Logo.jpeg" alt="Isotipo Mi Primer Volante" style="width: 96px; height: 96px;" />
         <div class="eyebrow green">Mi Primer Volante · Trabajo de Grado 2026</div>
@@ -2513,16 +2329,13 @@
           <div class="meta-pill">Director: <strong>Matías Gayo</strong></div>
           <div class="meta-pill">Profesora: <strong>Gabriela Robiolo</strong></div>
         </div>
-        <div class="end-hint">
-          Anexos disponibles · Tecla <strong>9</strong>: Arquitectura · Tecla <strong>0</strong>: Plan de Trabajo
-        </div>
       </div>
     </section>
 
     <!-- ============================================================
          DIAPO 9 (EXTRA): ARQUITECTURA
          ============================================================ -->
-    <section class="slide slide-extra" data-slide="16">
+    <section class="slide slide-extra" data-slide="13">
       <div class="slide-content">
         <div>
           <h2>Arquitectura modular para VR standalone</h2>
@@ -2559,7 +2372,7 @@
     <!-- ============================================================
          DIAPO 10 (EXTRA): PLAN DE TRABAJO
          ============================================================ -->
-    <section class="slide slide-extra" data-slide="17">
+    <section class="slide slide-extra" data-slide="14">
       <div class="slide-content">
         <div>
           <h2>Planificado vs. Real: 4 Sprints en 12 semanas</h2>
@@ -2599,12 +2412,9 @@
     <img id="lightboxImg" src="" alt="Vista ampliada" />
   </div>
 
-  <!-- Barra de progreso (se genera desde JS segun MAIN_SLIDES) -->
-  <div id="progressBar" class="progress-bar"></div>
-
   <!-- Barra discreta en la esquina inferior derecha -->
   <div class="hud-bar">
-    <span id="slideCounter" class="hud-pill">1 / 16</span>
+    <span id="slideCounter" class="hud-pill">1 / 13</span>
     <span id="streamPill" class="hud-pill">VR: sin conectar</span>
     <button id="btnOpenSetup" class="hud-btn secondary" title="Configurar VR y Control Remoto (S)">Config (S)</button>
     <button id="btnFullscreen" class="hud-btn secondary" title="Pantalla completa (F)">Pantalla completa</button>
@@ -2642,16 +2452,9 @@
   </div>
 
   <script>
-    const DEMO_SLIDE_INDEX = 13;
-    const MAIN_SLIDES = 16; // Las diapositivas posteriores son extras para preguntas del jurado
+    const DEMO_SLIDE_INDEX = -1; // Diapositiva de demo en vivo eliminada
+    const MAIN_SLIDES = 13; // Las diapositivas posteriores son extras para preguntas del jurado
     const slides = Array.from(document.querySelectorAll('.slide'));
-    const progressBarEl = document.getElementById('progressBar');
-    const progressSegs = Array.from({ length: MAIN_SLIDES }, () => {
-      const seg = document.createElement('div');
-      seg.className = 'progress-seg';
-      progressBarEl.appendChild(seg);
-      return seg;
-    });
     const counterEl = document.getElementById('slideCounter');
     const streamPillEl = document.getElementById('streamPill');
     const vrVideo = document.getElementById('vrVideo');
@@ -2694,20 +2497,13 @@
       const label = currentSlide >= MAIN_SLIDES ? `Extra ${currentSlide - MAIN_SLIDES + 1}` : `${currentSlide + 1} / ${MAIN_SLIDES}`;
       counterEl.textContent = `${label} (${currentSlide + 1}/${slides.length})`;
 
-      // En los extras la barra queda completa; durante el video en vivo se oculta
-      progressSegs.forEach((seg, i) => {
-        seg.classList.toggle('lit', i <= currentSlide);
-        seg.classList.toggle('current', i === currentSlide);
-      });
-      progressBarEl.classList.toggle('hidden', currentSlide === DEMO_SLIDE_INDEX && !!activeStream);
-
       if (currentSlide === DEMO_SLIDE_INDEX && activeStream) {
-        vrVideo.play().catch(() => {});
-        liveBadge.classList.add('visible');
+        vrVideo?.play().catch(() => {});
+        liveBadge?.classList.add('visible');
         clearTimeout(badgeTimer);
-        badgeTimer = setTimeout(() => liveBadge.classList.remove('visible'), 3500);
+        badgeTimer = setTimeout(() => liveBadge?.classList.remove('visible'), 3500);
       } else {
-        liveBadge.classList.remove('visible');
+        liveBadge?.classList.remove('visible');
       }
     }
 
@@ -2761,9 +2557,9 @@
     function attachStream(stream, label) {
       disconnectStream();
       activeStream = stream;
-      vrVideo.srcObject = stream;
-      vrVideo.classList.add('connected');
-      demoPlaceholder.classList.add('hidden');
+      if (vrVideo) vrVideo.srcObject = stream;
+      vrVideo?.classList.add('connected');
+      demoPlaceholder?.classList.add('hidden');
       streamPillEl.textContent = 'VR: conectado';
       streamPillEl.style.color = '#34d399';
       setupStatus.textContent = `Conectado: ${label}`;
@@ -2782,10 +2578,10 @@
         activeStream.getTracks().forEach(t => t.stop());
         activeStream = null;
       }
-      vrVideo.srcObject = null;
-      vrVideo.classList.remove('connected');
-      demoPlaceholder.classList.remove('hidden');
-      liveBadge.classList.remove('visible');
+      if (vrVideo) vrVideo.srcObject = null;
+      vrVideo?.classList.remove('connected');
+      demoPlaceholder?.classList.remove('hidden');
+      liveBadge?.classList.remove('visible');
       streamPillEl.textContent = 'VR: sin conectar';
       streamPillEl.style.color = 'var(--muted)';
       setupStatus.textContent = 'Sin fuente conectada.';
@@ -2857,8 +2653,8 @@
     lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
 
     // Eventos UI
-    document.getElementById('btnCaptureTab').addEventListener('click', captureTabOrWindow);
-    document.getElementById('btnCaptureCam').addEventListener('click', () => { toggleSetup(true); captureCamera(); });
+    document.getElementById('btnCaptureTab')?.addEventListener('click', captureTabOrWindow);
+    document.getElementById('btnCaptureCam')?.addEventListener('click', () => { toggleSetup(true); captureCamera(); });
     document.getElementById('modalBtnTab').addEventListener('click', captureTabOrWindow);
     document.getElementById('modalBtnCam').addEventListener('click', captureCamera);
     modalBtnStop.addEventListener('click', disconnectStream);

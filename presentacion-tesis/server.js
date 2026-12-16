@@ -18,16 +18,13 @@ const SLIDE_TITLES = [
   '10. 02 · Las lecciones',
   '11. 03 · Circuito integrador',
   '12. 04 · Registro de infracciones',
-  '13. El Motivo — Anécdota y Problemática',
-  '14. Demo en Vivo — Meta Quest 3S',
-  '15. User Testing — Hallazgos e Impacto',
-  '16. Cierre — ¡Muchas gracias!',
-  '17. [Extra] Arquitectura del Sistema',
-  '18. [Extra] Plan de Trabajo'
+  '13. Cierre — ¡Muchas gracias!',
+  '14. [Extra] Arquitectura del Sistema',
+  '15. [Extra] Plan de Trabajo'
 ];
 
 // Cantidad de pasos internos por diapositiva (debe coincidir con data-steps en index.html)
-const SLIDE_STEPS = [4, 5, 4, 5, 4, 8, 5, 6, 5, 6, 5, 5, 1, 1, 1, 1, 1, 1];
+const SLIDE_STEPS = [4, 5, 4, 5, 4, 8, 5, 6, 5, 6, 5, 5, 1, 1, 1];
 
 // Un string por diapo, o un array con una guia por paso
 const SPEAKER_CUES = [
@@ -116,9 +113,6 @@ const SPEAKER_CUES = [
     'Al terminar: resumen de faltas agrupadas por gravedad y tipo, para saber qué mejorar la próxima vez.',
     'El objetivo no es castigarlo: que se equivoque acá, en un entorno seguro, y no en la calle.'
   ],
-  'Contar la anécdota disparadora + 43 % víctimas 15-34 años (ANSV) + 0 hs obligatorias (Ley 24.449).',
-  'Demo en vivo: 1) Lección 1 (calibración) · 2) Circuito urbano con infracciones en tiempo real.',
-  '16 testers (13 sin VR), 0 cinetosis, 10/17 hallazgos a código. Destacar al participante de 16 años.',
   'Cierre: alumnos, director y profesora. Espacio de preguntas. Extras en el control remoto (Arquitectura y Plan de Trabajo).',
   'Anexo técnico: Unity 6 + OpenXR standalone, ScriptableObjects, Splines y física cinemática-híbrida.',
   'Anexo gestión: Scrumban, 4 sprints / 12 semanas, 345 hs cumplidas, 566 commits, 41/41 CI.'
