@@ -25,15 +25,14 @@ const SLIDE_TITLES = [
   '17. Limitaciones',
   '18. Trabajo futuro',
   '19. Conclusión',
-  '20. Cierre — ¡Muchas gracias!',
-  '21. [Extra] Modelo de Negocio'
+  '20. Cierre — ¡Muchas gracias!'
 ];
 
 // Cantidad de pasos internos por diapositiva (debe coincidir con data-steps en index.html)
 const SLIDE_STEPS = [
   1, // 0: Portada
   4, // 1: Apertura
-  5, // 2: El miedo
+  4, // 2: El miedo
   4, // 3: Siniestralidad
   4, // 4: Otros simuladores
   5, // 5: Que nos planteamos hacer
@@ -50,8 +49,7 @@ const SLIDE_STEPS = [
   4, // 16: Limitaciones (titulo + demostramos + no afirmamos + cierre)
   5, // 17: Trabajo futuro (titulo + 3 etapas + frase final)
   4, // 18: Conclusion (titulo + recorrido + banda + frase final)
-  1, // 19: Muchas gracias
-  1  // 20: Extra Modelo de Negocio
+  1  // 19: Muchas gracias
 ];
 
 // Un string por diapo, o un array con una guia por paso
@@ -67,8 +65,7 @@ const SPEAKER_CUES = [
     'Y tiene sentido, extrapolándolo a todo conductor principiante...',
     '...el miedo de chocar el auto de tus padres...',
     '...de chocar contra otros vehículos o peatones...',
-    '...de las miles de cosas que pueden pasar en la calle.',
-    'Experiencia personal + presentación: Tomás Bernardez e Ignacio Correa → entorno VR seguro y de bajo riesgo.'
+    '...de las miles de cosas que pueden pasar en la calle. Experiencia personal + presentación: Tomás Bernardez e Ignacio Correa → entorno VR seguro y de bajo riesgo.'
   ],
   [
     'Siniestralidad: pero el miedo no es infundado.',
@@ -176,8 +173,7 @@ const SPEAKER_CUES = [
     'Solo un visor VR, reglas de la ley de tránsito argentina. No reemplaza a la autoescuela, pero la primera práctica puede ser en un entorno seguro.',
     'Un adolescente nos dijo que podía practicar sin miedo a romper el auto de su padre. Esperamos que, para muchos más, este sea su Primer Volante. Muchas gracias.'
   ],
-  'Cierre: alumnos, director y profesora. Espacio de preguntas. Extra: tecla N (Modelo de Negocio) o desde el control remoto.',
-  'Anexo negocio (Anexo B): modelo SaaS B2B para autoescuelas (USD 40–60/mes/visor) + flotas; VAN optimista USD 58.540, TIR 199,4%, payback ~13,7 meses.'
+  'Cierre: alumnos, director y profesora. Espacio de preguntas.'
 ];
 
 const MIME_TYPES = {

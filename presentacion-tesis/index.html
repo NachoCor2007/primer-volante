@@ -1438,8 +1438,8 @@
       padding: 3.2rem 2.2rem;
       text-align: center;
       border-radius: 22px;
-      background: color-mix(in srgb, rgb(167, 139, 250) 18%, var(--surface));
-      border: 1px solid rgba(167, 139, 250, 0.4);
+      background: color-mix(in srgb, rgb(248, 113, 113) 18%, var(--surface));
+      border: 1px solid rgba(248, 113, 113, 0.45);
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.4);
       opacity: 0;
       transform: translateY(28px) scale(0.97);
@@ -1454,7 +1454,7 @@
     .code-tile-head {
       font-size: clamp(1.8rem, 3vw, 2.8rem);
       font-weight: 800;
-      color: #c4b5fd;
+      color: #fca5a5;
     }
 
     /* ============================================================
@@ -2442,9 +2442,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 2: EL MIEDO (5 PASOS)
+         DIAPO 2: EL MIEDO (4 PASOS)
          ============================================================ -->
-    <section class="slide slide-hook" data-slide="2" data-steps="5">
+    <section class="slide slide-hook" data-slide="2" data-steps="4">
       <h1 class="hook-title">El miedo</h1>
 
       <div class="fear-quote q1" data-step="1" data-until="4">“Tengo miedo de chocar el auto.”</div>
@@ -2470,11 +2470,6 @@
         de contramano?</div>
       <div class="fear-bubble right" data-step="3" style="--x: 3.5vw; --y: 80vh; --r: 2deg;  --d: 1080ms;">¿Y si rayo el
         auto de mis viejos?</div>
-
-      <div class="hook-statement" data-step="4">
-        “La primera práctica al volante casi siempre ocurre directo en la calle, con tráfico real y sin margen para el
-        error.”
-      </div>
     </section>
 
     <!-- ============================================================
@@ -3162,18 +3157,16 @@
 
         <div class="ai-body">
           <div class="ai-row">
-            <div class="ai-card" data-step="1">
+            <div class="ai-card green" data-step="1">
               <div class="ai-card-tag">Skills</div>
-              <div class="ai-card-sub">Le enseñan cómo trabajar en el proyecto</div>
               <ul>
                 <li>Documentación XR en versiones exactas</li>
                 <li>Arquitectura del proyecto</li>
                 <li>Reglas: sin funciones obsoletas</li>
               </ul>
             </div>
-            <div class="ai-card amber" data-step="2">
+            <div class="ai-card green" data-step="2">
               <div class="ai-card-tag">Tools</div>
-              <div class="ai-card-sub">Le permiten comprobar lo que hace</div>
               <ul>
                 <li>Abrir el editor de Unity</li>
                 <li>Ejecutar el juego</li>
@@ -3182,7 +3175,6 @@
             </div>
             <div class="ai-card green" data-step="3">
               <div class="ai-card-tag">Flujo de trabajo</div>
-              <div class="ai-card-sub">Las decisiones son nuestras</div>
               <ol>
                 <li>Investiga el código</li>
                 <li>Acordamos el diseño</li>
@@ -3335,48 +3327,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ============================================================
-         DIAPO 20 (EXTRA 1): MODELO DE NEGOCIO (Tecla N · Anexo B)
-         ============================================================ -->
-    <section class="slide slide-extra" data-slide="20" data-steps="1">
-      <div class="slide-content">
-        <div>
-          <div class="eyebrow green" style="margin-bottom: 0.6rem;">Anexo B · Desarrollo de negocio</div>
-          <h2>Modelo SaaS B2B y evaluación a 3 años</h2>
-        </div>
-
-        <div class="extra-split">
-          <div class="diagram-frame" data-zoom="/assets/anexoB-flujos.png" title="Clic para ampliar">
-            <img src="/assets/anexoB-flujos.png" alt="Flujos de fondos netos acumulados a tres años" />
-            <span class="diagram-caption">Figura B.1 · Flujos acumulados a 3 años (clic para ampliar)</span>
-          </div>
-
-          <div class="pillar-list">
-            <div class="pillar">
-              <strong>Propuesta SaaS para autoescuelas y flotas</strong>
-              <p>Abono mensual de <strong>USD 40–60 / visor</strong> (modelo base USD 50) + contratos anuales de flotas
-                corporativas (USD 3.000/año), desplegado por MDM.</p>
-            </div>
-            <div class="pillar">
-              <strong>Escenario optimista (10 → 35 → 75 visores)</strong>
-              <p>Con <em>sweat equity</em> (USD 6.210 = 345 hs): <strong>VAN USD 58.540</strong> (15 %) · <strong>TIR
-                  199,4 %</strong> · repago en <strong>~13,7 meses</strong>.</p>
-            </div>
-            <div class="pillar">
-              <strong>Escenario pesimista (3 → 8 → 15 visores)</strong>
-              <p>Recupera nominalmente en <strong>2,79 años</strong> (TIR 7,7 %, VAN USD −1.221 con <em>sweat
-                  equity</em>; <strong>VAN USD 9.921</strong> sin monetizar horas iniciales).</p>
-            </div>
-            <div class="pillar">
-              <strong>Próximos hitos comerciales</strong>
-              <p>Panel web de telemetría para instructores, reportes de faltas en PDF, modo kiosco, descargo legal al
-                inicio y registro de marca.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 
   <!-- Lightbox para ampliar figuras y videos -->
@@ -3419,8 +3369,8 @@
   </div>
 
   <script>
-    const MAIN_SLIDES = 20; // Diapos 0..19 principales; 20 es extra (N)
-    const EXTRA_SHORTCUTS = { n: 20 };
+    const MAIN_SLIDES = 20; // Diapos 0..19 principales
+    const EXTRA_SHORTCUTS = {};
 
     const slides = Array.from(document.querySelectorAll('.slide'));
     const counterEl = document.getElementById('slideCounter');
