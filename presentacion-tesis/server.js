@@ -47,7 +47,7 @@ const SLIDE_STEPS = [
   4, // 14: El codigo
   4, // 15: IA
   4, // 16: Limitaciones (titulo + demostramos + no afirmamos + cierre)
-  5, // 17: Trabajo futuro (titulo + 3 etapas + frase final)
+  4, // 17: Trabajo futuro (titulo + 3 etapas)
   4, // 18: Conclusion (titulo + recorrido + banda + frase final)
   1  // 19: Muchas gracias
 ];
@@ -163,8 +163,7 @@ const SPEAKER_CUES = [
     'Trabajo futuro: lo que nos queda por delante empieza por las limitaciones que mencionamos.',
     'Validar: instructores que revisen las reglas y una nueva ronda de pruebas pre/post (con SSQ) que compare a quienes practicaron con quienes no.',
     'Ampliar: más lecciones, circuitos y señales; guardar el progreso entre sesiones; pedalera como accesorio opcional, sin dejar de funcionar solo con el visor.',
-    'Llegar a más: tiendas de Meta y Steam. Autoescuelas: el alumno llega conociendo el auto y el instructor ve el resumen de faltas. Empresas con vehículos: capacitar y revalidar licencias.',
-    'Porque practicar sin riesgo no solo le sirve al que empieza: también al que ya maneja.'
+    'Llegar a más: tiendas de Meta y Steam. Autoescuelas: el alumno llega conociendo el auto y el instructor ve el resumen de faltas. Empresas con vehículos: capacitar y revalidar licencias.'
   ],
   [
     'Empezamos con una pregunta: a qué edad sacaron la licencia. Para muchos se demora por miedo, y no es un miedo infundado.',
