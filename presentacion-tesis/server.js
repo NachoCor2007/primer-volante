@@ -16,16 +16,16 @@ const SLIDE_TITLES = [
   '8. 02 · Las lecciones',
   '9. 03 · Circuito integrador',
   '10. 04 · Registro de infracciones',
-  '11. User testing',
-  '12. Desafíos',
-  '13. El código',
-  '14. Desarrollo asistido por IA',
-  '15. Limitaciones',
-  '16. Trabajo futuro',
-  '17. Conclusión',
-  '18. Cierre — ¡Muchas gracias!',
-  '19. [Extra] Arquitectura del Sistema',
-  '20. [Extra] Plan de Trabajo',
+  '11. Arquitectura del Sistema',
+  '12. Plan de Trabajo',
+  '13. User testing',
+  '14. Desafíos',
+  '15. El código',
+  '16. Desarrollo asistido por IA',
+  '17. Limitaciones',
+  '18. Trabajo futuro',
+  '19. Conclusión',
+  '20. Cierre — ¡Muchas gracias!',
   '21. [Extra] Modelo de Negocio'
 ];
 
@@ -41,16 +41,16 @@ const SLIDE_STEPS = [
   4, // 7: 02 Lecciones (2 videos + banda)
   2, // 8: 03 Circuito integrador (solo video)
   3, // 9: 04 Infracciones (catalogo + imagen del resumen)
-  4, // 10: User testing (titulo + stats + fixes + cita)
-  8, // 11: Desafios
-  5, // 12: El codigo
-  4, // 13: IA
-  4, // 14: Limitaciones (titulo + demostramos + no afirmamos + cierre)
-  5, // 15: Trabajo futuro (titulo + 3 etapas + frase final)
-  4, // 16: Conclusion (titulo + recorrido + banda + frase final)
-  1, // 17: Muchas gracias
-  1, // 18: Extra Arquitectura
-  1, // 19: Extra Plan de Trabajo
+  8, // 10: Arquitectura del Sistema (titulo + 7 modulos animados con flechas)
+  5, // 11: Plan de Trabajo (grilla + 4 sprints)
+  4, // 12: User testing (titulo + stats + fixes + cita)
+  8, // 13: Desafios
+  5, // 14: El codigo
+  4, // 15: IA
+  4, // 16: Limitaciones (titulo + demostramos + no afirmamos + cierre)
+  5, // 17: Trabajo futuro (titulo + 3 etapas + frase final)
+  4, // 18: Conclusion (titulo + recorrido + banda + frase final)
+  1, // 19: Muchas gracias
   1  // 20: Extra Modelo de Negocio
 ];
 
@@ -112,6 +112,23 @@ const SPEAKER_CUES = [
     'En el momento avisamos con testigo rojo, sonido y GPS; al terminar, el resumen de faltas agrupadas por gravedad y tipo, para saber qué mejorar.'
   ],
   [
+    'Arquitectura modular para VR standalone: dividida por responsabilidades.',
+    'Cabina y vehículo: volante, palanca, motor, postura del asiento y física simplificada (tope 60 km/h).',
+    'Menú, lecciones y pausa: guía paso a paso y bloqueo de cabina.',
+    'Datos (en el medio): pasos de lecciones y calibración separados del código para sumar lecciones sin tocar la lógica del auto.',
+    'Tablero, GPS y espejos: reciben velocidad y luces en tiempo real.',
+    'Evaluación: recibe estado del auto y fin de circuito → detecta infracciones, devuelve alertas al tablero y arma el resumen final.',
+    'Entorno: semáforos, autos y peatones con recorridos predecibles y audio por zonas → informa el estado del tránsito a Evaluación.',
+    'Plataforma: corre nativo en Meta Quest standalone, capturando manos y estado del visor sin PC.'
+  ],
+  [
+    'Plan de trabajo: 4 sprints entre septiembre y noviembre (12 semanas reales vs. 11,5 planificadas, 345 hs cumplidas).',
+    'Sprint 1 (S1–S3): física base del vehículo y controles VR → primer vehículo conducible.',
+    'Sprint 2 (S4–S6): entorno urbano, NPC y 1.ª lección → primer prototipo de lección.',
+    'Sprint 3 (S7–S9): evaluación, GPS y lecciones 2–6 → CI en cada PR, build Android standalone y primeras pruebas (24/10).',
+    'Sprint 4 (S10–S12): estacionamiento, circuito integrador y cierre → 3 rondas más de pruebas (19 participantes) → pase a User testing.'
+  ],
+  [
     'User testing: nada de esto lo diseñamos solos.',
     '19 personas de 16 a 27 años: algunos manejaban, otros nunca, y la mayoría nunca se había puesto un visor VR. Cero incidentes de cinetosis. Probado en Quest 3S y Quest 2.',
     'En las versiones tempranas se trabaron bastante: trabajamos la interacción con el interior del auto, sumamos la lección de slalom y aclaramos los pasos (10/17 hallazgos llevados a código).',
@@ -159,9 +176,7 @@ const SPEAKER_CUES = [
     'Solo un visor VR, reglas de la ley de tránsito argentina. No reemplaza a la autoescuela, pero la primera práctica puede ser en un entorno seguro.',
     'Un adolescente nos dijo que podía practicar sin miedo a romper el auto de su padre. Esperamos que, para muchos más, este sea su Primer Volante. Muchas gracias.'
   ],
-  'Cierre: alumnos, director y profesora. Espacio de preguntas. Extras: tecla A (Arquitectura), P (Plan de Trabajo), N (Modelo de Negocio) o desde el control remoto.',
-  'Anexo técnico: Unity 6 + OpenXR standalone, ScriptableObjects, Splines y física cinemática-híbrida.',
-  'Anexo gestión: Scrumban, 4 sprints / 12 semanas, 345 hs cumplidas, 566 commits, 34/44 historias (89% con código), 41/41 CI.',
+  'Cierre: alumnos, director y profesora. Espacio de preguntas. Extra: tecla N (Modelo de Negocio) o desde el control remoto.',
   'Anexo negocio (Anexo B): modelo SaaS B2B para autoescuelas (USD 40–60/mes/visor) + flotas; VAN optimista USD 58.540, TIR 199,4%, payback ~13,7 meses.'
 ];
 
