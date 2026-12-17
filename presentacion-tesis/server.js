@@ -206,7 +206,10 @@ function getLocalIPs() {
   const ips = [];
   for (const name of Object.keys(nets)) {
     for (const net of nets[name]) {
-      if (net.family === 'IPv4' && !net.internal) {
+      // Omitir link-local (169.254.x.x, adaptador sin red) y la red host-only
+      // de VirtualBox (192.168.56.x): desde el celular nunca son alcanzables.
+      if (net.family === 'IPv4' && !net.internal &&
+          !net.address.startsWith('169.254.') && !net.address.startsWith('192.168.56.')) {
         ips.push(net.address);
       }
     }

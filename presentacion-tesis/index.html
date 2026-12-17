@@ -3508,8 +3508,10 @@
       };
     } catch { }
 
-    // Cargar URL del control remoto
-    fetch('/info')
+    // Cargar URL del control remoto (se vuelve a pedir cada vez que se abre el
+    // panel, por si la notebook cambió de red después de cargar la página)
+    function loadRemoteUrls() {
+    fetch('/info', { cache: 'no-store' })
       .then(r => r.json())
       .then(info => {
         const box = document.getElementById('remoteUrlsContainer');
@@ -3523,11 +3525,13 @@
         document.getElementById('remoteUrlsContainer').innerHTML =
           '<span style="color:#f87171;">Iniciá server.js para habilitar el control remoto desde el celular.</span>';
       });
+    }
+    loadRemoteUrls();
 
     function toggleSetup(open) {
       const next = typeof open === 'boolean' ? open : !setupModal.classList.contains('open');
       setupModal.classList.toggle('open', next);
-      if (next) updateVideoIndicators();
+      if (next) { updateVideoIndicators(); loadRemoteUrls(); }
     }
 
     function toggleFullscreen() {
