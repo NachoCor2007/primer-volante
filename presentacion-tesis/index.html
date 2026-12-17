@@ -1428,14 +1428,21 @@
       top: 58%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: min(76vw, 1240px);
+      /* mismo ancho y separacion que .ai-row (slide-content: 100% - padding, max 1360px) */
+      width: min(87vw, 1360px);
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2.4vh 2vw;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.8vw;
+      align-items: stretch;
     }
 
     .code-tile {
-      padding: 3.2rem 2.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* --code-tile-h lo copia el script de la altura real de .ai-card */
+      height: var(--code-tile-h, max(150px, 20vh));
+      padding: 0 1.5rem;
       text-align: center;
       border-radius: 22px;
       background: color-mix(in srgb, rgb(248, 113, 113) 18%, var(--surface));
@@ -1452,9 +1459,10 @@
     }
 
     .code-tile-head {
-      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-size: min(2.4vw, 2.8rem);
       font-weight: 800;
       color: #fca5a5;
+      white-space: nowrap;
     }
 
     /* ============================================================
@@ -3126,9 +3134,9 @@
     </section>
 
     <!-- ============================================================
-         DIAPO 12: EL CODIGO (5 PASOS)
+         DIAPO 12: EL CODIGO (4 PASOS)
          ============================================================ -->
-    <section class="slide slide-hook slide-code" data-slide="14" data-steps="5">
+    <section class="slide slide-hook slide-code" data-slide="14" data-steps="4">
       <h1 class="hook-title">El código</h1>
 
       <div class="code-grid">
@@ -3136,12 +3144,9 @@
           <div class="code-tile-head">Documentación</div>
         </div>
         <div class="code-tile" data-step="2">
-          <div class="code-tile-head">Dependencias</div>
-        </div>
-        <div class="code-tile" data-step="3">
           <div class="code-tile-head">Entropía</div>
         </div>
-        <div class="code-tile" data-step="4">
+        <div class="code-tile" data-step="3">
           <div class="code-tile-head">Pruebas costosas</div>
         </div>
       </div>
@@ -3580,6 +3585,18 @@
     });
 
     updateVideoIndicators();
+    // Las cards de "El codigo" copian la altura de las de "Desarrollo asistido por IA",
+    // que depende de su contenido (titulo + lista) y del tamaño de la ventana.
+    function syncCodeTileHeight() {
+      const aiCard = document.querySelector('.slide-ai .ai-card');
+      const codeGrid = document.querySelector('.code-grid');
+      if (!aiCard || !codeGrid) return;
+      codeGrid.style.setProperty('--code-tile-h', `${aiCard.offsetHeight}px`);
+    }
+    syncCodeTileHeight();
+    window.addEventListener('resize', syncCodeTileHeight);
+    if (document.fonts) document.fonts.ready.then(syncCodeTileHeight);
+
     renderSlide(0, 0);
   </script>
 </body>

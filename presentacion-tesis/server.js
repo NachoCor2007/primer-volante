@@ -44,7 +44,7 @@ const SLIDE_STEPS = [
   5, // 11: Plan de Trabajo (grilla + 4 sprints)
   4, // 12: User testing (titulo + stats + fixes + cita)
   8, // 13: Desafios
-  5, // 14: El codigo
+  4, // 14: El codigo
   4, // 15: IA
   4, // 16: Limitaciones (titulo + demostramos + no afirmamos + cierre)
   5, // 17: Trabajo futuro (titulo + 3 etapas + frase final)
@@ -144,7 +144,6 @@ const SPEAKER_CUES = [
   [
     '...el código en sí, como en cualquier proyecto de software.',
     'Documentación: Unity 6 + media docena de paquetes VR, cada uno con versiones y funciones que quedan obsoletas.',
-    'Dependencias: un cambio en el auto rompe una lección; uno en una lección rompe la detección de infracciones.',
     'Entropía: más de 500 cambios entre dos personas → duplicados, decisiones olvidadas, errores que vuelven.',
     'Pruebas costosas: compilar, cargar en el visor y ponérselo. Mantener todo bajo control es un desafío tan grande como el simulador. (No adelantar la IA.)'
   ],
